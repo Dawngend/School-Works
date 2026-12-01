@@ -468,7 +468,7 @@ SECTIONS = [
         tables=[("Bagging vs Boosting", ["", "Bagging", "Boosting"],
                  [["Training", "Parallel, independent models", "Sequential, each fixes the previous errors"],
                   ["Reduces", "Variance (overfitting)", "Bias"],
-                  ["Data", "Bootstrap samples with replacement", "Misclassified points get more weight"],
+                  ["Data", "Bootstrap samples with replacement", "AdaBoost raises the weight of misclassified points; Gradient Boosting fits the residual errors of the previous trees"],
                   ["Combine", "Majority vote or average", "Weighted combination or sum"],
                   ["Examples", "Random Forest", "AdaBoost, Gradient Boosting, XGBoost"]]),
                 ("Kernel Trick vs Kernel Method vs Kernel Function", ["Term", "Meaning"],
@@ -754,7 +754,7 @@ strong = rules[(rules["lift"] > 2) & (rules["confidence"] > 0.6) & (rules["suppo
                ("Label encoding", "One integer per category; LabelEncoder assigns them in alphabetical order."),
                ("Ordinal encoding", "Integers that follow a real order, e.g. kindergarten < elementary < middle < high school < college."),
                ("Sparse feature", "A feature whose values are mostly zero, as one-hot columns usually are."),
-               ("Out-of-vocabulary (OOV)", "A single catch-all bucket for rare outlier categories.")],
+               ("Out-of-vocabulary (OOV)", "A category that appears at prediction time but was not in the fitted vocabulary; often mapped to a single catch-all bucket.")],
         facts=[("pandas", "pd.get_dummies(df) creates the dummy columns; the retail video uses it to make the 0 and 1 truth table."),
                ("scikit-learn", "from sklearn.preprocessing import OneHotEncoder, LabelEncoder, OrdinalEncoder."),
                ("OneHotEncoder options", "OneHotEncoder(drop=\"first\") drops one column to avoid perfect multicollinearity in "
@@ -795,7 +795,7 @@ df["Category"] = ordinal.fit_transform(df[["Grade"]])
         "scaling maps the training data to 0 to 1 (MinMaxScaler) and z-score scaling, also called standardization, to mean 0 "
         "and standard deviation 1 (StandardScaler).",
         REF_M4 + REF_M4_READING[:2] + REF_M2S3[-1:] + REF_M1[1:2],
-        terms=[("Binning", "Continuous values into bins (categories); the inverse of one-hot encoding in IBM's description."),
+        terms=[("Binning", "Continuous values into bins (categories). It is not the inverse of one-hot encoding: binning turns numbers into categories, while one-hot encoding turns categories into 0/1 columns."),
                ("Feature cross", "Product of categorical features, e.g. edge (smooth, toothed, lobed) × arrangement (opposite, alternate)."),
                ("Polynomial transform", "New numerical feature from powers or products of numerical features."),
                ("Min-max scaling", "x' = (x - min) / (max - min); the fitted (training) data falls between 0 and 1. An unseen "

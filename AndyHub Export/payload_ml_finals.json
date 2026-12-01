@@ -337,7 +337,7 @@
          [
           "Data",
           "Bootstrap samples with replacement",
-          "Misclassified points get more weight"
+          "AdaBoost raises the weight of misclassified points; Gradient Boosting fits the residual errors of the previous trees"
          ],
          [
           "Combine",
@@ -1033,7 +1033,7 @@
        },
        {
         "term": "Out-of-vocabulary (OOV)",
-        "definition": "A single catch-all bucket for rare outlier categories."
+        "definition": "A category that appears at prediction time but was not in the fitted vocabulary; often mapped to a single catch-all bucket."
        }
       ],
       "properties": [
@@ -1131,7 +1131,7 @@
       "key_terms": [
        {
         "term": "Binning",
-        "definition": "Continuous values into bins (categories); the inverse of one-hot encoding in IBM's description."
+        "definition": "Continuous values into bins (categories). It is not the inverse of one-hot encoding: binning turns numbers into categories, while one-hot encoding turns categories into 0/1 columns."
        },
        {
         "term": "Feature cross",
