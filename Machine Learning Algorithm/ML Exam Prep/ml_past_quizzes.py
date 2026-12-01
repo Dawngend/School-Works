@@ -1,4 +1,4 @@
-"""Builds the AndyHub payload for the real SA1 and SA3 quizzes of CS0075 (Canvas review PDFs).
+"""Builds one AndyHub finals deck from the real SA1 and SA3 quizzes of CS0075 (Canvas review PDFs).
 
 Answers that Canvas showed as 0/1 were fixed from the course content, because Canvas hides the key.
 Fill-in-the-blank items become choices (Dawn: choice-type only).
@@ -136,10 +136,20 @@ def build_deck(name, modules, items, seed):
 
 def main():
     assert len(SA1) == 50 and len(SA3) == 50
-    payload = {"notes": [], "decks": [
-        build_deck("ML Summative 1 Past Quiz", "SA1: M1S1, M1S2, M2S1, M2S2", SA1, 1),
-        build_deck("ML Summative 3 Past Quiz", "SA3: M2S3 Decision Tree, Random Forest, Gradient Boosting, SVM", SA3, 3),
-    ]}
+    deck = build_deck(
+        "ML Finals Flashcards",
+        "Finals: real SA1 and SA3 quiz items (M1 to M2S3)",
+        SA1 + SA3,
+        5,
+    )
+    random.Random(5).shuffle(deck["cards"])
+    payload = {"notes": [], "decks": [deck]}
+    assert len(payload["decks"]) == 1
+    assert len(payload["decks"][0]["cards"]) == 100
+    assert all(
+        card["correct_answer"] in json.loads(card["options"])
+        for card in payload["decks"][0]["cards"]
+    )
     with open(PAYLOAD, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=1, ensure_ascii=False)
     print("wrote", PAYLOAD)

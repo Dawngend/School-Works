@@ -2,57 +2,57 @@
  "notes": [],
  "decks": [
   {
-   "name": "ML Summative 1 Past Quiz",
+   "name": "ML Finals Flashcards",
    "subject": "Machine Learning Algorithm",
-   "modules_included": "SA1: M1S1, M1S2, M2S1, M2S2",
+   "modules_included": "Finals: real SA1 and SA3 quiz items (M1 to M2S3)",
    "cards": [
     {
      "type": "multiple_choice",
-     "question": "Based on the ML application table scenario, when rule complexity is simple and problem scale is large, ML application is:",
-     "correct_answer": "Rule-based Algorithms",
-     "options": "[\"Manual Rules\", \"Rule-based Algorithms\", \"ML Algorithms\", \"Simple Problem\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Which is not true about Machine Learning?",
-     "correct_answer": "Enable computers to operate autonomously with explicit programming.",
-     "options": "[\"Machines driven by algorithms designed by humans are able to learn latent rules and inherent patterns and to fulfill tasks desired by humans.\", \"Their maintenance is much lower than a human's and costs a lot less in the long run.\", \"Enable computers to operate autonomously with explicit programming.\", \"Automation by machine learning can mitigate risks caused by fatigue or inattention.\"]",
+     "question": "In GB, what may happen when the learning_rate is set too high?",
+     "correct_answer": "The model may converge faster but overfit the training data",
+     "options": "[\"The model learns too slowly\", \"The model will always underfit\", \"The model may converge faster but overfit the training data\", \"The number of features increases automatically\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
      "question": "Machine Learning is a field of study concerned with giving computers the ability to ________ without being explicitly programmed.",
      "correct_answer": "Learn",
-     "options": "[\"Learn\", \"Store\", \"Predict\", \"Compute\"]",
+     "options": "[\"Predict\", \"Store\", \"Compute\", \"Learn\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "ML is a research field at the intersection of __________, artificial intelligence, and computer science.",
-     "correct_answer": "Statistics",
-     "options": "[\"Physics\", \"Economics\", \"Statistics\", \"Biology\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "A continuous data is:",
-     "correct_answer": "Quantitative",
-     "options": "[\"Qualitative\", \"Quantitative\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "There is a regression variant of the k-nearest neighbors algorithm.",
-     "correct_answer": "True",
+     "question": "The 'offset' parameter is also called slope.",
+     "correct_answer": "False",
      "options": "[\"True\", \"False\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "In k-NN, Euclidean distance (by default) is used to choose the right distance measure.",
-     "correct_answer": "True",
+     "question": "When comparing training set and test set scores, we find that we predict very accurately on the training set, but the R2 on the test set is much worse. This is a sign of underfitting.",
+     "correct_answer": "False",
      "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which statement best describes the ID3 algorithm?",
+     "correct_answer": "It builds decision trees by selecting attributes with the highest Information Gain",
+     "options": "[\"It is mainly used for regression tasks\", \"It builds decision trees by selecting attributes with the highest entropy.\", \"It uses the Gini Index to select attributes\", \"It builds decision trees by selecting attributes with the highest Information Gain\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which ensemble method is applied by Random Forest?",
+     "correct_answer": "Bagging",
+     "options": "[\"Boosting\", \"Stacking\", \"Bagging\", \"Pruning\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which hyperparameter is commonly adjusted together with learning_rate?",
+     "correct_answer": "n_estimators",
+     "options": "[\"n_estimators\", \"max_features\", \"test_size\", \"random_state\"]",
      "times_missed": 0
     },
     {
@@ -64,7 +64,427 @@
     },
     {
      "type": "multiple_choice",
+     "question": "With reference to our notes, a common value for the number of features considered at each split in a classification problem is:",
+     "correct_answer": "√(Total Features)",
+     "options": "[\"Total Features / 2\", \"√(Total Features)\", \"log(Total Features)\", \"log2(Total Features)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The 'slope' parameter is also called _______ or coefficients.",
+     "correct_answer": "Weight",
+     "options": "[\"Bias\", \"Weight\", \"Offset\", \"Intercept\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary purpose of the max_depth hyperparameter in a Decision Tree?",
+     "correct_answer": "To limit the height of the tree and reduce overfitting",
+     "options": "[\"To determine the number of target classes\", \"To limit the height of the tree and reduce overfitting\", \"To increase Information Gain\", \"To increase the number of features used for splitting\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What will most likely happen if max_depth is set to a very large value?",
+     "correct_answer": "The model may overfit the training data",
+     "options": "[\"The model will ignore important features\", \"The model may overfit the training data\", \"The model may underfit the data.\", \"The tree will contain only one node\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary purpose of the learning_rate parameter in a Gradient Boosting Classifier?",
+     "correct_answer": "To control the contribution of each tree to the final model",
+     "options": "[\"To control the contribution of each tree to the final model\", \"To determine the number of classes\", \"To determine the number of features used for training\", \"To select the best splitting criterion\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In Ridge regression, if α (alpha) is larger, the penalty becomes lesser.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the default value of the gamma hyperparameter in Scikit-learn's SVM (SVC)?",
+     "correct_answer": "scale",
+     "options": "[\"1.0\", \"0.1\", \"auto\", \"scale\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the default value of gamma?",
+     "correct_answer": "1/n features",
+     "options": "[\"1/n features\", \"n features\", \"1\", \"1-n features\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In GBM, the ____ are updated according to the mistake rate of the training examples.",
+     "correct_answer": "Weights",
+     "options": "[\"Weights\", \"Previous error\", \"Error\", \"Weak learner\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Given the Information Gains below, which attribute would ID3 choose?\nTemperature 0.12, Humidity 0.28, Wind 0.09, Outlook 0.21",
+     "correct_answer": "Humidity",
+     "options": "[\"Outlook\", \"Humidity\", \"Wind\", \"Temperature\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which hyperparameter combination is most likely to increase the predictive power of a Random Forest model?",
+     "correct_answer": "n_estimators=200, carefully tuned max_features",
+     "options": "[\"random_state=42\", \"n_estimators= default, max_features=default\", \"n_estimators=200, carefully tuned max_features\", \"n_jobs=-1\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
      "question": "In k-NN, when you choose a small value of k (e.g., k=1), the model becomes more complex.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the full form of ID3?",
+     "correct_answer": "Iterative Dichotomiser 3",
+     "options": "[\"Iterative Decision Tree 3\", \"Iterative Dichotomiser 3\", \"Iterative Dichotometer 3\", \"Interactive Dichotomiser 3\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This refers to the error resulting from sensitivity to the noise in the training data.",
+     "correct_answer": "Not in the options",
+     "options": "[\"Generalization\", \"Underfit\", \"Overfit\", \"Not in the options\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A Random Forest model experiences overfitting. Which hyperparameter adjustment is most likely to help?",
+     "correct_answer": "Limit max_leaf_nodes or increase min_samples_leaf",
+     "options": "[\"Increase max_leaf_nodes indefinitely\", \"Decrease n_estimators to 1\", \"Set random_state to 0\", \"Limit max_leaf_nodes or increase min_samples_leaf\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code will scale the numeric value of 'column_to_scale' attribute?",
+     "correct_answer": "scaler = StandardScaler()\nscaled_column = scaler.fit_transform(column_to_scale)",
+     "options": "[\"scaler = StandardScaler()\\nscaled_column = scaler.fit(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.transform(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.FitTransform(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.fit_transform(column_to_scale)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "When the model fits too closely to the training dataset, it is ___________.",
+     "correct_answer": "Overfit",
+     "options": "[\"Underfit\", \"Regularized\", \"Overfit\", \"Generalized\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "There is a regression variant of the k-nearest neighbors algorithm.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What model parameter stores the feature coefficients?",
+     "correct_answer": "coef_",
+     "options": "[\"intercept_\", \"coef_\", \"params_\", \"score_\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the likely effect of increasing n_estimators from 10 to 200?",
+     "correct_answer": "Improves prediction stability but increases training time",
+     "options": "[\"Decreases model accuracy significantly\", \"Reduces the number of features used for training\", \"Eliminates the need for bootstrapping\", \"Improves prediction stability but increases training time\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Letters, Symbols, Words, Gender are samples of:",
+     "correct_answer": "Nominal data",
+     "options": "[\"Discrete data\", \"Ordinal data\", \"Nominal data\", \"Continuous data\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Information Gain is computed using which formula?",
+     "correct_answer": "Information Gain = Entropy(Parent) − Weighted Entropy(Children)",
+     "options": "[\"Information Gain = Entropy(Children) − Entropy(Parent)\", \"Information Gain = Weighted Entropy(Children) ÷ Entropy(Parent)\", \"Information Gain = Entropy(Parent) × Entropy(Children)\", \"Information Gain = Entropy(Parent) − Weighted Entropy(Children)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "How many columns will be extracted by the following code?\nX = df_array[:,1:14]",
+     "correct_answer": "13",
+     "options": "[\"15\", \"14\", \"13\", \"12\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The larger variety of data points your data set contains, the more complex a model you can use without overfitting.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "When comparing training set and test set scores, we find that we predict very accurately on the training set, but the R2 on the test set is much worse. This is a sign of:",
+     "correct_answer": "Overfitting",
+     "options": "[\"Underfitting\", \"Overfitting\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Lasso uses L2 Regularization.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In Ridge regression, if α (alpha) is lesser, the penalty becomes larger.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "AdaBoost builds shallow trees known as _____.",
+     "correct_answer": "Decision stumps",
+     "options": "[\"Random forests\", \"Decision trees\", \"Support vectors\", \"Decision stumps\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The _____ are the data points that are closest to the hyperplane.",
+     "correct_answer": "Support vector",
+     "options": "[\"Soft margin\", \"Hard margin\", \"Margin\", \"Support vector\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, Low Model Complexity is overfitting.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A continuous data is:",
+     "correct_answer": "Quantitative",
+     "options": "[\"Quantitative\", \"Qualitative\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In SVM, what is the default value of the gamma parameter?",
+     "correct_answer": "scale",
+     "options": "[\"0.1\", \"1.0\", \"scale\", \"auto\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary function of n_jobs = -1?",
+     "correct_answer": "Uses all available processors for computation",
+     "options": "[\"Uses all available processors for computation\", \"Limits the model to one tree\", \"Disables parallel processing\", \"Uses only one processor\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A Decision Tree is overfitting the training data. Which action is most likely to reduce overfitting?",
+     "correct_answer": "Increase min_samples_leaf",
+     "options": "[\"Increase min_samples_leaf\", \"Decrease min_samples_leaf\", \"Increase max_depth\", \"Increase the number of classes\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A model which does not capture the underlying relationship in the dataset on which it's trained.",
+     "correct_answer": "Underfit",
+     "options": "[\"Bias\", \"Overfit\", \"Underfit\", \"Generalization\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "During the training phase of Random Forest, each decision tree is trained using:",
+     "correct_answer": "A bootstrap sample of the training data",
+     "options": "[\"A bootstrap sample of the training data\", \"Only the test data\", \"A single feature\", \"The entire dataset without modification\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This parameter in the random forest determines how to split the node in each tree.",
+     "correct_answer": "criterion",
+     "options": "[\"max_features\", \"criterion\", \"n_jobs\", \"n_estimators\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The 'k' in k-Nearest neighbors refers to an arbitrary number of neighbors.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "These concepts help to understand how well a model performs: Overfitting, Underfitting, __________.",
+     "correct_answer": "Generalization",
+     "options": "[\"Regularization\", \"Variance\", \"Generalization\", \"Bias\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In DecisionTreeClassifier(), what is the default value of random state?",
+     "correct_answer": "None",
+     "options": "[\"100\", \"None\", \"0\", \"1\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Supply the missing library to import R2 and MSE.\nfrom sklearn.___________ import r2_score, mean_squared_error",
+     "correct_answer": "metrics",
+     "options": "[\"preprocessing\", \"linear_model\", \"metrics\", \"model_selection\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Data reduction is a feature engineering technique.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Why does SVM attempt to maximize the margin?",
+     "correct_answer": "To improve classification confidence",
+     "options": "[\"To eliminate the need for kernels\", \"To improve classification confidence\", \"To increase the number of support vectors\", \"To reduce the dimensionality of data\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Supply the missing library to import the Ridge model.\nfrom sklearn.____________ import Ridge",
+     "correct_answer": "linear_model",
+     "options": "[\"neighbors\", \"model_selection\", \"linear_model\", \"metrics\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code will display the summary of features with missing values?",
+     "correct_answer": "missing_values_summary = df.isnull().sum()",
+     "options": "[\"missing_values_summary = df.isnull().sum()\", \"missing_values_summary = df.isna().sum()\", \"missing_values_summary = df.is_NaN().sum()\", \"missing_values_summary = df.is_null().sum()\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Regularization means explicitly restricting a model to avoid overfitting.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Number of students in the class is a sample of:",
+     "correct_answer": "Discrete data",
+     "options": "[\"Continuous data\", \"Ordinal data\", \"Nominal data\", \"Discrete data\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Suppose we have a random forest model named rfc, which code will display its oob score?",
+     "correct_answer": "rfc.oob_score_",
+     "options": "[\"oob_score_\", \"rfc.oobscore_\", \"rfc.oob_score\", \"rfc.oob_score_\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, High Model Complexity is overfitting.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary objective of Gradient Boosting during training?",
+     "correct_answer": "Minimize a loss function using gradient descent",
+     "options": "[\"Maximize the number of trees in the ensemble\", \"Minimize a loss function using gradient descent\", \"Eliminate all residual errors in one iteration\", \"Randomly select training examples for each iteration\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A node contains 10 \"Yes\" instances and 0 \"No\" instances. What is its entropy?",
+     "correct_answer": "0.00",
+     "options": "[\"0.50\", \"0.25\", \"0.00\", \"1.00\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, High Model Complexity is underfitting.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This ensemble method works by fitting new models to the residual errors of prior models.",
+     "correct_answer": "Gradient Boosting",
+     "options": "[\"Bagging\", \"Pruning\", \"Random Forest\", \"Gradient Boosting\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The first algorithm for random decision forests was created by ________.",
+     "correct_answer": "Tin Kam Ho",
+     "options": "[\"Tim Kan Ho\", \"Tin Kam Ho\", \"Tim Kam Ho\", \"Tin Kan Ho\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In an n-dimensional feature space, the n is the number of features you are using to describe your target variable.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A type of SVM margin that is used when the data is linearly separable, and we don't want to have any misclassifications.",
+     "correct_answer": "Hard margin",
+     "options": "[\"Hard margin\", \"Support vector\", \"Soft margin\", \"Kernel margin\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Based on the ML application table scenario, when rule complexity is simple and problem scale is large, ML application is:",
+     "correct_answer": "Rule-based Algorithms",
+     "options": "[\"Rule-based Algorithms\", \"Simple Problem\", \"Manual Rules\", \"ML Algorithms\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The _____ are methods that combine multiple ML models.",
+     "correct_answer": "Ensembles",
+     "options": "[\"Kernels\", \"Ensembles\", \"Decision trees\", \"Hyperplanes\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, voting means for each test point, we count how many neighbors belong to a class e.g. how many belong to class 0 and how many neighbors belong to class 1.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What does the max_features hyperparameter control?",
+     "correct_answer": "The number of features considered when looking for the best split",
+     "options": "[\"The number of features considered when looking for the best split\", \"The maximum number of output classes\", \"The maximum number of leaves in the tree\", \"The number of samples used during training\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, Low Model Complexity is underfitting.",
      "correct_answer": "True",
      "options": "[\"True\", \"False\"]",
      "times_missed": 0
@@ -78,121 +498,37 @@
     },
     {
      "type": "multiple_choice",
-     "question": "In k-NN, High Model Complexity is underfitting.",
-     "correct_answer": "False",
-     "options": "[\"True\", \"False\"]",
+     "question": "During the Gradient Boosting process, which of the following changes after each iteration?",
+     "correct_answer": "The residuals (errors) being predicted",
+     "options": "[\"The original training dataset\", \"The residuals (errors) being predicted\", \"The target classes\", \"The input features\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "Data reduction is a feature engineering technique.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Number of students in the class is a sample of:",
-     "correct_answer": "Discrete data",
-     "options": "[\"Nominal data\", \"Discrete data\", \"Continuous data\", \"Ordinal data\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "This dataset is used in the process of using the model obtained after learning for prediction.",
-     "correct_answer": "Test Set",
-     "options": "[\"Training set\", \"Test Set\", \"Training and Test Set\", \"Model Set\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Based on the ML application table scenario, when rule complexity is complex and problem scale is large, ML application is:",
-     "correct_answer": "ML Algorithms",
-     "options": "[\"Manual Rules\", \"Simple Problem\", \"Rule-based Algorithms\", \"ML Algorithms\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Letters, Symbols, Words, Gender are samples of:",
-     "correct_answer": "Nominal data",
-     "options": "[\"Discrete data\", \"Ordinal data\", \"Continuous data\", \"Nominal data\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In k-NN, voting means for each test point, we count how many neighbors belong to a class e.g. how many belong to class 0 and how many neighbors belong to class 1.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In k-NN, Low Model Complexity is underfitting.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In k-NN, High Model Complexity is overfitting.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "The 'k' in k-Nearest neighbors refers to an arbitrary number of neighbors.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In the estimation of regression model, predicting worse than the average can result in negative numbers.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In k-NN, Low Model Complexity is overfitting.",
-     "correct_answer": "False",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "The larger variety of data points your data set contains, the more complex a model you can use without overfitting.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
+     "question": "Which code will load the iris dataset?",
+     "correct_answer": "import seaborn as sns\niris = sns.load_dataset(\"iris\")",
+     "options": "[\"import seaborn as sns\\niris = sns.load_data(\\\"iris\\\")\", \"Not in the options\", \"import seaborn as sns\\niris = sns.load(\\\"iris\\\")\", \"import seaborn as sns\\niris = sns.load_dataset(\\\"iris\\\")\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
      "question": "The _____ allows the models to make informed predictions even when faced with previously unseen data.",
      "correct_answer": "Generalization",
-     "options": "[\"Not in the options\", \"Generalization\", \"Underfit\", \"Overfit\"]",
+     "options": "[\"Generalization\", \"Overfit\", \"Underfit\", \"Not in the options\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "These concepts help to understand how well a model performs: Overfitting, Underfitting, __________.",
-     "correct_answer": "Generalization",
-     "options": "[\"Bias\", \"Generalization\", \"Variance\", \"Regularization\"]",
+     "question": "The 'offset' parameter is also called ________.",
+     "correct_answer": "Intercept",
+     "options": "[\"Coefficient\", \"Intercept\", \"Weight\", \"Slope\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "This refers to the error resulting from sensitivity to the noise in the training data.",
-     "correct_answer": "Not in the options",
-     "options": "[\"Not in the options\", \"Underfit\", \"Overfit\", \"Generalization\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "A model which does not capture the underlying relationship in the dataset on which it's trained.",
-     "correct_answer": "Underfit",
-     "options": "[\"Bias\", \"Underfit\", \"Overfit\", \"Generalization\"]",
+     "question": "A decision tree that uses Gini impurity for classification.",
+     "correct_answer": "CART",
+     "options": "[\"CART\", \"ID3\", \"MARS\", \"C4.5\"]",
      "times_missed": 0
     },
     {
@@ -204,135 +540,58 @@
     },
     {
      "type": "multiple_choice",
-     "question": "When the model fits too closely to the training dataset, it is ___________.",
-     "correct_answer": "Overfit",
-     "options": "[\"Overfit\", \"Generalized\", \"Regularized\", \"Underfit\"]",
+     "question": "Which is not true about Machine Learning?",
+     "correct_answer": "Enable computers to operate autonomously with explicit programming.",
+     "options": "[\"Automation by machine learning can mitigate risks caused by fatigue or inattention.\", \"Machines driven by algorithms designed by humans are able to learn latent rules and inherent patterns and to fulfill tasks desired by humans.\", \"Their maintenance is much lower than a human's and costs a lot less in the long run.\", \"Enable computers to operate autonomously with explicit programming.\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "The 'slope' parameter is also called _______ or coefficients.",
-     "correct_answer": "Weight",
-     "options": "[\"Offset\", \"Bias\", \"Intercept\", \"Weight\"]",
+     "question": "What is the full form of CART?",
+     "correct_answer": "Classification and Regression Tree",
+     "options": "[\"Classification and Random Tree\", \"Clustering and Regression Tree\", \"Classification and Rule Tree\", \"Classification and Regression Tree\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "The 'offset' parameter is also called slope.",
-     "correct_answer": "False",
-     "options": "[\"True\", \"False\"]",
+     "question": "This parameter is the random forest cross-validation method.",
+     "correct_answer": "oob_score",
+     "options": "[\"oob_score\", \"criterion\", \"n_jobs\", \"n_estimators\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "Linear Regression is also known as Ordinal Least Squares.",
-     "correct_answer": "False",
-     "options": "[\"True\", \"False\"]",
+     "question": "This dataset is used in the process of using the model obtained after learning for prediction.",
+     "correct_answer": "Test Set",
+     "options": "[\"Training and Test Set\", \"Model Set\", \"Training set\", \"Test Set\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "What is the full form of OLS?",
-     "correct_answer": "Ordinary Least Squares",
-     "options": "[\"Ordinary Least Squares\", \"Ordinal Least Squares\", \"Oriented Least Squares\", \"Not in the options\"]",
+     "question": "What problem of Decision Trees is primarily addressed by Random Forest?",
+     "correct_answer": "Overfitting due to high variance",
+     "options": "[\"High bias\", \"Overfitting due to high variance\", \"Slow training speed\", \"Lack of interpretability\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "When comparing training set and test set scores, we find that we predict very accurately on the training set, but the R2 on the test set is much worse. This is a sign of underfitting.",
-     "correct_answer": "False",
-     "options": "[\"True\", \"False\"]",
+     "question": "Which code will create an instance of a simple mean imputer?",
+     "correct_answer": "imputerMean = SimpleImputer(strategy='mean', missing_values=np.nan)",
+     "options": "[\"imputerMean = SimpleImputer(strategy='mean', missing_values=np.nan)\", \"imputerMean = MeanImputer(strategy='mean', missing_values=np.nan)\", \"imputerMean = MeanImputer(strategy='mean', missing_values=np.null)\", \"imputerMean = SimpleImputer(strategy='mean', missing_values=np.null)\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "Regularization means explicitly restricting a model to avoid overfitting.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
+     "question": "How does Gradient Boosting produce its final prediction?",
+     "correct_answer": "By summing the contributions of successive trees",
+     "options": "[\"By summing the contributions of successive trees\", \"By majority voting among trees\", \"By selecting the best-performing tree\", \"By averaging all tree outputs\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "The 'offset' parameter is also called ________.",
-     "correct_answer": "Intercept",
-     "options": "[\"Coefficient\", \"Weight\", \"Slope\", \"Intercept\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "When comparing training set and test set scores, we find that we predict very accurately on the training set, but the R2 on the test set is much worse. This is a sign of:",
-     "correct_answer": "Overfitting",
-     "options": "[\"Overfitting\", \"Underfitting\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In Ridge regression, if α (alpha) is lesser, the penalty becomes larger.",
-     "correct_answer": "False",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Lasso uses L2 Regularization.",
-     "correct_answer": "False",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In Ridge regression, if α (alpha) is larger, the penalty becomes lesser.",
-     "correct_answer": "False",
-     "options": "[\"True\", \"False\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Supply the missing library to import the Ridge model.\nfrom sklearn.____________ import Ridge",
-     "correct_answer": "linear_model",
-     "options": "[\"linear_model\", \"metrics\", \"neighbors\", \"model_selection\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What model parameter stores the feature coefficients?",
-     "correct_answer": "coef_",
-     "options": "[\"coef_\", \"intercept_\", \"score_\", \"params_\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "How many columns will be extracted by the following code?\nX = df_array[:,1:14]",
-     "correct_answer": "13",
-     "options": "[\"12\", \"15\", \"14\", \"13\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Which code will display the summary of features with missing values?",
-     "correct_answer": "missing_values_summary = df.isnull().sum()",
-     "options": "[\"missing_values_summary = df.is_null().sum()\", \"missing_values_summary = df.isnull().sum()\", \"missing_values_summary = df.is_NaN().sum()\", \"missing_values_summary = df.isna().sum()\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Supply the missing library to import R2 and MSE.\nfrom sklearn.___________ import r2_score, mean_squared_error",
-     "correct_answer": "metrics",
-     "options": "[\"metrics\", \"linear_model\", \"preprocessing\", \"model_selection\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "The KNN hyperparameter that determines the number of neighbors (scikit-learn).",
-     "correct_answer": "n_neighbors",
-     "options": "[\"neighbors\", \"k\", \"k_neighbor\", \"n_neighbors\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Which code will scale the numeric value of 'column_to_scale' attribute?",
-     "correct_answer": "scaler = StandardScaler()\nscaled_column = scaler.fit_transform(column_to_scale)",
-     "options": "[\"scaler = StandardScaler()\\nscaled_column = scaler.fit_transform(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.transform(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.fit(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.FitTransform(column_to_scale)\"]",
+     "question": "CART implement an n-ary tree.",
+     "correct_answer": "FALSE",
+     "options": "[\"TRUE\", \"FALSE\"]",
      "times_missed": 0
     },
     {
@@ -344,373 +603,107 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Which code will create an instance of a simple mean imputer?",
-     "correct_answer": "imputerMean = SimpleImputer(strategy='mean', missing_values=np.nan)",
-     "options": "[\"imputerMean = MeanImputer(strategy='mean', missing_values=np.nan)\", \"imputerMean = MeanImputer(strategy='mean', missing_values=np.null)\", \"imputerMean = SimpleImputer(strategy='mean', missing_values=np.nan)\", \"imputerMean = SimpleImputer(strategy='mean', missing_values=np.null)\"]",
+     "question": "Based on the ML application table scenario, when rule complexity is complex and problem scale is large, ML application is:",
+     "correct_answer": "ML Algorithms",
+     "options": "[\"Manual Rules\", \"ML Algorithms\", \"Rule-based Algorithms\", \"Simple Problem\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "Which code will load the iris dataset?",
-     "correct_answer": "import seaborn as sns\niris = sns.load_dataset(\"iris\")",
-     "options": "[\"import seaborn as sns\\niris = sns.load(\\\"iris\\\")\", \"import seaborn as sns\\niris = sns.load_dataset(\\\"iris\\\")\", \"import seaborn as sns\\niris = sns.load_data(\\\"iris\\\")\", \"Not in the options\"]",
-     "times_missed": 0
-    }
-   ]
-  },
-  {
-   "name": "ML Summative 3 Past Quiz",
-   "subject": "Machine Learning Algorithm",
-   "modules_included": "SA3: M2S3 Decision Tree, Random Forest, Gradient Boosting, SVM",
-   "cards": [
-    {
-     "type": "multiple_choice",
-     "question": "What is the primary purpose of the max_depth hyperparameter in a Decision Tree?",
-     "correct_answer": "To limit the height of the tree and reduce overfitting",
-     "options": "[\"To determine the number of target classes\", \"To limit the height of the tree and reduce overfitting\", \"To increase Information Gain\", \"To increase the number of features used for splitting\"]",
+     "question": "In the estimation of regression model, predicting worse than the average can result in negative numbers.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "Information Gain is computed using which formula?",
-     "correct_answer": "Information Gain = Entropy(Parent) − Weighted Entropy(Children)",
-     "options": "[\"Information Gain = Entropy(Parent) − Weighted Entropy(Children)\", \"Information Gain = Weighted Entropy(Children) ÷ Entropy(Parent)\", \"Information Gain = Entropy(Parent) × Entropy(Children)\", \"Information Gain = Entropy(Children) − Entropy(Parent)\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "A decision tree that uses Gini impurity for classification.",
-     "correct_answer": "CART",
-     "options": "[\"ID3\", \"MARS\", \"C4.5\", \"CART\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What will most likely happen if max_depth is set to a very large value?",
-     "correct_answer": "The model may overfit the training data",
-     "options": "[\"The tree will contain only one node\", \"The model may overfit the training data\", \"The model may underfit the data.\", \"The model will ignore important features\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In DecisionTreeClassifier(), what is the default value of random state?",
-     "correct_answer": "None",
-     "options": "[\"None\", \"100\", \"1\", \"0\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "A node contains 10 \"Yes\" instances and 0 \"No\" instances. What is its entropy?",
-     "correct_answer": "0.00",
-     "options": "[\"0.25\", \"0.00\", \"0.50\", \"1.00\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What does the max_features hyperparameter control?",
-     "correct_answer": "The number of features considered when looking for the best split",
-     "options": "[\"The maximum number of leaves in the tree\", \"The number of features considered when looking for the best split\", \"The number of samples used during training\", \"The maximum number of output classes\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "A Decision Tree is overfitting the training data. Which action is most likely to reduce overfitting?",
-     "correct_answer": "Increase min_samples_leaf",
-     "options": "[\"Increase the number of classes\", \"Increase min_samples_leaf\", \"Decrease min_samples_leaf\", \"Increase max_depth\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Which statement best describes the ID3 algorithm?",
-     "correct_answer": "It builds decision trees by selecting attributes with the highest Information Gain",
-     "options": "[\"It uses the Gini Index to select attributes\", \"It builds decision trees by selecting attributes with the highest entropy.\", \"It is mainly used for regression tasks\", \"It builds decision trees by selecting attributes with the highest Information Gain\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Which hyperparameter combination is most likely to produce an overfitted tree?",
-     "correct_answer": "max_depth = None, min_samples_leaf = 1",
-     "options": "[\"max_depth = 5, min_samples_leaf = 5\", \"max_depth = 2, min_samples_leaf = 20\", \"max_depth = None, min_samples_leaf = 1\", \"max_depth = 3, min_samples_leaf = 10\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "CART implement an n-ary tree.",
-     "correct_answer": "FALSE",
-     "options": "[\"FALSE\", \"TRUE\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Given the Information Gains below, which attribute would ID3 choose?\nTemperature 0.12, Humidity 0.28, Wind 0.09, Outlook 0.21",
-     "correct_answer": "Humidity",
-     "options": "[\"Humidity\", \"Wind\", \"Temperature\", \"Outlook\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "This ensemble method works by fitting new models to the residual errors of prior models.",
-     "correct_answer": "Gradient Boosting",
-     "options": "[\"Gradient Boosting\", \"Pruning\", \"Bagging\", \"Random Forest\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "AdaBoost builds shallow trees known as _____.",
-     "correct_answer": "Decision stumps",
-     "options": "[\"Random forests\", \"Decision stumps\", \"Support vectors\", \"Decision trees\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "A type of SVM margin that is used when the data is linearly separable, and we don't want to have any misclassifications.",
-     "correct_answer": "Hard margin",
-     "options": "[\"Kernel margin\", \"Soft margin\", \"Support vector\", \"Hard margin\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In SVM, what is the default value of the gamma parameter?",
-     "correct_answer": "scale",
-     "options": "[\"scale\", \"1.0\", \"0.1\", \"auto\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "The _____ are methods that combine multiple ML models.",
-     "correct_answer": "Ensembles",
-     "options": "[\"Ensembles\", \"Hyperplanes\", \"Decision trees\", \"Kernels\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In random forest, this state considers all features to create different data samples.",
-     "correct_answer": "Bootstrapping",
-     "options": "[\"Bootstrapping\", \"Bagging\", \"Pruning\", \"Boosting\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Which ensemble method is applied by Random Forest?",
-     "correct_answer": "Bagging",
-     "options": "[\"Stacking\", \"Bagging\", \"Pruning\", \"Boosting\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What problem of Decision Trees is primarily addressed by Random Forest?",
-     "correct_answer": "Overfitting due to high variance",
-     "options": "[\"Slow training speed\", \"Overfitting due to high variance\", \"Lack of interpretability\", \"High bias\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Suppose we have a random forest model named rfc, which code will display its oob score?",
-     "correct_answer": "rfc.oob_score_",
-     "options": "[\"rfc.oob_score\", \"rfc.oob_score_\", \"oob_score_\", \"rfc.oobscore_\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "The first algorithm for random decision forests was created by ________.",
-     "correct_answer": "Tin Kam Ho",
-     "options": "[\"Tin Kam Ho\", \"Tim Kam Ho\", \"Tim Kan Ho\", \"Tin Kan Ho\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "During the training phase of Random Forest, each decision tree is trained using:",
-     "correct_answer": "A bootstrap sample of the training data",
-     "options": "[\"A single feature\", \"The entire dataset without modification\", \"A bootstrap sample of the training data\", \"Only the test data\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "This parameter is the random forest cross-validation method.",
-     "correct_answer": "oob_score",
-     "options": "[\"oob_score\", \"n_jobs\", \"criterion\", \"n_estimators\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "With reference to our notes, a common value for the number of features considered at each split in a classification problem is:",
-     "correct_answer": "√(Total Features)",
-     "options": "[\"Total Features / 2\", \"log2(Total Features)\", \"log(Total Features)\", \"√(Total Features)\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "A Random Forest model experiences overfitting. Which hyperparameter adjustment is most likely to help?",
-     "correct_answer": "Limit max_leaf_nodes or increase min_samples_leaf",
-     "options": "[\"Set random_state to 0\", \"Increase max_leaf_nodes indefinitely\", \"Limit max_leaf_nodes or increase min_samples_leaf\", \"Decrease n_estimators to 1\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "This parameter in the random forest determines how to split the node in each tree.",
-     "correct_answer": "criterion",
-     "options": "[\"criterion\", \"n_estimators\", \"n_jobs\", \"max_features\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What is the likely effect of increasing n_estimators from 10 to 200?",
-     "correct_answer": "Improves prediction stability but increases training time",
-     "options": "[\"Eliminates the need for bootstrapping\", \"Reduces the number of features used for training\", \"Decreases model accuracy significantly\", \"Improves prediction stability but increases training time\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Which hyperparameter combination is most likely to increase the predictive power of a Random Forest model?",
-     "correct_answer": "n_estimators=200, carefully tuned max_features",
-     "options": "[\"n_estimators=200, carefully tuned max_features\", \"n_estimators= default, max_features=default\", \"n_jobs=-1\", \"random_state=42\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "The _____ reduces overfitting by averaging trees that predict well.",
-     "correct_answer": "Random Forest",
-     "options": "[\"Ensembles\", \"Random Forest\", \"Gradient Boosting\", \"Decision Tree\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What is the primary function of n_jobs = -1?",
-     "correct_answer": "Uses all available processors for computation",
-     "options": "[\"Uses only one processor\", \"Limits the model to one tree\", \"Disables parallel processing\", \"Uses all available processors for computation\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What is the full form of ID3?",
-     "correct_answer": "Iterative Dichotomiser 3",
-     "options": "[\"Iterative Dichotometer 3\", \"Interactive Dichotomiser 3\", \"Iterative Decision Tree 3\", \"Iterative Dichotomiser 3\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What is the full form of CART?",
-     "correct_answer": "Classification and Regression Tree",
-     "options": "[\"Classification and Regression Tree\", \"Clustering and Regression Tree\", \"Classification and Random Tree\", \"Classification and Rule Tree\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Each node in a decision tree represents __________.",
-     "correct_answer": "Feature (attribute)",
-     "options": "[\"State\", \"Weight\", \"Feature (attribute)\", \"Class label\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In GBM, the ____ are updated according to the mistake rate of the training examples.",
-     "correct_answer": "Weights",
-     "options": "[\"Weights\", \"Weak learner\", \"Error\", \"Previous error\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Which hyperparameter is commonly adjusted together with learning_rate?",
-     "correct_answer": "n_estimators",
-     "options": "[\"n_estimators\", \"random_state\", \"max_features\", \"test_size\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "During the Gradient Boosting process, which of the following changes after each iteration?",
-     "correct_answer": "The residuals (errors) being predicted",
-     "options": "[\"The residuals (errors) being predicted\", \"The target classes\", \"The original training dataset\", \"The input features\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What is the primary purpose of the learning_rate parameter in a Gradient Boosting Classifier?",
-     "correct_answer": "To control the contribution of each tree to the final model",
-     "options": "[\"To select the best splitting criterion\", \"To determine the number of features used for training\", \"To determine the number of classes\", \"To control the contribution of each tree to the final model\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In GBM, what is the default value of n_estimators?",
-     "correct_answer": "100",
-     "options": "[\"10\", \"100\", \"5\", \"none\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "How does Gradient Boosting produce its final prediction?",
-     "correct_answer": "By summing the contributions of successive trees",
-     "options": "[\"By summing the contributions of successive trees\", \"By selecting the best-performing tree\", \"By averaging all tree outputs\", \"By majority voting among trees\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What is the primary objective of Gradient Boosting during training?",
-     "correct_answer": "Minimize a loss function using gradient descent",
-     "options": "[\"Minimize a loss function using gradient descent\", \"Maximize the number of trees in the ensemble\", \"Eliminate all residual errors in one iteration\", \"Randomly select training examples for each iteration\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "In GB, what may happen when the learning_rate is set too high?",
-     "correct_answer": "The model may converge faster but overfit the training data",
-     "options": "[\"The number of features increases automatically\", \"The model learns too slowly\", \"The model will always underfit\", \"The model may converge faster but overfit the training data\"]",
-     "times_missed": 0
-    },
-    {
-     "type": "multiple_choice",
-     "question": "What is the default value of gamma?",
-     "correct_answer": "1/n features",
-     "options": "[\"1-n features\", \"1\", \"n features\", \"1/n features\"]",
+     "question": "In k-NN, Euclidean distance (by default) is used to choose the right distance measure.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
      "question": "What is the primary goal of a Support Vector Machine (SVM)?",
      "correct_answer": "To find a hyperplane that best separates different classes of data points",
-     "options": "[\"To minimize the number of features in a dataset\", \"To create multiple decision trees\", \"To randomly group similar observations\", \"To find a hyperplane that best separates different classes of data points\"]",
+     "options": "[\"To create multiple decision trees\", \"To randomly group similar observations\", \"To minimize the number of features in a dataset\", \"To find a hyperplane that best separates different classes of data points\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "It computes the similarity between two data points in a transformed feature space.",
-     "correct_answer": "Kernel Function",
-     "options": "[\"Kernel Function\", \"Kernel method\", \"All the given options\", \"Kernel trick\"]",
+     "question": "Linear Regression is also known as Ordinal Least Squares.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "Why does SVM attempt to maximize the margin?",
-     "correct_answer": "To improve classification confidence",
-     "options": "[\"To improve classification confidence\", \"To reduce the dimensionality of data\", \"To eliminate the need for kernels\", \"To increase the number of support vectors\"]",
+     "question": "Which hyperparameter combination is most likely to produce an overfitted tree?",
+     "correct_answer": "max_depth = None, min_samples_leaf = 1",
+     "options": "[\"max_depth = 2, min_samples_leaf = 20\", \"max_depth = 5, min_samples_leaf = 5\", \"max_depth = None, min_samples_leaf = 1\", \"max_depth = 3, min_samples_leaf = 10\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "The _____ are the data points that are closest to the hyperplane.",
-     "correct_answer": "Support vector",
-     "options": "[\"Margin\", \"Hard margin\", \"Soft margin\", \"Support vector\"]",
+     "question": "ML is a research field at the intersection of __________, artificial intelligence, and computer science.",
+     "correct_answer": "Statistics",
+     "options": "[\"Economics\", \"Statistics\", \"Biology\", \"Physics\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In random forest, this state considers all features to create different data samples.",
+     "correct_answer": "Bootstrapping",
+     "options": "[\"Pruning\", \"Bootstrapping\", \"Boosting\", \"Bagging\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Each node in a decision tree represents __________.",
+     "correct_answer": "Feature (attribute)",
+     "options": "[\"Feature (attribute)\", \"State\", \"Weight\", \"Class label\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
      "question": "Which statement correctly describes the Kernel Trick?",
      "correct_answer": "It computes distances in a higher-dimensional space without explicitly transforming the data.",
-     "options": "[\"It selects the best support vectors automatically.\", \"It converts classification problems into regression problems.\", \"It reduces the number of features in the dataset.\", \"It computes distances in a higher-dimensional space without explicitly transforming the data.\"]",
+     "options": "[\"It selects the best support vectors automatically.\", \"It converts classification problems into regression problems.\", \"It computes distances in a higher-dimensional space without explicitly transforming the data.\", \"It reduces the number of features in the dataset.\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "What is the default value of the gamma hyperparameter in Scikit-learn's SVM (SVC)?",
-     "correct_answer": "scale",
-     "options": "[\"scale\", \"1.0\", \"auto\", \"0.1\"]",
+     "question": "In GBM, what is the default value of n_estimators?",
+     "correct_answer": "100",
+     "options": "[\"none\", \"100\", \"5\", \"10\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "In an n-dimensional feature space, the n is the number of features you are using to describe your target variable.",
-     "correct_answer": "True",
-     "options": "[\"True\", \"False\"]",
+     "question": "The KNN hyperparameter that determines the number of neighbors (scikit-learn).",
+     "correct_answer": "n_neighbors",
+     "options": "[\"k_neighbor\", \"n_neighbors\", \"neighbors\", \"k\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "It computes the similarity between two data points in a transformed feature space.",
+     "correct_answer": "Kernel Function",
+     "options": "[\"All the given options\", \"Kernel Function\", \"Kernel method\", \"Kernel trick\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the full form of OLS?",
+     "correct_answer": "Ordinary Least Squares",
+     "options": "[\"Oriented Least Squares\", \"Ordinary Least Squares\", \"Not in the options\", \"Ordinal Least Squares\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The _____ reduces overfitting by averaging trees that predict well.",
+     "correct_answer": "Random Forest",
+     "options": "[\"Gradient Boosting\", \"Decision Tree\", \"Ensembles\", \"Random Forest\"]",
      "times_missed": 0
     }
    ]
