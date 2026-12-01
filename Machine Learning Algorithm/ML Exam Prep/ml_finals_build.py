@@ -11,6 +11,7 @@ import math
 import os
 import random
 import re
+from collections import Counter
 from xml.sax.saxutils import escape
 
 import fitz
@@ -260,7 +261,7 @@ NEW_CARDS = [
      "False Positive Rate", ["True Positive Rate", "Precision", "Specificity"]),
     ("M5", "An AUC of 0.5 means the model is:",
      "No better than random guessing", ["A perfect classifier", "Worse than random guessing", "Correct on exactly half of the positives only"]),
-    ("M5", "Which code gives the probabilities of the positive class needed by roc_auc_score?",
+    ("M5", "Which code from the slides gives the positive-class probabilities passed to roc_auc_score?",
      "y_probs = model.predict_proba(X_test)[:, 1]",
      ["y_probs = model.predict(X_test)[:, 1]", "y_probs = model.predict_proba(X_test)[:, 0]", "y_probs = model.score(X_test)[:, 1]"]),
     # M5: regression metrics
@@ -320,6 +321,7 @@ TENNIS_SPLITS = {  # attribute: [(yes, no) per value], Play Tennis dataset from 
     "Humidity": [(3, 4), (6, 1)],
     "Wind": [(6, 2), (3, 3)],
 }
+GRID = {"n_estimators": [50, 100, 200], "max_depth": [None, 10, 20, 30], "min_samples_split": [2, 5, 10]}  # slide GridSearchCV
 
 
 def sec(heading, summary, refs, terms=(), facts=(), examples=(), mistakes=(), aids=(), tables=()):
@@ -444,9 +446,18 @@ SECTIONS = [
                   ("Worked Example: Gradient Boosting Prediction",
                    ["Regression: initial prediction 70, Tree 1 +8, Tree 2 +4, Tree 3 -2.",
                     "Final = 70 + 8 + 4 - 2 = 80 (added, not averaged).",
-                    "Classification: 0.50 + 0.20 + 0.10 - 0.05 = 0.75 > 0.50 threshold, so At-Risk."],
-                   "Gradient Boosting sums the scaled tree contributions; no voting occurs.")],
+                    "Classification (binary, log loss): the trees add to a raw score in log-odds, not to the probability.",
+                    "Initial raw score = log(0.50 / (1 - 0.50)) = 0, the log-odds of the starting probability 0.50.",
+                    "Raw score = 0 + 0.20 + 0.10 - 0.05 = 0.25 (each tree output is already scaled by the learning rate).",
+                    "Probability = 1 / (1 + e^-0.25) = 0.56 > 0.50 threshold, so At-Risk.",
+                    "Slide says 0.50 + 0.20 + 0.10 - 0.05 = 0.75 > 0.50: that adds tree outputs straight to a probability, "
+                    "which is not how the model predicts. The class (At-Risk) is the same here; if the exam copies the "
+                    "slide, its final score is 0.75."],
+                   "Regression 80; classification raw score 0.25, probability 0.56, At-Risk. Gradient Boosting sums the "
+                   "scaled tree outputs; no voting occurs.")],
         mistakes=["Gradient Boosting does not use majority voting; Random Forest votes (classification) or averages (regression).",
+                  "Binary Gradient Boosting classification adds the tree outputs to the log-odds raw score, then applies the "
+                  "sigmoid to get the probability; it does not add tree outputs to a probability.",
                   "The attribute is rfc.oob_score_ (trailing underscore); the constructor parameter is oob_score=True.",
                   "SA3 keyed the SVC gamma default as 'scale' in two items, and keyed a third item 'What is the default value of "
                   "gamma?' as 1/n features. Answer each the way the quiz keyed it.",
@@ -632,7 +643,7 @@ plt.ylabel("Inertia")
                     "C3: {1, 2, 3} and {1, 2, 5} are pruned because their subset {1, 2} is not frequent.",
                     "{1, 3, 5} = 2 and {2, 3, 5} = 2 survive. C4 {1, 2, 3, 5} has count 1, so stop.",
                     "Rules from {1, 3, 5} with minimum confidence 60%: {1, 3} → 5 = 2/3 = 66.67% selected; "
-                    "{1, 5} → 3 = 2/2 = 100% selected; 3 → {1, 5} = 2/4 = 50% rejected; 5 → {1, 3} = 50% rejected."],
+                    "{1, 5} → 3 = 2/2 = 100% selected; 3 → {1, 5} = 2/4 = 50% rejected; 5 → {1, 3} = 2/4 = 50% rejected."],
                    "Frequent itemsets {1, 3, 5} and {2, 3, 5}; rules with 50% confidence are rejected."),
                   ("Code: Market Basket Analysis In Python (Retail Video)", code("""
 import pandas as pd
@@ -781,13 +792,14 @@ df["Category"] = ordinal.fit_transform(df[["Grade"]])
         "models handle nonlinearities; polynomial transforms typically combine numerical data. The SVM notes show the same idea: "
         "adding a nonlinear feature lets a linear model separate the classes with a plane in a three-dimensional space, and the "
         "kernel trick gets this without computing the expansion. Scaling changes the range of numerical features: min-max "
-        "scaling to 0 and 1 (MinMaxScaler) and z-score scaling, also called standardization, to mean 0 and standard deviation 1 "
-        "(StandardScaler).",
+        "scaling maps the training data to 0 to 1 (MinMaxScaler) and z-score scaling, also called standardization, to mean 0 "
+        "and standard deviation 1 (StandardScaler).",
         REF_M4 + REF_M4_READING[:2] + REF_M2S3[-1:] + REF_M1[1:2],
         terms=[("Binning", "Continuous values into bins (categories); the inverse of one-hot encoding in IBM's description."),
                ("Feature cross", "Product of categorical features, e.g. edge (smooth, toothed, lobed) × arrangement (opposite, alternate)."),
                ("Polynomial transform", "New numerical feature from powers or products of numerical features."),
-               ("Min-max scaling", "x' = (x - min) / (max - min); values fall between 0 and 1."),
+               ("Min-max scaling", "x' = (x - min) / (max - min); the fitted (training) data falls between 0 and 1. An unseen "
+                                   "value below the training min or above the training max transforms below 0 or above 1."),
                ("Z-score scaling", "z = (x - mean) / standard deviation; mean 0, standard deviation 1.")],
         facts=[("Sparse crosses", "Crossing two sparse features gives an even sparser feature: 100 elements × 200 elements = "
                                   "20,000 elements."),
@@ -802,10 +814,10 @@ df["Category"] = ordinal.fit_transform(df[["Grade"]])
                    "Min-max gives 0.4; the z-score is 2.0 (two standard deviations above the mean).")],
         mistakes=["Binning turns numbers into categories; encoding turns categories into numbers. Do not mix them up.",
                   "Calling fit_transform on the test set leaks test information; use transform."],
-        aids=[("Scalers", "MinMax = Map to 0 to 1; Standard = Shift to mean 0, Stretch to standard deviation 1.")],
+        aids=[("Scalers", "MinMax = Map the training data to 0 to 1; Standard = Shift to mean 0, Stretch to standard deviation 1.")],
         tables=[("Scaling Comparison", ["", "MinMaxScaler", "StandardScaler"],
                  [["Formula", "(x - min) / (max - min)", "(x - mean) / standard deviation"],
-                  ["Result", "Values between 0 and 1", "Mean 0, standard deviation 1"],
+                  ["Result", "Training data between 0 and 1 (unseen values can fall outside)", "Mean 0, standard deviation 1"],
                   ["Other name", "Normalization", "Standardization (z-score, variance scaling)"]])]),
 
     sec("M5: Model Evaluation and Hyperparameter Tuning",
@@ -1037,8 +1049,10 @@ print(report)
                ("AUC = 0.5", "No better than random guessing (the diagonal line)."),
                ("0.5 < AUC < 1", "Has some ability to discriminate between classes (the slide plot shows AUC = 0.84)."),
                ("AUC < 0.5", "Worse than random guessing, not useful (the slide plot shows AUC = 0.31).")],
-        facts=[("Probabilities, not classes", "AUC needs probabilities: y_probs = model.predict_proba(X_test)[:, 1] (the "
-                                              "positive class column). Accuracy, precision, recall and F1 use y_pred = model.predict(X_test)."),
+        facts=[("Scores, not classes", "Binary ROC-AUC needs continuous scores, not predicted class labels: either the "
+                                       "positive-class probabilities, y_probs = model.predict_proba(X_test)[:, 1] (what the "
+                                       "slides use), or decision scores such as an SVM's model.decision_function(X_test). "
+                                       "Accuracy, precision, recall and F1 use y_pred = model.predict(X_test)."),
                ("Functions", "roc_auc_score(y_test, y_probs) gives the AUC; fpr, tpr, thresholds = roc_curve(y_test, y_probs) "
                              "gives the curve; auc(fpr, tpr) also gives the area."),
                ("Slide results", "Binary make_classification data with LogisticRegression: AUC-ROC 0.98, accuracy 0.97, "
@@ -1059,7 +1073,8 @@ plt.legend(loc="lower right")
 plt.show()
 """), "The navy dashed diagonal is the random classifier (AUC 0.5).")],
         mistakes=["The x-axis is FPR and the y-axis is TPR, not the other way round.",
-                  "Passing predict() output to roc_auc_score throws away the threshold information; use predict_proba()[:, 1]."],
+                  "Passing predict() output to roc_auc_score throws away the threshold information; pass predict_proba(X_test)[:, 1] "
+                  "or decision_function(X_test) scores."],
         aids=[("Axes", "Y = Yes caught (TPR); X = eXtra false alarms (FPR)."),
               ("AUC scale", "1 perfect, 0.5 coin flip, below 0.5 worse than a coin.")],
         tables=[("AUC Interpretation", ["AUC", "Meaning"],
@@ -1128,7 +1143,7 @@ FORMULAS = [
     ("Support", "Transactions containing the itemset / total transactions", "Popularity of an itemset (Apriori)."),
     ("Confidence", "Support(A and B) / Support(A)", "Reliability of the rule A → B."),
     ("Lift", "Support(A and B) / (Support(A) × Support(B))", "Strength of A → B: above 1 positive, below 1 negative."),
-    ("Min-max scaling", "(x - min) / (max - min)", "MinMaxScaler, values between 0 and 1."),
+    ("Min-max scaling", "(x - min) / (max - min)", "MinMaxScaler, training data between 0 and 1 (unseen values can fall outside)."),
     ("Z-score scaling", "(x - mean) / standard deviation", "StandardScaler, mean 0 and standard deviation 1."),
     ("Accuracy", "(TP + TN) / (TP + TN + FP + FN)", "Balanced classes."),
     ("Precision", "TP / (TP + FP)", "Cost of false positives is high."),
@@ -1192,7 +1207,8 @@ CRAM = [
                      "stratified (same class mix), LOOCV (folds = data points), ShuffleSplit."),
     ("M5 classification", "Accuracy (TP+TN)/all; precision TP/(TP+FP); recall TP/(TP+FN); F1 harmonic mean; specificity "
                           "TN/(TN+FP); FP = Type I, FN = Type II; tn, fp, fn, tp = cm.ravel()."),
-    ("M5 ROC", "x = FPR, y = TPR; AUC 1 perfect, 0.5 random, below 0.5 worse; use predict_proba(X_test)[:, 1]."),
+    ("M5 ROC", "x = FPR, y = TPR; AUC 1 perfect, 0.5 random, below 0.5 worse; pass scores (predict_proba(X_test)[:, 1] or "
+               "decision_function), not predict()."),
     ("M5 regression", "MAE, MSE (differentiable), RMSE = sqrt(MSE), R2 = coefficient of determination (not RMSE)."),
 ]
 
@@ -1254,85 +1270,66 @@ def kmeans_step(points, centroids):
     return labels, new
 
 
+def mean(values):
+    return sum(values) / len(values)
+
+
+def point(p):
+    return f"({p[0]:g}, {p[1]:g})"
+
+
+def fmt_set(items):
+    return "{" + ", ".join(map(str, sorted(items))) + "}"
+
+
+def transactions_line(transactions):
+    return ", ".join(f"T{i} {fmt_set(t)}" for i, t in enumerate(transactions, 1))
+
+
+def rule_side(items):
+    """A one-item side of a rule is written without braces: 3 → {1, 5}."""
+    return str(min(items)) if len(items) == 1 else fmt_set(items)
+
+
+def signed_terms(terms, spec):
+    """' + 8 + 4 - 2' style text for terms added to a running sum."""
+    return "".join((" - " if t < 0 else " + ") + format(abs(t), spec) for t in terms)
+
+
 def worked_numbers():
-    """Every number the note or the cards state, recomputed here: key -> formatted string."""
-    t, n = EDUREKA_LETTERS, EDUREKA_NUMBERS
+    """Card answers that are worked numbers, recomputed here: key -> formatted string."""
     labels, centroids = kmeans_step(KMEANS_POINTS, KMEANS_START)
-    labels_again, _ = kmeans_step(KMEANS_POINTS, centroids)
-    assert labels == labels_again == [0, 0, 1, 1]
     inertia = sum(math.dist(p, centroids[c]) ** 2 for p, c in zip(KMEANS_POINTS, labels))
-    tp, fp, fn, tn = CONFUSION["tp"], CONFUSION["fp"], CONFUSION["fn"], CONFUSION["tn"]
-    precision, recall = tp / (tp + fp), tp / (tp + fn)
+    tp, fp, fn = CONFUSION["tp"], CONFUSION["fp"], CONFUSION["fn"]
     pairs = list(zip(SPEC_TRUE, SPEC_PRED))
     spec_tn, spec_fp = pairs.count((0, 0)), pairs.count((0, 1))
-    mean_y = sum(REG_TRUE) / len(REG_TRUE)
-    ss_res = mse(REG_TRUE, REG_PRED) * len(REG_TRUE)
-    ss_tot = sum((v - mean_y) ** 2 for v in REG_TRUE)
-    left, right = [10, 12, 14], [50, 54]
-    weighted_mse = 3 / 5 * mse(left, [12] * 3) + 2 / 5 * mse(right, [52] * 2)
-    frequent_3 = apriori_levels(EDUREKA_NUMBERS, 2)[2]
+    n = EDUREKA_NUMBERS
     car_colors = ["Red", "Orange", "Blue", "Yellow", "Green", "Black", "Purple", "Brown"]
     return {
+        "kmeans_distance": f"{math.dist((4, 3), (1, 1)):.2f}",
+        "kmeans_centroid": point(centroids[0]),
+        "kmeans_inertia": f"{inertia:g}",
         "edureka_eliminated": "Item " + str(next(i for i in range(1, 6) if count(n, [i]) < 2)),
         "edureka_conf_13_5": f"{confidence(n, {1, 3}, {5}) * 100:.2f}%",
-        "edureka_conf_15_3": f"{confidence(n, {1, 5}, {3}) * 100:.0f}%",
-        "edureka_conf_3_15": f"{confidence(n, {3}, {1, 5}) * 100:.0f}%",
-        "edureka_count_12": str(count(n, {1, 2})),
-        "edureka_count_123": str(count(n, {1, 2, 3, 5})),
-        "letters_support_ad": f"{support(t, 'AD'):.1f}",
-        "letters_conf_ad": f"{confidence(t, 'A', 'D'):.2f}",
-        "letters_lift_ad": f"{lift(t, 'A', 'D'):.2f}",
-        "letters_lift_ca": f"{lift(t, 'C', 'A'):.2f}",
-        "letters_conf_bc_a": f"{confidence(t, 'BC', 'A'):.2f}",
-        "letters_lift_bc_a": f"{lift(t, 'BC', 'A'):.2f}",
-        "retail_conf": f"{0.21 / 0.35:.2f}",
-        "retail_lift": f"{0.21 / 0.35 / 0.24:.2f}",
-        "kmeans_distance": f"{math.dist((4, 3), (1, 1)):.2f}",
-        "kmeans_distance_b": f"{math.dist((2, 1), (5, 4)):.2f}",
-        "kmeans_centroid": f"({centroids[0][0]:g}, {centroids[0][1]:g})",
-        "kmeans_centroid_2": f"({centroids[1][0]:g}, {centroids[1][1]:g})",
-        "kmeans_inertia": f"{inertia:g}",
+        "edureka_frequent_3": " and ".join(fmt_set(s) for s in apriori_levels(n, 2)[2]),
+        "letters_lift_ad": f"{lift(EDUREKA_LETTERS, 'A', 'D'):.2f}",
         "entropy_9_5": f"{entropy(9, 5):.2f}",
-        "entropy_9_5_exact": f"{entropy(9, 5):.4f}",
-        "outlook_avg": f"{entropy(9, 5) - info_gain(TENNIS_SPLITS['Outlook']):.4f}",
-        "gain_outlook": f"{info_gain(TENNIS_SPLITS['Outlook']):.3f}",
-        "gain_humidity": f"{info_gain(TENNIS_SPLITS['Humidity']):.3f}",
-        "gain_wind": f"{info_gain(TENNIS_SPLITS['Wind']):.3f}",
-        "gain_temperature": f"{info_gain(TENNIS_SPLITS['Temperature']):.3f}",
-        "mse_before_split": f"{mse([10, 12, 14, 50, 54], [28] * 5):.1f}",
-        "weighted_mse": f"{weighted_mse:.1f}",
-        "gini_5_5": f"{1 - 0.5 ** 2 - 0.5 ** 2:.1f}",
-        "gb_regression": f"{70 + 8 + 4 - 2}",
-        "gb_classification": f"{0.50 + 0.20 + 0.10 - 0.05:.2f}",
         "oob_share": f"{math.exp(-1) * 100:.0f}%",
-        "slice_columns": str(len(range(1, 14))),
+        "hyperplane_dims": str(3 - 1),
+        "cross_size": f"{100 * 200:,}",
+        "onehot_columns": str(len(car_colors)),
         "minmax": f"{(30 - 10) / (60 - 10):.1f}",
         "zscore": f"{(70 - 50) / 10:.1f}",
-        "cross_size": f"{100 * 200:,}",
-        "grid_combos": str(3 * 4 * 3),
-        "grid_fits": str(3 * 4 * 3 * 5),
+        "grid_combos": str(math.prod(len(values) for values in GRID.values())),
         "iris_validation": str(round(round(150 * 0.8) * 0.25)),
-        "iris_train": str(round(150 * 0.8) - round(round(150 * 0.8) * 0.25)),
-        "accuracy": f"{(tp + tn) / (tp + tn + fp + fn):.2f}",
-        "precision": f"{precision:.2f}",
-        "recall": f"{recall:.2f}",
-        "f1": f"{2 * precision * recall / (precision + recall):.2f}",
-        "specificity_matrix": f"{tn / (tn + fp):.2f}",
-        "accuracy_50_40": f"{(50 + 40) / 100:.2f}",
+        "kfold_train_folds": str(5 - 1),
+        "loocv_iris": str(150),
+        "precision": f"{tp / (tp + fp):.2f}",
+        "recall": f"{tp / (tp + fn):.2f}",
         "f1_half": f"{2 * 0.5 * 1.0 / 1.5:.2f}",
         "specificity_code": f"{spec_tn / (spec_tn + spec_fp):.2f}",
         "user_data_correct": str(65 + 28),
-        "mae": f"{sum(abs(v - g) for v, g in zip(REG_TRUE, REG_PRED)) / len(REG_TRUE):.2f}",
-        "mse": f"{mse(REG_TRUE, REG_PRED):.2f}",
-        "rmse_small": f"{math.sqrt(mse(REG_TRUE, REG_PRED)):.2f}",
-        "r2": f"{1 - ss_res / ss_tot:.2f}",
-        "rmse_prices": f"{math.sqrt(mse(PRICES_TRUE, PRICES_PRED)):.2f}",
-        "r2_negative": f"{1 - 11623 / 1320:.1f}",
-        "edureka_frequent_3": " and ".join("{" + ", ".join(map(str, sorted(s))) + "}" for s in frequent_3),
-        "onehot_columns": str(len(car_colors)),
-        "kfold_train_folds": str(5 - 1),
-        "loocv_iris": str(150),
-        "hyperplane_dims": str(3 - 1),
+        "mae": f"{sum(abs(y - p) for y, p in zip(REG_TRUE, REG_PRED)) / len(REG_TRUE):.2f}",
     }
 
 
@@ -1364,16 +1361,275 @@ CARD_NUMBERS = {
     "In Random Forest bootstrap sampling": "oob_share",
 }
 
-# How each number appears in the note when the bare number alone would be ambiguous: key -> phrase template
-NOTE_PHRASE = {
-    "edureka_count_12": "{{1, 2}} = {}", "edureka_count_123": "C4 {{1, 2, 3, 5}} has count {}",
-    "edureka_conf_15_3": "2/2 = {}", "edureka_conf_3_15": "2/4 = {}", "letters_support_ad": "support 2/5 = {}",
-    "iris_train": "{} training", "iris_validation": "120 × 0.25 = {}", "user_data_correct": "65 + 28 = {}",
-    "grid_combos": "3 × 4 × 3 = {}", "grid_fits": "36 × 5 = {}", "gb_regression": "- 2 = {}", "slice_columns": "{} columns",
-    "minmax": "20 / 50 = {}", "zscore": "/ 10 = {}", "gini_5_5": "0.5^2) = {}", "entropy_9_5": "(about {})",
-    "f1_half": "/ 1.5 = {}", "onehot_columns": "8 colors becomes {} one-hot columns", "kfold_train_folds": "trains on {} folds",
-    "loocv_iris": "LOOCV on iris trains {} models", "hyperplane_dims": "a {}-dimensional plane in 3-D",
-}
+
+# Note expectations: (label, part, phrase). The label names one worked example, property, key term, memory aid,
+# self-check question or section (for mistakes); the part is a step number, "answer", "property", "term", "aid",
+# "self-check" or "mistake N". Each phrase is built from recomputed values and must sit in that exact part.
+def expect_trees(v):
+    """M1 and M2S3 worked numbers."""
+    ex = "Worked Example: Columns In A Slice"
+    columns = len(range(1, 14))
+    out = [(ex, 0, "df_array[:, 1:14] keeps columns 1 up to, but not including, 14"),
+           (ex, 1, f"14 - 1 = {columns} columns"),
+           (ex, "answer", f"{columns} columns")]
+
+    ex = "Worked Example: Entropy And Information Gain On Play Tennis"
+    outlook = TENNIS_SPLITS["Outlook"]
+    yes, no = sum(y for y, _ in outlook), sum(n for _, n in outlook)
+    total = yes + no
+    root = entropy(yes, no)
+    values = [entropy(y, n) for y, n in outlook]
+    shown = [f"{e:.3f}" if e else "0" for e in values]
+    average = sum((y + n) / total * e for (y, n), e in zip(outlook, values))
+    gains = {name: f"{info_gain(splits):.3f}" for name, splits in TENNIS_SPLITS.items()}
+    assert max(TENNIS_SPLITS, key=lambda name: info_gain(TENNIS_SPLITS[name])) == "Outlook"
+    named = "; ".join(f"{name} ({y} Yes, {n} No) = {e}" for name, (y, n), e in zip(["sunny", "rain", "overcast"], outlook, shown))
+    weighted = " + ".join(f"({y + n}/{total})({e})" for (y, n), e in zip(outlook, shown))
+    out += [(ex, 0, f"Root: {yes} Yes, {no} No out of {total}"),
+            (ex, 1, f"E(S) = -({yes}/{total}) log2({yes}/{total}) - ({no}/{total}) log2({no}/{total}) = {root:.4f} "
+                    f"(about {v['entropy_9_5']})"),
+            (ex, 2, named),
+            (ex, 3, f"I(Outlook) = {weighted} = {average:.4f}"),
+            (ex, 3, "(the notes write 0.693)"),  # the Drive notes' own rounding, quoted as written
+            (ex, 4, f"Gain(Outlook) = {root:.4f} - {average:.4f} = {gains['Outlook']}"),
+            (ex, 5, f"Other gains: Humidity {gains['Humidity']}, Wind {gains['Wind']}, Temperature {gains['Temperature']}"),
+            (ex, "answer", f"Outlook has the highest information gain ({gains['Outlook']})")]
+
+    ex = "Worked Example: Weighted MSE For A Regression Split"
+    node, left, right = [10, 12, 14, 50, 54], [10, 12, 14], [50, 54]
+    node_mse, left_mse, right_mse = (mse(xs, [mean(xs)] * len(xs)) for xs in (node, left, right))
+    split_mse = len(left) / len(node) * left_mse + len(right) / len(node) * right_mse
+    out += [(ex, 0, f"Node targets: {', '.join(map(str, node))}. Mean = {mean(node):g}, MSE = {node_mse:.1f}"),
+            (ex, 1, f"Left node {', '.join(map(str, left))}: mean {mean(left):g}, MSE = {left_mse:.2f}. "
+                    f"Right node {', '.join(map(str, right))}: mean {mean(right):g}, MSE = {right_mse:g}"),
+            (ex, 2, f"Weighted MSE = ({len(left)}/{len(node)})({left_mse:.2f}) + ({len(right)}/{len(node)})({right_mse:g}) "
+                    f"= {split_mse:.1f}"),
+            (ex, "answer", f"drops the error from {node_mse:.1f} to a weighted MSE of {split_mse:.1f}")]
+
+    ex = "Worked Example: Gradient Boosting Prediction"
+    start, trees = 70, [8, 4, -2]
+    p0, outputs = 0.50, [0.20, 0.10, -0.05]  # slide numbers, read as scaled tree outputs in log-odds
+    raw0 = math.log(p0 / (1 - p0))
+    raw = raw0 + sum(outputs)
+    prob = 1 / (1 + math.exp(-raw))
+    assert prob > 0.5
+    out += [(ex, 0, f"Regression: initial prediction {start}, " + ", ".join(f"Tree {i} {t:+d}" for i, t in enumerate(trees, 1))),
+            (ex, 1, f"Final = {start}{signed_terms(trees, 'g')} = {start + sum(trees)}"),
+            (ex, 3, f"Initial raw score = log({p0:.2f} / (1 - {p0:.2f})) = {raw0:g}, the log-odds of the starting "
+                    f"probability {p0:.2f}"),
+            (ex, 4, f"Raw score = {raw0:g}{signed_terms(outputs, '.2f')} = {raw:.2f}"),
+            (ex, 5, f"Probability = 1 / (1 + e^-{raw:.2f}) = {prob:.2f} > {0.5:.2f} threshold, so At-Risk"),
+            (ex, 6, f"Slide says {p0:.2f}{signed_terms(outputs, '.2f')} = {p0 + sum(outputs):.2f} > {0.5:.2f}"),
+            (ex, 6, f"its final score is {p0 + sum(outputs):.2f}"),
+            (ex, "answer", f"Regression {start + sum(trees)}; classification raw score {raw:.2f}, probability {prob:.2f}, At-Risk")]
+
+    p = 5 / (5 + 5)
+    oob = round(100 * math.exp(-1))
+    out += [("Gini impurity", "term", "0 = perfectly pure"),
+            ("Gini impurity", "term", f"A node with 5 Yes and 5 No: 1 - ({p:g}^2 + {p:g}^2) = {1 - 2 * p * p:g}"),
+            ("Out-of-bag (OOB) samples", "term", f"roughly {oob}% of rows"),
+            ("oob_score", "property", f"About {100 - oob}% of rows train a tree; the other {oob}% are OOB"),
+            ("Hyperplane size", "aid", "an (n - 1)-dimensional hyperplane: a line in 2-D"),
+            ("Hyperplane size", "aid", f"a {v['hyperplane_dims']}-dimensional plane in 3-D")]
+    return out
+
+
+def expect_kmeans(v):
+    """M3 K-means worked numbers."""
+    ex = "Worked Example: One K-Means Iteration By Hand"
+    a, b, c, d = KMEANS_POINTS
+    c1, c2 = KMEANS_START
+    labels, centroids = kmeans_step(KMEANS_POINTS, KMEANS_START)
+    labels_again, _ = kmeans_step(KMEANS_POINTS, centroids)
+    assert labels == labels_again == [0, 0, 1, 1]  # A, B in C1 and C, D in C2; nobody moves on the second pass
+    squared = [math.dist(p, centroids[k]) ** 2 for p, k in zip(KMEANS_POINTS, labels)]
+    inertia = f"{sum(squared):g}"
+    return [(ex, 0, f"Points A{a}, B{b}, C{c}, D{d}; k = {len(KMEANS_START)}; start with C1 = {c1} and C2 = {c2}"),
+            (ex, 1, f"B: distance to C1 = {math.dist(b, c1):.2f}, to C2 = {math.dist(b, c2):.2f}, so B joins C{labels[1] + 1}"),
+            (ex, 2, f"C: distance to C1 = sqrt({c[0] - c1[0]}^2 + {c[1] - c1[1]}^2) = {math.dist(c, c1):.2f}, "
+                    f"to C2 = {math.dist(c, c2):.2f}, so C joins C{labels[2] + 1}"),
+            (ex, 3, f"Update: C1 = mean of A and B = {point(centroids[0])}; C2 = mean of C and D = {point(centroids[1])}"),
+            (ex, 5, f"Inertia = {' + '.join(f'{s:g}' for s in squared)} = {inertia}"),
+            (ex, "answer", f"centroids {point(centroids[0])} and {point(centroids[1])}, inertia {inertia}")]
+
+
+def expect_rules(v):
+    """M3 support, confidence and lift worked numbers (items A to E and the retail video)."""
+    t = EDUREKA_LETTERS
+    ex = "Worked Example: Support, Confidence And Lift (Items A To E)"
+    rules = [("A", "D"), ("C", "A"), ("A", "C"), ("BC", "A")]
+    assert [r for r in rules if lift(t, *r) > 1] == [("A", "D")]
+    bread, butter, both = 0.35, 0.24, 0.21  # supports printed in the retail video
+    return [(ex, 0, f"Transactions: {transactions_line(t)}"),
+            (ex, 1, f"A → D: support {count(t, 'AD')}/{len(t)} = {support(t, 'AD'):g}, confidence {count(t, 'AD')}/"
+                    f"{count(t, 'A')} = {confidence(t, 'A', 'D'):.2f}, lift {support(t, 'AD'):g} / ({support(t, 'A'):g} × "
+                    f"{support(t, 'D'):g}) = {v['letters_lift_ad']}"),
+            (ex, 2, f"C → A: support {support(t, 'AC'):g}, confidence {count(t, 'AC')}/{count(t, 'C')} = "
+                    f"{confidence(t, 'C', 'A'):g}, lift {support(t, 'AC'):g} / ({support(t, 'C'):g} × {support(t, 'A'):g}) = "
+                    f"{lift(t, 'C', 'A'):.2f}"),
+            (ex, 3, f"A → C: support {support(t, 'AC'):g}, confidence {confidence(t, 'A', 'C'):.2f}, lift {lift(t, 'A', 'C'):.2f}"),
+            (ex, 4, f"B, C → A: support {count(t, 'ABC')}/{len(t)} = {support(t, 'ABC'):g}, confidence {count(t, 'ABC')}/"
+                    f"{count(t, 'BC')} = {confidence(t, 'BC', 'A'):.2f}, lift {lift(t, 'BC', 'A'):.2f}"),
+            (ex, "answer", f"Only A → D has lift above 1 ({v['letters_lift_ad']})"),
+            ("Lift of A → D in the A to E example?", "self-check", v["letters_lift_ad"]),
+            ("Retail video results", "property", f"Bread support {bread}, fruits 0.18, juice 0.24, butter {butter}, "
+                                                 f"bread and butter {both}"),
+            ("Retail video results", "property", "confidence 0.61 and lift 2.4 as printed by mlxtend"),
+            ("Retail video results", "property", f"{both} / {bread} = {both / bread:.2f} and {both / bread:.2f} / {butter} = "
+                                                 f"{both / bread / butter:.2f}")]
+
+
+def expect_apriori(v):
+    """M3 Apriori worked numbers (Edureka video, minimum support count 2, minimum confidence 60%)."""
+    n, minimum, min_conf = EDUREKA_NUMBERS, 2, 0.6
+    items = sorted(set().union(*n))
+    f1 = [i for i in items if count(n, [i]) >= minimum]
+    eliminated = [i for i in items if i not in f1]
+    pairs = [{a, b} for a in f1 for b in f1 if a < b]
+    f2 = [p for p in pairs if count(n, p) >= minimum]
+    dropped = [p for p in pairs if p not in f2]
+    joined = sorted({frozenset(a | b) for a in f2 for b in f2 if len(a | b) == 3}, key=sorted)
+    pruned = [c for c in joined if any(c - {x} not in f2 for x in c)]
+    f3 = [c for c in joined if c not in pruned and count(n, c) >= minimum]
+    c4 = set().union(*f3)
+    assert len(eliminated) == 1 and f3 == apriori_levels(n, minimum)[2] and count(n, c4) < minimum
+    rules = [({1, 3}, {5}), ({1, 5}, {3}), ({3}, {1, 5}), ({5}, {1, 3})]
+    assert all(a | b == f3[0] for a, b in rules)
+    rule_text = "; ".join(
+        f"{rule_side(a)} → {rule_side(b)} = {count(n, a | b)}/{count(n, a)} = {round(confidence(n, a, b) * 100, 2):g}% "
+        + ("selected" if confidence(n, a, b) >= min_conf else "rejected") for a, b in rules)
+    rejected = {round(confidence(n, a, b) * 100, 2) for a, b in rules if confidence(n, a, b) < min_conf}
+    assert len(rejected) == 1
+    ex = "Worked Example: Apriori With Minimum Support Count 2"
+    return [(ex, 0, transactions_line(n)),
+            (ex, 1, f"C1 counts: {', '.join(f'{i} = {count(n, [i])}' for i in items)}. Item {eliminated[0]} "
+                    f"(count {count(n, eliminated)}) is eliminated, F1 = {fmt_set(f1)}"),
+            (ex, 2, f"C2 counts: {', '.join(f'{fmt_set(p)} = {count(n, p)}' for p in pairs)}. "
+                    f"Drop {' and '.join(map(fmt_set, dropped))}"),
+            (ex, 3, f"C3: {' and '.join(map(fmt_set, pruned))} are pruned because their subset "
+                    f"{' and '.join(map(fmt_set, dropped))} is not frequent"),
+            (ex, 4, f"{' and '.join(f'{fmt_set(c)} = {count(n, c)}' for c in f3)} survive. "
+                    f"C4 {fmt_set(c4)} has count {count(n, c4)}, so stop"),
+            (ex, 5, f"Rules from {fmt_set(f3[0])} with minimum confidence {min_conf:.0%}: {rule_text}"),
+            (ex, "answer", f"Frequent itemsets {' and '.join(map(fmt_set, f3))}; rules with {min(rejected):g}% confidence "
+                           f"are rejected")]
+
+
+def expect_scaling(v):
+    """M4 worked numbers."""
+    ex = "Worked Example: Min-Max And Z-Score Scaling"
+    x, low, high = 30, 10, 60
+    z_x, mu, sd = 70, 50, 10
+    return [(ex, 0, f"Min-max: x = {x}, min = {low}, max = {high}: ({x} - {low}) / ({high} - {low}) = {x - low} / "
+                    f"{high - low} = {v['minmax']}"),
+            (ex, 1, f"Z-score: x = {z_x}, mean = {mu}, standard deviation = {sd}: ({z_x} - {mu}) / {sd} = {v['zscore']}"),
+            (ex, "answer", f"Min-max gives {v['minmax']}; the z-score is {v['zscore']}"),
+            ("Sparse crosses", "property", f"100 elements × 200 elements = {v['cross_size']} elements"),
+            ("Count the columns", "property", f"8 colors becomes {v['onehot_columns']} one-hot columns")]
+
+
+def expect_tuning(v):
+    """M5 grid search and split-size worked numbers."""
+    ex = "Worked Example: Counting Grid Search Combinations"
+    sizes = [len(values) for values in GRID.values()]
+    combos, folds = math.prod(sizes), 5
+    out = [(ex, 0, f"n_estimators has {sizes[0]} values, max_depth has {sizes[1]}, min_samples_split has {sizes[2]}"),
+           (ex, 1, f"Combinations = {' × '.join(map(str, sizes))} = {combos}"),
+           (ex, 2, f"With cv={folds} each combination is trained {folds} times: {combos} × {folds} = {combos * folds} fits"),
+           (ex, "answer", f"{combos} combinations ({combos * folds} fits with {folds}-fold cross-validation)")]
+
+    ex = "Worked Example: Split Sizes On Iris (150 Samples)"
+    total, first, second = 150, 0.2, 0.25
+    test = round(total * first)
+    rest = total - test
+    validation = round(rest * second)
+    train = rest - validation
+    share = [round(100 * k / total) for k in (train, validation, test)]
+    out += [(ex, 0, f"train_test_split(X, y, test_size={first}): test = {total} × {first} = {test}, training = {rest}"),
+            (ex, 1, f"Second split of the {rest} with test_size={second}: validation = {rest} × {second} = {validation}, "
+                    f"training = {train}"),
+            (ex, 2, f"Final split: {train} training, {validation} validation, {test} test ({share[0]}%, {share[1]}%, {share[2]}%)"),
+            (ex, 3, f"{folds}-fold CV: each round trains on {v['kfold_train_folds']} folds and validates on 1. "
+                    f"LOOCV on iris trains {v['loocv_iris']} models"),
+            (ex, "answer", f"{train} / {validation} / {test}."),
+            (ex, "answer", "The slide comment says '80% - 20% of the remaining 80%'"),  # quoted as written on the slide
+            (ex, "answer", f"test_size={second} means {100 - 100 * second:g}% / {100 * second:g}% of it"),
+            ("Iris (150) split 0.2 then 0.25: train, validation, test sizes?", "self-check",
+             f"{train} training, {validation} validation, {test} test")]
+    return out
+
+
+def expect_classification(v):
+    """M5 classification-metric worked numbers."""
+    tp, fp, fn, tn = (CONFUSION[k] for k in ("tp", "fp", "fn", "tn"))
+    total = tp + fp + fn + tn
+    accuracy, specificity = (tp + tn) / total, tn / (tn + fp)
+    precision, recall = tp / (tp + fp), tp / (tp + fn)
+    f1 = 2 * precision * recall / (precision + recall)
+    ex = "Worked Example: Metrics From The Slide Confusion Matrix"
+    out = [(ex, 0, f"TP = {tp}, FP = {fp}, FN = {fn}, TN = {tn} (total {total})"),
+           (ex, 1, f"Accuracy = ({tp} + {tn}) / {total} = {accuracy:.2f}"),
+           (ex, 2, f"Precision = {tp} / ({tp} + {fp}) = {v['precision']}"),
+           (ex, 3, f"Recall = {tp} / ({tp} + {fn}) = {v['recall']}"),
+           (ex, 4, f"F1 = 2 × {v['precision']} × {v['recall']} / ({v['precision']} + {v['recall']}) = {f1:.2f}"),
+           (ex, 5, f"Specificity = {tn} / ({tn} + {fp}) = {specificity:.2f}"),
+           (ex, "answer", f"Accuracy {accuracy:.2f}, precision {v['precision']}, recall {v['recall']}, F1 {f1:.2f}, "
+                          f"specificity {specificity:.2f}")]
+
+    ex = "Worked Example: Accuracy And Specificity From The Slides"
+    s_tp, s_tn, s_fp, s_fn = 50, 40, 5, 5
+    small_accuracy = (s_tp + s_tn) / (s_tp + s_tn + s_fp + s_fn)
+    cm = [[65, 3], [4, 28]]  # user_data confusion matrix printed on the slide
+    correct, wrong = cm[0][0] + cm[1][1], cm[1][0] + cm[0][1]
+    pairs = list(zip(SPEC_TRUE, SPEC_PRED))
+    c_tn, c_fp, c_fn, c_tp = (pairs.count(k) for k in ((0, 0), (0, 1), (1, 0), (1, 1)))
+    out += [(ex, 0, f"Accuracy example: TP {s_tp}, TN {s_tn}, FP {s_fp}, FN {s_fn}: ({s_tp} + {s_tn}) / "
+                    f"{s_tp + s_tn + s_fp + s_fn} = {small_accuracy:.2f}"),
+            (ex, 1, f"user_data matrix [[{cm[0][0]} {cm[0][1]}] [{cm[1][0]} {cm[1][1]}]]: correct = {cm[0][0]} + {cm[1][1]} = "
+                    f"{correct}, incorrect = {cm[1][0]} + {cm[0][1]} = {wrong}"),
+            (ex, 2, f"Specificity code: y_true = {SPEC_TRUE}, y_pred = {SPEC_PRED}"),
+            (ex, 3, f"cm = [[{c_tn} {c_fp}] [{c_fn} {c_tp}]] so TN = {c_tn}, FP = {c_fp}, FN = {c_fn}, TP = {c_tp}; "
+                    f"specificity = {c_tn} / {c_tn + c_fp} = {v['specificity_code']}"),
+            (ex, "answer", f"{small_accuracy:.2f} accuracy; {correct} correct predictions; specificity {v['specificity_code']}")]
+
+    p, r = 0.5, 1.0
+    out.append(("M5: Classification Metrics", "mistake 4",
+                f"precision {p} and recall {r} give F1 = 2 × {p} × {r} / {p + r} = {v['f1_half']}, not {(p + r) / 2:.2f}"))
+    return out
+
+
+def expect_regression(v):
+    """M5 regression-metric worked numbers."""
+    errors = [abs(y - p) for y, p in zip(REG_TRUE, REG_PRED)]
+    squares = [e ** 2 for e in errors]
+    n = len(errors)
+    mse_value = mse(REG_TRUE, REG_PRED)
+    mean_y = mean(REG_TRUE)
+    ss_res, ss_tot = sum(squares), sum((y - mean_y) ** 2 for y in REG_TRUE)
+    r2 = 1 - ss_res / ss_tot
+    price_errors = [abs(y - p) for y, p in zip(PRICES_TRUE, PRICES_PRED)]
+    price_mse = mse(PRICES_TRUE, PRICES_PRED)
+    price_rmse = math.sqrt(price_mse)
+    ex = "Worked Example: The Slide Regression Numbers"
+    return [(ex, 0, f"true_values = {REG_TRUE}; predicted_values = {REG_PRED}"),
+            (ex, 1, f"Absolute errors {', '.join(f'{e:.1f}' for e in errors)}: MAE = {sum(errors):.1f} / {n} = {v['mae']}"),
+            (ex, 2, f"Squared errors {', '.join(f'{s:.2f}' for s in squares)}: MSE = {ss_res:.2f} / {n} = {mse_value:.3f}, "
+                    f"printed as {mse_value:.2f}"),
+            (ex, 3, f"RMSE = sqrt({mse_value:.3f}) = {math.sqrt(mse_value):.2f}"),
+            (ex, 4, f"Mean of y = {mean_y:.2f}, SStot = {ss_tot:.3f}, R2 = 1 - {ss_res:.2f} / {ss_tot:.3f} = {r2:.2f}"),
+            (ex, 5, f"House prices: errors {', '.join(f'{e:g}' for e in price_errors)}; MSE = {price_mse:,.0f}; "
+                    f"RMSE = {price_rmse:.2f}"),
+            (ex, "answer", f"MAE {v['mae']}, MSE {mse_value:.2f}, R2 {r2:.2f}, house-price RMSE {price_rmse:.2f}"),
+            ("Code: Regression Metrics From The Slides", "answer",
+             f"MAE {v['mae']}, MSE {mse_value:.2f}, RMSE {price_rmse:.2f} and R2 {r2:.2f}"),
+            ("R2 < 0", "property", "a line forced through y = 150 at x = 0"),  # the slide's inputs
+            ("R2 < 0", "property", f"R2 = 1 - 11623 / 1320 = {1 - 11623 / 1320:.1f}"),
+            ("Compute the MAE of the slide regression example.", "self-check", f"MAE = {sum(errors):.1f} / {n} = {v['mae']}")]
+
+
+def note_expectations(v):
+    return (expect_trees(v) + expect_kmeans(v) + expect_rules(v) + expect_apriori(v) + expect_scaling(v)
+            + expect_tuning(v) + expect_classification(v) + expect_regression(v))
 
 
 # ---------------------------------------------------------------- build
@@ -1614,18 +1870,47 @@ def check_note(note):
         assert item["answer"].lower() in sections_text, "self-check answer not in the note: " + item["answer"]
 
 
+NUMBER = re.compile(r"(?<![A-Za-z_.\d])\d+(?:[.,]\d+)*")  # skips names such as C1, T1, F1, R2, log2
+
+
+def note_parts(note):
+    """Labelled pieces of note text: (label, part) -> list of texts (a label must name exactly one piece)."""
+    rows = []
+    for s in note["content"]["sections"]:
+        for ex in s["worked_examples"]:
+            rows += [(ex["problem"], i, step) for i, step in enumerate(ex["steps"])]
+            rows.append((ex["problem"], "answer", ex["answer"]))
+        rows += [(p["name"], "property", p["statement"]) for p in s["properties"]]
+        rows += [(t["term"], "term", t["definition"]) for t in s["key_terms"]]
+        rows += [(a["label"], "aid", a["text"]) for a in s["memory_aids"]]
+        rows += [(s["heading"], f"mistake {i}", m) for i, m in enumerate(s["common_mistakes"])]
+    rows += [(item["question"], "self-check", item["answer"]) for item in note["content"]["self_check"]]
+    parts = {}
+    for label, part, text in rows:
+        parts.setdefault((label, part), []).append(text)
+    return parts
+
+
 def check_worked_numbers(note, deck):
+    """Every recomputed phrase must sit in its own step, answer or entry, and every number in a worked-example step,
+    or in a checked entry, must come from a recomputed phrase."""
     numbers = worked_numbers()
-    note_text = json.dumps(note, ensure_ascii=False)
-    for key, value in numbers.items():
-        phrase = NOTE_PHRASE.get(key, "{}").format(value)
-        assert phrase in note_text, f"{key}: '{phrase}' not in the note"
+    parts = note_parts(note)
+    expected = {}
+    for label, part, phrase in note_expectations(numbers):
+        expected.setdefault((label, part), []).append(phrase)
+    worked = {key for key in parts if key[0].startswith("Worked Example")}
+    for key in worked | set(expected):
+        assert len(parts.get(key, [])) == 1, f"{key}: not exactly one note part"
+        text, phrases = parts[key][0], expected.get(key, [])
+        for phrase in phrases:
+            assert phrase in text, f"{key}: '{phrase}' not in '{text}'"
+        unchecked = Counter(NUMBER.findall(text)) - Counter(NUMBER.findall(" ".join(phrases)))
+        assert not unchecked, f"{key}: numbers {sorted(unchecked.elements())} not recomputed in '{text}'"
     for prefix, key in CARD_NUMBERS.items():
         matches = [c for c in deck["cards"] if c["question"].startswith(prefix)]
         assert len(matches) == 1, prefix
         assert matches[0]["correct_answer"] == numbers[key], f"{prefix}: {matches[0]['correct_answer']} != {numbers[key]}"
-    levels = apriori_levels(EDUREKA_NUMBERS, 2)
-    assert [sorted(s) for s in levels[2]] == [[1, 3, 5], [2, 3, 5]] and len(levels) == 3
 
 
 def check_pdf(note):

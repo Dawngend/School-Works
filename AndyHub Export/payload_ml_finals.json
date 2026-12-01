@@ -273,13 +273,18 @@
         "steps": [
          "Regression: initial prediction 70, Tree 1 +8, Tree 2 +4, Tree 3 -2.",
          "Final = 70 + 8 + 4 - 2 = 80 (added, not averaged).",
-         "Classification: 0.50 + 0.20 + 0.10 - 0.05 = 0.75 > 0.50 threshold, so At-Risk."
+         "Classification (binary, log loss): the trees add to a raw score in log-odds, not to the probability.",
+         "Initial raw score = log(0.50 / (1 - 0.50)) = 0, the log-odds of the starting probability 0.50.",
+         "Raw score = 0 + 0.20 + 0.10 - 0.05 = 0.25 (each tree output is already scaled by the learning rate).",
+         "Probability = 1 / (1 + e^-0.25) = 0.56 > 0.50 threshold, so At-Risk.",
+         "Slide says 0.50 + 0.20 + 0.10 - 0.05 = 0.75 > 0.50: that adds tree outputs straight to a probability, which is not how the model predicts. The class (At-Risk) is the same here; if the exam copies the slide, its final score is 0.75."
         ],
-        "answer": "Gradient Boosting sums the scaled tree contributions; no voting occurs."
+        "answer": "Regression 80; classification raw score 0.25, probability 0.56, At-Risk. Gradient Boosting sums the scaled tree outputs; no voting occurs."
        }
       ],
       "common_mistakes": [
        "Gradient Boosting does not use majority voting; Random Forest votes (classification) or averages (regression).",
+       "Binary Gradient Boosting classification adds the tree outputs to the log-odds raw score, then applies the sigmoid to get the probability; it does not add tree outputs to a probability.",
        "The attribute is rfc.oob_score_ (trailing underscore); the constructor parameter is oob_score=True.",
        "SA3 keyed the SVC gamma default as 'scale' in two items, and keyed a third item 'What is the default value of gamma?' as 1/n features. Answer each the way the quiz keyed it.",
        "Training accuracy 99% with OOB score 84% suggests overfitting; 91% with 89% suggests the model generalizes well."
@@ -733,7 +738,7 @@
          "C2 counts: {1, 2} = 1, {1, 3} = 3, {1, 5} = 2, {2, 3} = 2, {2, 5} = 3, {3, 5} = 3. Drop {1, 2}.",
          "C3: {1, 2, 3} and {1, 2, 5} are pruned because their subset {1, 2} is not frequent.",
          "{1, 3, 5} = 2 and {2, 3, 5} = 2 survive. C4 {1, 2, 3, 5} has count 1, so stop.",
-         "Rules from {1, 3, 5} with minimum confidence 60%: {1, 3} → 5 = 2/3 = 66.67% selected; {1, 5} → 3 = 2/2 = 100% selected; 3 → {1, 5} = 2/4 = 50% rejected; 5 → {1, 3} = 50% rejected."
+         "Rules from {1, 3, 5} with minimum confidence 60%: {1, 3} → 5 = 2/3 = 66.67% selected; {1, 5} → 3 = 2/2 = 100% selected; 3 → {1, 5} = 2/4 = 50% rejected; 5 → {1, 3} = 2/4 = 50% rejected."
         ],
         "answer": "Frequent itemsets {1, 3, 5} and {2, 3, 5}; rules with 50% confidence are rejected."
        },
@@ -1122,7 +1127,7 @@
      },
      {
       "heading": "M4: Binning, Interactions, Polynomials and Scaling",
-      "summary": "Binning transforms continuous numerical values into categorical features, for example ages grouped into 18-25 and 25-30; bins can then be smoothed by means, medians or boundaries. Feature crosses take the Cartesian product of two or more categorical or bucketed features and encode interactions between them. Like polynomial transforms, they let linear models handle nonlinearities; polynomial transforms typically combine numerical data. The SVM notes show the same idea: adding a nonlinear feature lets a linear model separate the classes with a plane in a three-dimensional space, and the kernel trick gets this without computing the expansion. Scaling changes the range of numerical features: min-max scaling to 0 and 1 (MinMaxScaler) and z-score scaling, also called standardization, to mean 0 and standard deviation 1 (StandardScaler).",
+      "summary": "Binning transforms continuous numerical values into categorical features, for example ages grouped into 18-25 and 25-30; bins can then be smoothed by means, medians or boundaries. Feature crosses take the Cartesian product of two or more categorical or bucketed features and encode interactions between them. Like polynomial transforms, they let linear models handle nonlinearities; polynomial transforms typically combine numerical data. The SVM notes show the same idea: adding a nonlinear feature lets a linear model separate the classes with a plane in a three-dimensional space, and the kernel trick gets this without computing the expansion. Scaling changes the range of numerical features: min-max scaling maps the training data to 0 to 1 (MinMaxScaler) and z-score scaling, also called standardization, to mean 0 and standard deviation 1 (StandardScaler).",
       "key_terms": [
        {
         "term": "Binning",
@@ -1138,7 +1143,7 @@
        },
        {
         "term": "Min-max scaling",
-        "definition": "x' = (x - min) / (max - min); values fall between 0 and 1."
+        "definition": "x' = (x - min) / (max - min); the fitted (training) data falls between 0 and 1. An unseen value below the training min or above the training max transforms below 0 or above 1."
        },
        {
         "term": "Z-score scaling",
@@ -1187,7 +1192,7 @@
       "memory_aids": [
        {
         "label": "Scalers",
-        "text": "MinMax = Map to 0 to 1; Standard = Shift to mean 0, Stretch to standard deviation 1."
+        "text": "MinMax = Map the training data to 0 to 1; Standard = Shift to mean 0, Stretch to standard deviation 1."
        }
       ],
       "comparisons": [
@@ -1206,7 +1211,7 @@
          ],
          [
           "Result",
-          "Values between 0 and 1",
+          "Training data between 0 and 1 (unseen values can fall outside)",
           "Mean 0, standard deviation 1"
          ],
          [
@@ -1788,8 +1793,8 @@
       ],
       "properties": [
        {
-        "name": "Probabilities, not classes",
-        "statement": "AUC needs probabilities: y_probs = model.predict_proba(X_test)[:, 1] (the positive class column). Accuracy, precision, recall and F1 use y_pred = model.predict(X_test)."
+        "name": "Scores, not classes",
+        "statement": "Binary ROC-AUC needs continuous scores, not predicted class labels: either the positive-class probabilities, y_probs = model.predict_proba(X_test)[:, 1] (what the slides use), or decision scores such as an SVM's model.decision_function(X_test). Accuracy, precision, recall and F1 use y_pred = model.predict(X_test)."
        },
        {
         "name": "Functions",
@@ -1826,7 +1831,7 @@
       ],
       "common_mistakes": [
        "The x-axis is FPR and the y-axis is TPR, not the other way round.",
-       "Passing predict() output to roc_auc_score throws away the threshold information; use predict_proba()[:, 1]."
+       "Passing predict() output to roc_auc_score throws away the threshold information; pass predict_proba(X_test)[:, 1] or decision_function(X_test) scores."
       ],
       "source_refs": [
        "M5 - Model Evaluation Improvement - Main.pdf",
@@ -2056,7 +2061,7 @@
      {
       "name": "Min-max scaling",
       "expression": "(x - min) / (max - min)",
-      "when_to_use": "MinMaxScaler, values between 0 and 1."
+      "when_to_use": "MinMaxScaler, training data between 0 and 1 (unseen values can fall outside)."
      },
      {
       "name": "Z-score scaling",
@@ -2255,7 +2260,7 @@
      },
      {
       "topic": "M5 ROC",
-      "remember": "x = FPR, y = TPR; AUC 1 perfect, 0.5 random, below 0.5 worse; use predict_proba(X_test)[:, 1]."
+      "remember": "x = FPR, y = TPR; AUC 1 perfect, 0.5 random, below 0.5 worse; pass scores (predict_proba(X_test)[:, 1] or decision_function), not predict()."
      },
      {
       "topic": "M5 regression",
@@ -2476,7 +2481,7 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Which code gives the probabilities of the positive class needed by roc_auc_score?",
+     "question": "Which code from the slides gives the positive-class probabilities passed to roc_auc_score?",
      "correct_answer": "y_probs = model.predict_proba(X_test)[:, 1]",
      "options": "[\"y_probs = model.score(X_test)[:, 1]\", \"y_probs = model.predict_proba(X_test)[:, 1]\", \"y_probs = model.predict_proba(X_test)[:, 0]\", \"y_probs = model.predict(X_test)[:, 1]\"]",
      "times_missed": 0
