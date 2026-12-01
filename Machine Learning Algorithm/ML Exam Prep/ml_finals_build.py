@@ -125,7 +125,7 @@ NEW_CARDS = [
     # M3: association rules and Apriori
     ("M3", "The Apriori algorithm is based on the concept that a subset of a frequent itemset must also be a frequent itemset.", "True", ["False"]),
     ("M3", "In Apriori, a frequent itemset is an itemset whose support value is:",
-     "Greater than the minimum support threshold", ["Lower than the minimum confidence", "Equal to the lift", "Greater than 1"]),
+     "Greater than or equal to the minimum support threshold", ["Lower than the minimum confidence", "Equal to the lift", "Greater than 1"]),
     ("M3", "In the association rule A → B (if A then B), A is called the:", "Antecedent", ["Consequent", "Itemset", "Lift"]),
     ("M3", "Which formula gives the confidence of the rule A → B?",
      "Support(A and B) / Support(A)",
@@ -136,7 +136,7 @@ NEW_CARDS = [
      "Item 4", ["Item 1", "Item 2", "Item 5"]),
     ("M3", "Using T1 {1, 3, 4}, T2 {2, 3, 5}, T3 {1, 2, 3, 5}, T4 {2, 5}, T5 {1, 3, 5}, what is the confidence of the rule {1, 3} → 5?",
      "66.67%", ["50%", "100%", "40%"]),
-    ("M3", "Using the same 5 transactions with a minimum support count of 2, which two 3-itemsets are frequent?",
+    ("M3", "With a minimum support count of 2, which two 3-itemsets are frequent in T1 {1, 3, 4}, T2 {2, 3, 5}, T3 {1, 2, 3, 5}, T4 {2, 5}, T5 {1, 3, 5}?",
      "{1, 3, 5} and {2, 3, 5}", ["{1, 2, 3} and {1, 2, 5}", "{1, 3, 5} and {1, 2, 5}", "{1, 2, 3} and {2, 3, 5}"]),
     ("M3", "Transactions: T1 {A, B, C}, T2 {A, C, D}, T3 {B, C, D}, T4 {A, D, E}, T5 {B, C, E}. What is the lift of the rule A → D?",
      "1.11", ["0.40", "0.67", "0.83"]),
@@ -153,9 +153,9 @@ NEW_CARDS = [
      ['rules = association_rules(frequent_items, metric="lift", min_support=1)',
       'rules = apriori(frequent_items, metric="lift", min_threshold=1)', "rules = association_rules(frequent_items, lift=1)"]),
     ("M3", "In the retail market basket video, bread → butter has a lift of 2.4. What does this mean?",
-     "A customer who bought bread is 2.4 times more likely to buy butter than a customer who did not buy bread",
-     ["2.4 percent of all transactions contain bread and butter", "Bread appears in 2.4 times more transactions than butter",
-      "The rule is correct 2.4 percent of the time"]),
+     "Customers who bought bread buy butter 2.4 times as often as customers overall",
+     ["A customer who bought bread is 2.4 times more likely to buy butter than a customer who did not buy bread",
+      "2.4 percent of all transactions contain bread and butter", "Bread appears in 2.4 times more transactions than butter"]),
     ("M3", "A limitation of Market Basket Analysis is that it:",
      "Cannot identify causality or the reasons behind the relationships",
      ["Can only be used in retail stores", "Requires labeled training data", "Works best with very few products and transactions"]),
@@ -165,7 +165,8 @@ NEW_CARDS = [
     ("M4", "Features are also known as:",
      "Independent variables, predictors, or attributes",
      ["Dependent variables, outcomes, or targets", "Labels, classes, or answers", "Observations, records, or rows"]),
-    ("M4", "In the slides, the more number of features in a dataset are known as:", "Dimensions", ["Labels", "Observations", "Clusters"]),
+    ("M4", "This feature engineering technique can involve dimensionality reduction, which reduces the number of features while preserving the most important information.",
+     "Feature Extraction", ["Feature Selection", "Feature Creation", "Feature Scaling"]),
     ("M4", "Each feature should ideally be ________ of the others, providing unique information to the model.",
      "independent", ["dependent", "a copy", "the label"]),
     ("M4", "A table has the columns size, edge, and color, and the model predicts color. In this table, color is the:",
@@ -226,8 +227,9 @@ NEW_CARDS = [
     ("M5", "Which code imports the class used for random search?",
      "from sklearn.model_selection import RandomizedSearchCV",
      ["from sklearn.model_selection import RandomSearchCV", "from sklearn.metrics import RandomizedSearchCV", "from sklearn.ensemble import RandomizedSearchCV"]),
-    ("M5", "Compared to grid search or random search, Bayesian optimization must be computed sequentially, so it:",
-     "Does not allow distributed processing", ["Always needs more iterations", "Cannot use past evaluation results", "Tests every hyperparameter combination"]),
+    ("M5", "The slides say Bayesian optimization, unlike grid search or random search, must be computed sequentially. Why?",
+     "Each next combination depends on the earlier results",
+     ["It must test every combination in the grid", "It samples combinations completely at random", "It cannot use cross-validation"]),
     # M5: splitting and cross-validation
     ("M5", "Iris (150 samples) is split with test_size=0.2, then the remaining training data is split again with test_size=0.25. How many samples are in the validation set?",
      "30", ["24", "40", "96"]),
@@ -247,7 +249,7 @@ NEW_CARDS = [
      "The target variable majorly belongs to one class",
      ["The classes are approximately balanced", "The model is a random forest", "The test set has more than 100 rows"]),
     ("M5", "A confusion matrix has TP = 5600, FP = 600, FN = 500, and TN = 3300. What is the precision?", "0.90", ["0.92", "0.89", "0.85"]),
-    ("M5", "Using the same matrix (TP = 5600, FP = 600, FN = 500, TN = 3300), what is the recall?", "0.92", ["0.90", "0.89", "0.15"]),
+    ("M5", "With TP = 5600, FP = 600, FN = 500 and TN = 3300, what is the recall?", "0.92", ["0.90", "0.89", "0.15"]),
     ("M5", "Precision is 0.5 and recall is 1.0. What is the F1-score?", "0.67", ["0.75", "0.50", "1.00"]),
     ("M5", "The precision and recall trade-off is managed by adjusting the classifier's:",
      "Decision threshold", ["Number of folds", "Learning rate", "Random state"]),
@@ -287,8 +289,8 @@ NEW_CARDS = [
     ("Gap", "Why is Gini slightly faster than entropy?",
      "Gini does not require logarithmic calculations",
      ["Gini only works on two classes", "Gini uses fewer training samples", "Gini skips the weighted average of the children"]),
-    ("Gap", "A Random Forest has a training accuracy of 99% but an OOB score of 84%. This most likely indicates:",
-     "Overfitting", ["Underfitting", "Good generalization", "Too few features"]),
+    ("Gap", "In a decision tree, this is the opposite of splitting: it reduces the tree to the most important nodes.",
+     "Pruning", ["Bagging", "Bootstrapping", "Boosting"]),
     ("Gap", "A dataset has 9 Yes and 5 No examples. What is its entropy?", "0.94", ["1.00", "0.50", "0.36"]),
     ("Gap", "In a three-dimensional feature space, how many dimensions does the SVM hyperplane have?", "2", ["3", "1", "4"]),
     ("Gap", "Which code returns the four train_test_split outputs in the correct order?",
@@ -584,7 +586,8 @@ plt.ylabel("Inertia")
         "antecedent and the then part is the consequent. It shows co-occurrence, not causality. Three metrics measure an "
         "association: support, confidence and lift. The Apriori algorithm uses frequent itemsets to generate association rules "
         "and is based on the concept that a subset of a frequent itemset must also be a frequent itemset (the Apriori property). "
-        "A frequent itemset is an itemset whose support value is greater than the minimum support threshold.",
+        "A frequent itemset is an itemset whose support value is greater than or equal to the minimum support threshold "
+        "(the Edureka video says 'greater than', but its own example keeps {1, 5} and {2, 3} with a count equal to the minimum of 2).",
         REF_APRIORI,
         terms=[("Support", "Proportion of transactions that contain the item or itemset: frequency / total transactions."),
                ("Confidence", "How often A and B occur together given the number of times A occurs: Support(A and B) / Support(A)."),
@@ -637,7 +640,8 @@ import mlxtend
 from mlxtend.frequent_patterns import apriori, association_rules
 df = pd.read_csv("retail_data.csv")
 df.head()
-basket = pd.get_dummies(df.iloc[:, 1:4])   # drop Transaction ID, one 0/1 column per product
+# drop Transaction ID; stack so each product gets ONE 0/1 column wherever it was bought
+basket = pd.get_dummies(df.iloc[:, 1:4].stack()).groupby(level=0).max()
 frequent_items = apriori(basket, min_support=0.05, use_colnames=True)
 rules = association_rules(frequent_items, metric="lift", min_threshold=1)
 strong = rules[(rules["lift"] > 2) & (rules["confidence"] > 0.6) & (rules["support"] > 0.2)]
@@ -645,6 +649,12 @@ strong = rules[(rules["lift"] > 2) & (rules["confidence"] > 0.6) & (rules["suppo
         mistakes=["Confidence divides by the transactions that contain A (with or without B). The retail video says 'only A'; "
                   "that word is misleading.",
                   "Lift above 1 is what you take seriously; lift below 1 means having A does not raise the chance of B.",
+                  "Lift compares Confidence(A → B) with Support(B), the chance of B among ALL customers. The retail video reads "
+                  "lift 2.4 as 'John who bought bread vs Matthew who did not'; the correct reading is that bread buyers buy "
+                  "butter 2.4 times as often as customers overall.",
+                  "The video runs pd.get_dummies(df.iloc[:, 1:4]) directly. That makes one column per product per position "
+                  "(Product 1_Bread, Product 2_Bread), so bread bought as the second item becomes a different feature. Stack "
+                  "the product columns first, as in the code above, so each product has one column.",
                   "Caption fixes: 'a prairie', 'ebrary' and 'a Priory' mean Apriori; 'ml extend' means mlxtend; "
                   "'convection' means conviction; the Edureka minimum support of '0.7' is 7 percent, min_support=0.07."],
         aids=[("S-C-L", "Support = how popular; Confidence = how reliable A → B is; Lift = how much A boosts B."),
@@ -811,8 +821,10 @@ df["Category"] = ordinal.fit_transform(df[["Grade"]])
                ("Grid search", "Defining a grid of possible hyperparameter values and evaluating every combination (GridSearchCV)."),
                ("Random search", "Randomly sampling combinations from a predefined search space (RandomizedSearchCV)."),
                ("Bayesian optimization", "A probabilistic model of the score, P(score | hyperparameters), picks the most promising "
-                                         "combination next; finds a good one in relatively few iterations but runs sequentially, "
-                                         "so it does not allow distributed processing.")],
+                                         "combination next and finds a good one in relatively few iterations. In the slides' "
+                                         "procedure each next combination depends on the earlier results, so it runs "
+                                         "sequentially and the slides say it does not allow distributed processing. That limit "
+                                         "belongs to this one-at-a-time procedure, not to every form of Bayesian optimization.")],
         facts=[("Why evaluate", "To determine when you have succeeded, how much you have succeeded, when to stop, and when to "
                                 "update the model."),
                ("Basic questions", "When to evaluate? What metric to use? On what data?"),
@@ -1147,7 +1159,8 @@ SELF_CHECK = [
     ("Which pandas function makes dummy variables?", "pd.get_dummies"),
     ("Which encoding suits ordered categories?", "Ordinal encoding"),
     ("What is z-score scaling also called?", "standardization"),
-    ("Why can Bayesian optimization not be distributed?", "runs sequentially"),
+    ("Why do the slides say Bayesian optimization does not allow distributed processing?",
+     "each next combination depends on the earlier results"),
     ("Iris (150) split 0.2 then 0.25: train, validation, test sizes?", "90 training, 30 validation, 30 test"),
     ("Which cross-validation keeps the class distribution in every fold?", "Stratified cross-validation"),
     ("A False Positive is which error type?", "Type I error"),
@@ -1337,12 +1350,12 @@ CARD_NUMBERS = {
     "param_grid = {'n_estimators'": "grid_combos",
     "Iris (150 samples) is split": "iris_validation",
     "A confusion matrix has TP = 5600": "precision",
-    "Using the same matrix (TP = 5600": "recall",
+    "With TP = 5600": "recall",
     "Precision is 0.5 and recall is 1.0": "f1_half",
     "From the slide code, y_true": "specificity_code",
     "The user_data code printed": "user_data_correct",
     "true_values = [2.5, 3.7": "mae",
-    "Using the same 5 transactions": "edureka_frequent_3",
+    "With a minimum support count of 2, which two 3-itemsets": "edureka_frequent_3",
     "A car_color feature has 8": "onehot_columns",
     "In 5-fold cross-validation": "kfold_train_folds",
     "LOOCV uses as many folds": "loocv_iris",
@@ -1443,8 +1456,22 @@ def build_docx(note):
     n.pagebreak()
     n.h1("Cram Sheet")
     n.table(["Topic", "Remember"], [[c["topic"], c["remember"]] for c in content["cram_sheet"]], [1.6, 4.9])
+    use_times_12(n.doc)
     n.doc.save(DOCX)
     return n.doc
+
+
+def use_times_12(doc):
+    """Times New Roman 12 everywhere. Headings keep bold (Heading 3 also italic); code keeps its indentation."""
+    for name in ("Title", "Heading 1", "Heading 2", "Heading 3"):
+        doc.styles[name].font.size = Pt(12)
+    doc.styles["Heading 3"].font.italic = True
+    for table in doc.tables:
+        for par in table.rows[0].cells[0].paragraphs:
+            for run in par.runs:
+                if run.font.name == "Consolas":  # Notes.code writes Consolas 10; inherit Normal instead
+                    run.font.name = None
+                    run.font.size = None
 
 
 def pdf_styles():
@@ -1453,15 +1480,15 @@ def pdf_styles():
         pdfmetrics.registerFont(TTFont(name, fonts + file))
     pdfmetrics.registerFontFamily("TNR", normal="TNR", bold="TNR-Bold", italic="TNR-Italic", boldItalic="TNR-BoldItalic")
     body = ParagraphStyle("Body", fontName="TNR", fontSize=12, leading=16, spaceAfter=6)
+    heading = ParagraphStyle("Heading", parent=body, fontName="TNR-Bold", keepWithNext=True)
     return {
         "Normal": body,
-        "Title": ParagraphStyle("Title", fontName="TNR-Bold", fontSize=20, leading=24, spaceAfter=10, alignment=TA_CENTER),
-        "Heading 1": ParagraphStyle("H1", fontName="TNR-Bold", fontSize=15, leading=19, spaceBefore=12, spaceAfter=6, keepWithNext=True),
-        "Heading 2": ParagraphStyle("H2", fontName="TNR-Bold", fontSize=13, leading=17, spaceBefore=10, spaceAfter=5, keepWithNext=True),
-        "Heading 3": ParagraphStyle("H3", fontName="TNR-Bold", fontSize=12, leading=16, spaceBefore=8, spaceAfter=4, keepWithNext=True),
-        "List": ParagraphStyle("List", parent=body, leftIndent=18, bulletIndent=6, spaceAfter=3),
-        "Cell": ParagraphStyle("Cell", fontName="TNR", fontSize=11, leading=14),
-        "Code": ParagraphStyle("Code", fontName="Courier", fontSize=9, leading=11),
+        "Title": ParagraphStyle("Title", parent=heading, spaceAfter=10, alignment=TA_CENTER),
+        "Heading 1": ParagraphStyle("H1", parent=heading, spaceBefore=16, spaceAfter=8),
+        "Heading 2": ParagraphStyle("H2", parent=heading, spaceBefore=12, spaceAfter=6),
+        "Heading 3": ParagraphStyle("H3", parent=heading, fontName="TNR-BoldItalic", spaceBefore=8, spaceAfter=4),
+        "List": ParagraphStyle("List", parent=body, leftIndent=18, bulletIndent=6, spaceAfter=3, bulletFontName="TNR", bulletFontSize=12),
+        "Cell": ParagraphStyle("Cell", fontName="TNR", fontSize=12, leading=15),
     }
 
 
@@ -1477,27 +1504,29 @@ def run_markup(paragraph):
     return "".join(parts)
 
 
-def cell_flowable(cell, styles):
+def code_line(text):
+    """Keeps the indentation of a code line; inner spaces stay breakable so long lines wrap."""
+    code = text.lstrip(" ")
+    return "&nbsp;" * (len(text) - len(code)) + escape(code)
+
+
+def cell_flowable(cell, styles, is_code):
     lines = []
-    for par in cell.paragraphs:
-        if not par.text:
-            continue
-        if any(run.font.name == "Consolas" for run in par.runs):
-            lines.append(escape(par.text).replace(" ", "&nbsp;"))
-        else:
-            lines.append(run_markup(par))
-    is_code = any(run.font.name == "Consolas" for par in cell.paragraphs for run in par.runs)
-    return Paragraph("<br/>".join(lines), styles["Code"] if is_code else styles["Cell"])
+    for i, par in enumerate(cell.paragraphs):
+        if par.text:
+            lines.append(code_line(par.text) if is_code and i > 0 else run_markup(par))
+    return Paragraph("<br/>".join(lines), styles["Cell"])
 
 
 def table_flowable(table, styles):
-    rows = [[cell_flowable(cell, styles) for cell in row.cells] for row in table.rows]
+    first = table.rows[0].cells[0].text
+    is_code = len(table.columns) == 1 and first.startswith("Code")  # Notes.code boxes; their label starts with "Code"
+    rows = [[cell_flowable(cell, styles, is_code) for cell in row.cells] for row in table.rows]
     widths = [cell.width.pt if cell.width else None for cell in table.rows[0].cells]
     if None in widths:
         widths = [468 / len(widths)] * len(widths)
     else:
         widths = [468 * w / sum(widths) for w in widths]
-    first = table.rows[0].cells[0].text
     fill = "#D9D9D9"
     if len(widths) == 1:
         fill = "#E8F0FE" if first.startswith("Memory Aid") else "#FDECEA" if first.startswith("Watch Out") else "#F5F5F5"
@@ -1608,6 +1637,9 @@ def check_pdf(note):
         if module_of(s["heading"]) in ("M3", "M4", "M5"):
             assert s["heading"] in text, "heading missing from PDF: " + s["heading"]
     assert EM_DASH not in text
+    spans = [span for page in pdf for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])
+             for span in line["spans"] if span["text"].strip()]
+    assert all("TimesNewRoman" in s["font"] and round(s["size"]) == 12 for s in spans), "PDF text not Times New Roman 12"
     return pages
 
 
@@ -1624,9 +1656,7 @@ def check_docx():
     doc = Document(DOCX)
     cells = [p for t in doc.tables for row in t.rows for cell in row.cells for p in cell.paragraphs]
     assert all(EM_DASH not in p.text for p in doc.paragraphs + cells), "em dash in docx"
-    for p in doc.paragraphs:
-        if p.style.name == "Title" or p.style.name.startswith("Heading"):
-            continue
+    for p in doc.paragraphs + cells:
         for run in p.runs:
             if not run.text.strip():
                 continue

@@ -644,7 +644,7 @@
      },
      {
       "heading": "M3: Association Rules and the Apriori Algorithm",
-      "summary": "Market Basket Analysis is a data mining technique that finds products frequently bought together, for example bread and butter, then eggs offered at a discount. An association rule is an if-then relationship A → B: the if part is the antecedent and the then part is the consequent. It shows co-occurrence, not causality. Three metrics measure an association: support, confidence and lift. The Apriori algorithm uses frequent itemsets to generate association rules and is based on the concept that a subset of a frequent itemset must also be a frequent itemset (the Apriori property). A frequent itemset is an itemset whose support value is greater than the minimum support threshold.",
+      "summary": "Market Basket Analysis is a data mining technique that finds products frequently bought together, for example bread and butter, then eggs offered at a discount. An association rule is an if-then relationship A → B: the if part is the antecedent and the then part is the consequent. It shows co-occurrence, not causality. Three metrics measure an association: support, confidence and lift. The Apriori algorithm uses frequent itemsets to generate association rules and is based on the concept that a subset of a frequent itemset must also be a frequent itemset (the Apriori property). A frequent itemset is an itemset whose support value is greater than or equal to the minimum support threshold (the Edureka video says 'greater than', but its own example keeps {1, 5} and {2, 3} with a count equal to the minimum of 2).",
       "key_terms": [
        {
         "term": "Support",
@@ -745,7 +745,8 @@
          "from mlxtend.frequent_patterns import apriori, association_rules",
          "df = pd.read_csv(\"retail_data.csv\")",
          "df.head()",
-         "basket = pd.get_dummies(df.iloc[:, 1:4])   # drop Transaction ID, one 0/1 column per product",
+         "# drop Transaction ID; stack so each product gets ONE 0/1 column wherever it was bought",
+         "basket = pd.get_dummies(df.iloc[:, 1:4].stack()).groupby(level=0).max()",
          "frequent_items = apriori(basket, min_support=0.05, use_colnames=True)",
          "rules = association_rules(frequent_items, metric=\"lift\", min_threshold=1)",
          "strong = rules[(rules[\"lift\"] > 2) & (rules[\"confidence\"] > 0.6) & (rules[\"support\"] > 0.2)]"
@@ -756,6 +757,8 @@
       "common_mistakes": [
        "Confidence divides by the transactions that contain A (with or without B). The retail video says 'only A'; that word is misleading.",
        "Lift above 1 is what you take seriously; lift below 1 means having A does not raise the chance of B.",
+       "Lift compares Confidence(A → B) with Support(B), the chance of B among ALL customers. The retail video reads lift 2.4 as 'John who bought bread vs Matthew who did not'; the correct reading is that bread buyers buy butter 2.4 times as often as customers overall.",
+       "The video runs pd.get_dummies(df.iloc[:, 1:4]) directly. That makes one column per product per position (Product 1_Bread, Product 2_Bread), so bread bought as the second item becomes a different feature. Stack the product columns first, as in the code above, so each product has one column.",
        "Caption fixes: 'a prairie', 'ebrary' and 'a Priory' mean Apriori; 'ml extend' means mlxtend; 'convection' means conviction; the Edureka minimum support of '0.7' is 7 percent, min_support=0.07."
       ],
       "source_refs": [
@@ -1241,7 +1244,7 @@
        },
        {
         "term": "Bayesian optimization",
-        "definition": "A probabilistic model of the score, P(score | hyperparameters), picks the most promising combination next; finds a good one in relatively few iterations but runs sequentially, so it does not allow distributed processing."
+        "definition": "A probabilistic model of the score, P(score | hyperparameters), picks the most promising combination next and finds a good one in relatively few iterations. In the slides' procedure each next combination depends on the earlier results, so it runs sequentially and the slides say it does not allow distributed processing. That limit belongs to this one-at-a-time procedure, not to every form of Bayesian optimization."
        }
       ],
       "properties": [
@@ -2173,8 +2176,8 @@
       "answer": "standardization"
      },
      {
-      "question": "Why can Bayesian optimization not be distributed?",
-      "answer": "runs sequentially"
+      "question": "Why do the slides say Bayesian optimization does not allow distributed processing?",
+      "answer": "each next combination depends on the earlier results"
      },
      {
       "question": "Iris (150) split 0.2 then 0.25: train, validation, test sizes?",
@@ -2607,8 +2610,8 @@
     {
      "type": "multiple_choice",
      "question": "In the retail market basket video, bread → butter has a lift of 2.4. What does this mean?",
-     "correct_answer": "A customer who bought bread is 2.4 times more likely to buy butter than a customer who did not buy bread",
-     "options": "[\"Bread appears in 2.4 times more transactions than butter\", \"A customer who bought bread is 2.4 times more likely to buy butter than a customer who did not buy bread\", \"The rule is correct 2.4 percent of the time\", \"2.4 percent of all transactions contain bread and butter\"]",
+     "correct_answer": "Customers who bought bread buy butter 2.4 times as often as customers overall",
+     "options": "[\"2.4 percent of all transactions contain bread and butter\", \"Customers who bought bread buy butter 2.4 times as often as customers overall\", \"Bread appears in 2.4 times more transactions than butter\", \"A customer who bought bread is 2.4 times more likely to buy butter than a customer who did not buy bread\"]",
      "times_missed": 0
     },
     {
@@ -2991,9 +2994,9 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Compared to grid search or random search, Bayesian optimization must be computed sequentially, so it:",
-     "correct_answer": "Does not allow distributed processing",
-     "options": "[\"Cannot use past evaluation results\", \"Does not allow distributed processing\", \"Always needs more iterations\", \"Tests every hyperparameter combination\"]",
+     "question": "The slides say Bayesian optimization, unlike grid search or random search, must be computed sequentially. Why?",
+     "correct_answer": "Each next combination depends on the earlier results",
+     "options": "[\"It samples combinations completely at random\", \"Each next combination depends on the earlier results\", \"It must test every combination in the grid\", \"It cannot use cross-validation\"]",
      "times_missed": 0
     },
     {
@@ -3369,7 +3372,7 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Using the same matrix (TP = 5600, FP = 600, FN = 500, TN = 3300), what is the recall?",
+     "question": "With TP = 5600, FP = 600, FN = 500 and TN = 3300, what is the recall?",
      "correct_answer": "0.92",
      "options": "[\"0.15\", \"0.92\", \"0.89\", \"0.90\"]",
      "times_missed": 0
@@ -3425,9 +3428,9 @@
     },
     {
      "type": "multiple_choice",
-     "question": "A Random Forest has a training accuracy of 99% but an OOB score of 84%. This most likely indicates:",
-     "correct_answer": "Overfitting",
-     "options": "[\"Good generalization\", \"Too few features\", \"Overfitting\", \"Underfitting\"]",
+     "question": "In a decision tree, this is the opposite of splitting: it reduces the tree to the most important nodes.",
+     "correct_answer": "Pruning",
+     "options": "[\"Bootstrapping\", \"Boosting\", \"Pruning\", \"Bagging\"]",
      "times_missed": 0
     },
     {
@@ -3573,15 +3576,15 @@
     {
      "type": "multiple_choice",
      "question": "In Apriori, a frequent itemset is an itemset whose support value is:",
-     "correct_answer": "Greater than the minimum support threshold",
-     "options": "[\"Lower than the minimum confidence\", \"Greater than 1\", \"Greater than the minimum support threshold\", \"Equal to the lift\"]",
+     "correct_answer": "Greater than or equal to the minimum support threshold",
+     "options": "[\"Lower than the minimum confidence\", \"Greater than 1\", \"Greater than or equal to the minimum support threshold\", \"Equal to the lift\"]",
      "times_missed": 0
     },
     {
      "type": "multiple_choice",
-     "question": "In the slides, the more number of features in a dataset are known as:",
-     "correct_answer": "Dimensions",
-     "options": "[\"Observations\", \"Dimensions\", \"Clusters\", \"Labels\"]",
+     "question": "This feature engineering technique can involve dimensionality reduction, which reduces the number of features while preserving the most important information.",
+     "correct_answer": "Feature Extraction",
+     "options": "[\"Feature Creation\", \"Feature Extraction\", \"Feature Scaling\", \"Feature Selection\"]",
      "times_missed": 0
     },
     {
@@ -3642,7 +3645,7 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Using the same 5 transactions with a minimum support count of 2, which two 3-itemsets are frequent?",
+     "question": "With a minimum support count of 2, which two 3-itemsets are frequent in T1 {1, 3, 4}, T2 {2, 3, 5}, T3 {1, 2, 3, 5}, T4 {2, 5}, T5 {1, 3, 5}?",
      "correct_answer": "{1, 3, 5} and {2, 3, 5}",
      "options": "[\"{1, 3, 5} and {2, 3, 5}\", \"{1, 3, 5} and {1, 2, 5}\", \"{1, 2, 3} and {1, 2, 5}\", \"{1, 2, 3} and {2, 3, 5}\"]",
      "times_missed": 0
