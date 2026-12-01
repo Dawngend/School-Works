@@ -1,0 +1,3674 @@
+{
+ "notes": [
+  {
+   "title": "ML Finals Reviewer",
+   "subject": "Machine Learning Algorithm",
+   "module_ids": [],
+   "content": {
+    "sections": [
+     {
+      "heading": "M1 and M2 Recap: What SA1 Tested",
+      "summary": "SA1 (50 items) covered Module 1 and Module 2 up to linear models. Doc Fanny copies slide wording word for word, mixes true or false statements with code items, and asks full forms, parameter names and small calculations. Machine learning gives computers the ability to learn without being explicitly programmed (Arthur Samuel, 1959) and sits at the intersection of statistics, artificial intelligence and computer science. Every model in the course follows the same code pattern: import, create, fit on the training set, predict, then score on the test set.",
+      "key_terms": [
+       {
+        "term": "Generalization",
+        "definition": "The model makes accurate predictions on previously unseen data."
+       },
+       {
+        "term": "Overfit",
+        "definition": "The model fits too closely to the training dataset: very accurate on training, much worse on test."
+       },
+       {
+        "term": "Underfit",
+        "definition": "The model does not capture the underlying relationship in the data it is trained on."
+       },
+       {
+        "term": "Variance",
+        "definition": "Error from sensitivity to the noise in the training data (SA1 keyed this as 'Not in the options')."
+       },
+       {
+        "term": "Regularization",
+        "definition": "Explicitly restricting a model to avoid overfitting."
+       },
+       {
+        "term": "OLS",
+        "definition": "Ordinary Least Squares, the other name of linear regression (not Ordinal)."
+       },
+       {
+        "term": "Weight (coefficient)",
+        "definition": "The slope parameter; stored in coef_."
+       },
+       {
+        "term": "Intercept (offset)",
+        "definition": "The offset parameter; stored in intercept_."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Data types",
+        "statement": "Continuous data is quantitative. Number of students in a class is discrete data. Letters, symbols, words and gender are nominal data."
+       },
+       {
+        "name": "k-NN",
+        "statement": "Euclidean distance is the default. k is an arbitrary number of neighbors (n_neighbors in scikit-learn). A small k such as k=1 makes the model more complex. Classification votes; there is also a regression variant."
+       },
+       {
+        "name": "Model complexity",
+        "statement": "High model complexity is overfitting; low model complexity is underfitting. The larger the variety of data points, the more complex a model you can use without overfitting."
+       },
+       {
+        "name": "Ridge and Lasso",
+        "statement": "Ridge uses L2 and Lasso uses L1 regularization. A larger alpha gives a larger penalty."
+       },
+       {
+        "name": "R2",
+        "statement": "Predicting worse than the average gives a negative R2."
+       },
+       {
+        "name": "SA1 code answers",
+        "statement": "df.isnull().sum(); SimpleImputer(strategy='mean', missing_values=np.nan); scaler.fit_transform(column_to_scale); from sklearn.linear_model import LinearRegression; from sklearn.metrics import r2_score, mean_squared_error; sns.load_dataset(\"iris\")."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: Columns In A Slice",
+        "steps": [
+         "X = df_array[:, 1:14] keeps columns 1 up to, but not including, 14.",
+         "14 - 1 = 13 columns."
+        ],
+        "answer": "13 columns"
+       }
+      ],
+      "common_mistakes": [
+       "Supervised classification has a categorical DEPENDENT (target) variable, not independent.",
+       "The method is fit_transform, never FitTransform; fit alone does not return the scaled column.",
+       "isnull(), not is_null() or is_NaN(); SimpleImputer, not MeanImputer; np.nan, not np.null."
+      ],
+      "source_refs": [
+       "ml_past_quizzes.py (real SA1 items)",
+       "andyhub_ml_notes.json",
+       "M1-MAIN-1.pdf",
+       "M2 - Supervised Learning - Main.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "OLS",
+        "text": "Ordinary Least Squares: O for Ordinary, never Ordinal."
+       },
+       {
+        "label": "Lasso and Ridge",
+        "text": "Lasso = L1 (one letter L starts Lasso); Ridge = L2."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "ML Application Scenario Chart",
+        "columns": [
+         "Rule Complexity",
+         "Small Problem Scale",
+         "Large Problem Scale"
+        ],
+        "rows": [
+         [
+          "Complex",
+          "Manual Rules",
+          "ML Algorithms"
+         ],
+         [
+          "Simple",
+          "Simple Problem",
+          "Rule-based Algorithms"
+         ]
+        ]
+       },
+       {
+        "title": "k-NN Complexity",
+        "columns": [
+         "Setting",
+         "Model",
+         "Risk"
+        ],
+        "rows": [
+         [
+          "Small k (k = 1)",
+          "More complex, jagged boundary",
+          "Overfitting"
+         ],
+         [
+          "Large k",
+          "Simpler, smoother boundary",
+          "Underfitting"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M2S3 Recap: Decision Trees, Ensembles and SVM",
+      "summary": "SA3 (50 items) covered M2S3. A decision tree: each node represents a feature (attribute), each branch a decision (rule), each leaf an outcome. Classification trees have a categorical outcome; regression trees a continuous one. Entropy measures how mixed a node is; information gain measures how much a split reduces it. Random Forest applies bagging (bootstrap aggregation) to reduce overfitting due to high variance. Boosting trains models sequentially to reduce bias; Gradient Boosting fits each new tree to the residual errors and sums the contributions. An SVM finds the hyperplane that best separates the classes and maximizes the margin to the support vectors.",
+      "key_terms": [
+       {
+        "term": "Root node",
+        "definition": "Topmost node; represents the entire dataset or decision."
+       },
+       {
+        "term": "Leaf (terminal) node",
+        "definition": "Has no child; the end result."
+       },
+       {
+        "term": "Pruning",
+        "definition": "The opposite of splitting: reduces the tree to the most important nodes."
+       },
+       {
+        "term": "Entropy",
+        "definition": "Impurity of a node. 0 = pure; 1 = maximum uncertainty for two classes."
+       },
+       {
+        "term": "Information gain",
+        "definition": "Entropy(Parent) - Weighted Entropy(Children); ID3 splits on the highest gain."
+       },
+       {
+        "term": "Gini impurity",
+        "definition": "How mixed the classes are; 0 = perfectly pure; CART picks the lowest weighted Gini. A node with 5 Yes and 5 No: 1 - (0.5^2 + 0.5^2) = 0.5."
+       },
+       {
+        "term": "Bagging",
+        "definition": "Bootstrap Aggregation: subsets drawn with replacement, models trained independently (parallel)."
+       },
+       {
+        "term": "Out-of-bag (OOB) samples",
+        "definition": "The roughly 37% of rows not drawn for a tree; used by oob_score."
+       },
+       {
+        "term": "Decision stump",
+        "definition": "Shallow tree built by AdaBoost: one decision node and two leaf nodes."
+       },
+       {
+        "term": "Hyperplane",
+        "definition": "The decision boundary; it has one less dimension than the feature space."
+       },
+       {
+        "term": "Support vectors",
+        "definition": "Data points closest to the hyperplane; they decide its position."
+       },
+       {
+        "term": "Kernel trick",
+        "definition": "Computes in a higher-dimensional space without explicitly transforming the data."
+       }
+      ],
+      "properties": [
+       {
+        "name": "ID3",
+        "statement": "Iterative Dichotomiser 3, by Ross Quinlan in 1986. Uses information gain. Classification only; prone to overfitting."
+       },
+       {
+        "name": "C4.5",
+        "statement": "Successor of ID3 by Quinlan. Uses the gain ratio; handles categorical and continuous data; prunes trees."
+       },
+       {
+        "name": "CART",
+        "statement": "Classification and Regression Tree, by Breiman, Friedman, Olshen and Stone. Gini impurity for classification, mean squared error for regression. Binary tree: at most two children per node."
+       },
+       {
+        "name": "CHAID",
+        "statement": "Chi-square Automatic Interaction Detection, by Gordon Kass. Chi-square tests; multiway splits."
+       },
+       {
+        "name": "MARS",
+        "statement": "Multivariate Adaptive Regression Splines, by Jerome Friedman. Regression with piecewise linear fits."
+       },
+       {
+        "name": "Entropy vs log_loss",
+        "statement": "Entropy uses log2; log loss usually uses ln. For DecisionTreeClassifier they usually give the same splits. Gini is slightly faster because it needs no logarithms."
+       },
+       {
+        "name": "Random Forest history",
+        "statement": "Introduced by Leo Breiman and Adele Cutler in 2001. The first random decision forest algorithm was created by Tin Kam Ho in 1995 using the random subspace method."
+       },
+       {
+        "name": "Random Forest stages",
+        "statement": "Bootstrapping stage considers all features to create different data samples; splitting stage considers a random subset, often sqrt(total features) for classification."
+       },
+       {
+        "name": "Random Forest hyperparameters",
+        "statement": "Predictive power: n_estimators, max_features, min_samples_leaf (the notes misspell it mini_sample_leaf), criterion (gini, entropy, log_loss), max_leaf_nodes. Speed: n_jobs (-1 = all processors), random_state, oob_score."
+       },
+       {
+        "name": "oob_score",
+        "statement": "Set oob_score=True; read rfc.oob_score_. About 63% of rows train a tree; the other 37% are OOB."
+       },
+       {
+        "name": "Gradient Boosting",
+        "statement": "Fits new models to residual errors, minimizes a loss function with gradient descent. learning_rate controls each tree's contribution; a smaller learning_rate needs more n_estimators (default 100). Too high: faster convergence but may overfit."
+       },
+       {
+        "name": "SVM",
+        "statement": "Hard margin: linearly separable data, no misclassifications. Soft margin: allows some misclassifications for better generality. C trades off margin size against classification error. kernel: 'linear', 'rbf', 'poly'. gamma: kernel coefficient for 'rbf' and 'poly'; SVC default 'scale'. Polynomial degree is usually kept between 2 and 5."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: Entropy And Information Gain On Play Tennis",
+        "steps": [
+         "Root: 9 Yes, 5 No out of 14.",
+         "E(S) = -(9/14) log2(9/14) - (5/14) log2(5/14) = 0.9403 (about 0.94).",
+         "Outlook: sunny (2 Yes, 3 No) = 0.971; rain (3 Yes, 2 No) = 0.971; overcast (4 Yes, 0 No) = 0.",
+         "I(Outlook) = (5/14)(0.971) + (5/14)(0.971) + (4/14)(0) = 0.6935 (the notes write 0.693).",
+         "Gain(Outlook) = 0.9403 - 0.6935 = 0.247.",
+         "Other gains: Humidity 0.152, Wind 0.048, Temperature 0.029."
+        ],
+        "answer": "Outlook has the highest information gain (0.247), so it is the root node."
+       },
+       {
+        "problem": "Worked Example: Weighted MSE For A Regression Split",
+        "steps": [
+         "Node targets: 10, 12, 14, 50, 54. Mean = 28, MSE = 387.2.",
+         "Left node 10, 12, 14: mean 12, MSE = 2.67. Right node 50, 54: mean 52, MSE = 4.",
+         "Weighted MSE = (3/5)(2.67) + (2/5)(4) = 3.2."
+        ],
+        "answer": "The split drops the error from 387.2 to a weighted MSE of 3.2, so it is a good split."
+       },
+       {
+        "problem": "Worked Example: Gradient Boosting Prediction",
+        "steps": [
+         "Regression: initial prediction 70, Tree 1 +8, Tree 2 +4, Tree 3 -2.",
+         "Final = 70 + 8 + 4 - 2 = 80 (added, not averaged).",
+         "Classification: 0.50 + 0.20 + 0.10 - 0.05 = 0.75 > 0.50 threshold, so At-Risk."
+        ],
+        "answer": "Gradient Boosting sums the scaled tree contributions; no voting occurs."
+       }
+      ],
+      "common_mistakes": [
+       "Gradient Boosting does not use majority voting; Random Forest votes (classification) or averages (regression).",
+       "The attribute is rfc.oob_score_ (trailing underscore); the constructor parameter is oob_score=True.",
+       "SA3 keyed the SVC gamma default as 'scale' in two items, and keyed a third item 'What is the default value of gamma?' as 1/n features. Answer each the way the quiz keyed it.",
+       "Training accuracy 99% with OOB score 84% suggests overfitting; 91% with 89% suggests the model generalizes well."
+      ],
+      "source_refs": [
+       "ml_past_quizzes.py (real SA3 items)",
+       "M2S3 drive notes/Decision Tree - notes.pdf",
+       "M2S3 drive notes/Decision Tree.pdf",
+       "M2S3 drive notes/Entropy vs Log_loss.pdf",
+       "M2S3 drive notes/Ensemble of Trees - Notes.pdf",
+       "M2S3 drive notes/RANDOM FOREST -oob_score.pdf",
+       "M2S3 drive notes/Gradient Boosting.pdf",
+       "M2S3 drive notes/GB Machines - learning_rate.pdf",
+       "M2S3 drive notes/Gradient Boosting Model - Prediction.pdf",
+       "M2S3 drive notes/Support Vector Machine - Notes.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "Tree algorithm owners",
+        "text": "ID3 and C4.5 = Quinlan; CART = Breiman and friends; CHAID = Kass; MARS = Friedman."
+       },
+       {
+        "label": "Bagging vs Boosting",
+        "text": "Bags sit side by side (parallel, cut variance); boosts come one after another (sequential, cut bias)."
+       },
+       {
+        "label": "Hyperplane size",
+        "text": "n features means an (n - 1)-dimensional hyperplane: a line in 2-D, a 2-dimensional plane in 3-D."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Bagging vs Boosting",
+        "columns": [
+         "",
+         "Bagging",
+         "Boosting"
+        ],
+        "rows": [
+         [
+          "Training",
+          "Parallel, independent models",
+          "Sequential, each fixes the previous errors"
+         ],
+         [
+          "Reduces",
+          "Variance (overfitting)",
+          "Bias"
+         ],
+         [
+          "Data",
+          "Bootstrap samples with replacement",
+          "Misclassified points get more weight"
+         ],
+         [
+          "Combine",
+          "Majority vote or average",
+          "Weighted combination or sum"
+         ],
+         [
+          "Examples",
+          "Random Forest",
+          "AdaBoost, Gradient Boosting, XGBoost"
+         ]
+        ]
+       },
+       {
+        "title": "Kernel Trick vs Kernel Method vs Kernel Function",
+        "columns": [
+         "Term",
+         "Meaning"
+        ],
+        "rows": [
+         [
+          "Kernel trick",
+          "Works in the high-dimensional space without computing the coordinates there"
+         ],
+         [
+          "Kernel method",
+          "A class of algorithms that use kernels (SVM, Kernel PCA, Gaussian Processes)"
+         ],
+         [
+          "Kernel function",
+          "Computes the similarity between two points in the transformed space (linear, polynomial, RBF, sigmoid)"
+         ]
+        ]
+       },
+       {
+        "title": "Training Accuracy vs OOB Score vs Test Accuracy",
+        "columns": [
+         "Metric",
+         "Data Used"
+        ],
+        "rows": [
+         [
+          "Training accuracy",
+          "Data used to train the trees"
+         ],
+         [
+          "OOB score",
+          "Samples left out during bootstrap sampling"
+         ],
+         [
+          "Test accuracy",
+          "Completely unseen data"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M3: Unsupervised Learning Concepts",
+      "summary": "Unsupervised learning operates without labeled data. The algorithm is given unlabeled data and discovers hidden patterns, structures or relationships on its own; the training model has only input parameter values. Working: unlabeled input is fed to the model, which first interprets the raw data to find hidden patterns, then applies a suitable algorithm that divides the data objects into groups according to their similarities and differences. Example from the slides: a weather dataset grouped by temperature; you then interpret the groups yourself (for example as the four seasons).",
+      "key_terms": [
+       {
+        "term": "Clustering",
+        "definition": "Classifies objects into clusters on the basis of similarities (presence or absence of commonalities)."
+       },
+       {
+        "term": "Dimensionality Reduction (DR)",
+        "definition": "Reduces the number of features (dimensions) while keeping the integrity of the original data; uses PCA and SVD."
+       },
+       {
+        "term": "Association",
+        "definition": "Finds relationships between variables in a large database; the set of items that occur together. Typical example: Market Basket Analysis."
+       },
+       {
+        "term": "PCA",
+        "definition": "Principal Component Analysis (the slide spells it 'principle')."
+       },
+       {
+        "term": "SVD",
+        "definition": "Singular Value Decomposition."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Algorithms chart",
+        "statement": "Clustering: K-Means, Polynomial, Hierarchical, Fuzzy C-Means. Dimensionality Reduction: Principal Component Analysis, Kernel Principal Analysis. Association (Data Mining): Apriori, Eclat, FP-Growth."
+       },
+       {
+        "name": "Applications",
+        "statement": "Natural Language Processing, Image and Video Analysis, Anomaly Detection, Customer Segmentation, Recommendation Engines, Genetics."
+       },
+       {
+        "name": "Advantages",
+        "statement": "Used for more complex tasks; it is easy to get unlabeled data in comparison to labeled data; finds previously undetected patterns and features useful for categorizing data."
+       },
+       {
+        "name": "Disadvantages",
+        "statement": "Intrinsically more difficult because there is no corresponding output; the result might be less accurate because the algorithm does not know the exact output in advance."
+       }
+      ],
+      "worked_examples": [],
+      "common_mistakes": [
+       "Slide says 'principle component analysis': the correct name is Principal Component Analysis.",
+       "Slide chart says 'Kernel Principal Analysis': the full name is Kernel Principal Component Analysis (Kernel PCA).",
+       "The chart lists 'Polynomial' under clustering; learn it as written on the slide, but it is not a standard clustering algorithm name like K-Means or Hierarchical."
+      ],
+      "source_refs": [
+       "M3S1 - Understanding Unsupervised Learning.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "Three types",
+        "text": "C-D-A: Clustering groups, Dimensionality reduction shrinks, Association links."
+       },
+       {
+        "label": "Association algorithms",
+        "text": "A-E-F: Apriori, Eclat, FP-Growth."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Supervised vs Unsupervised Learning",
+        "columns": [
+         "",
+         "Supervised",
+         "Unsupervised"
+        ],
+        "rows": [
+         [
+          "Data",
+          "Labeled: inputs with the correct outputs",
+          "Unlabeled: inputs only"
+         ],
+         [
+          "Goal",
+          "Predict a known output",
+          "Discover hidden patterns, groups or relationships"
+         ],
+         [
+          "Tasks",
+          "Classification, regression",
+          "Clustering, dimensionality reduction, association"
+         ],
+         [
+          "Slide picture",
+          "Images labeled dogs and cars; name the new image",
+          "Mixed images; which one does not belong?"
+         ],
+         [
+          "Accuracy check",
+          "Compare with the known labels",
+          "No corresponding output, so harder to judge"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M3: K-Means Clustering",
+      "summary": "K-means divides the data into k groups (n_clusters). It places k centroids, assigns every point to its nearest centroid (Euclidean distance), moves each centroid to the mean of its assigned points, and repeats. It stops when the cluster assignments no longer change, the centroids no longer move (or move less than tol), the decrease in inertia becomes negligible, or max_iter is reached. In practice the most common rule is: stop when updating the centroids no longer changes which cluster each data point belongs to.",
+      "key_terms": [
+       {
+        "term": "Centroid",
+        "definition": "The center of a cluster; the mean of the points assigned to it. Read from kmeans.cluster_centers_."
+       },
+       {
+        "term": "Inertia",
+        "definition": "Not a hyperparameter; an output metric: the total squared distance from every data point to the centroid of its assigned cluster (kmeans.inertia_)."
+       },
+       {
+        "term": "Elbow method",
+        "definition": "Plot inertia against k and choose the k where adding more clusters no longer produces a large drop in inertia."
+       },
+       {
+        "term": "Silhouette score",
+        "definition": "Class notebook metric for choosing k; higher (closer to 1) means better-separated clusters."
+       }
+      ],
+      "properties": [
+       {
+        "name": "n_clusters=3",
+        "statement": "Tells K-means to divide the data into 3 groups (k)."
+       },
+       {
+        "name": "tol=1e-4",
+        "statement": "Convergence tolerance (0.0001). Increasing tol to 1e-2 may make K-means stop sooner; decreasing it to 1e-6 requires tighter convergence and may take more iterations."
+       },
+       {
+        "name": "max_iter=300",
+        "statement": "The default value. Limits each run to 300 iterations and forces K-means to stop even if it has not converged."
+       },
+       {
+        "name": "random_state=42",
+        "statement": "Fixes the random starting conditions so the result repeats; 42 is arbitrary, any fixed integer works."
+       },
+       {
+        "name": "n_init=10",
+        "statement": "Runs K-means 10 times with different initial centroid positions and keeps the run with the lowest inertia, avoiding a poor result from unlucky initial centroids."
+       },
+       {
+        "name": "Fitted attributes",
+        "statement": "kmeans.labels_ = each point's cluster number; kmeans.cluster_centers_ = final centroids; kmeans.n_iter_ = iterations used; kmeans.inertia_ = inertia."
+       },
+       {
+        "name": "What changes inertia",
+        "statement": "More clusters (n_clusters) usually lowers inertia; more n_init attempts can find a lower-inertia solution; max_iter and tol decide if the run converges."
+       },
+       {
+        "name": "Inertia range",
+        "statement": "0 <= inertia, with no universal maximum. 0 means every point sits exactly on its centroid. Inertia always decreases as k increases, so never just pick the k with the lowest inertia."
+       },
+       {
+        "name": "Scaling",
+        "statement": "Inertia depends on the number of points, the scale of the features (dollars vs normalized values), n_clusters and the dataset. Compare inertia only between models trained on the same dataset with the same feature scaling. The class wine notebook scales with StandardScaler first because K-means uses distances."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: One K-Means Iteration By Hand",
+        "steps": [
+         "Points A(1, 1), B(2, 1), C(4, 3), D(5, 4); k = 2; start with C1 = (1, 1) and C2 = (5, 4).",
+         "B: distance to C1 = 1.00, to C2 = 4.24, so B joins C1.",
+         "C: distance to C1 = sqrt(3^2 + 2^2) = 3.61, to C2 = 1.41, so C joins C2.",
+         "Update: C1 = mean of A and B = (1.5, 1); C2 = mean of C and D = (4.5, 3.5).",
+         "Reassign with the new centroids: nobody changes cluster, so K-means stops.",
+         "Inertia = 0.25 + 0.25 + 0.5 + 0.5 = 1.5."
+        ],
+        "answer": "Clusters {A, B} and {C, D}, centroids (1.5, 1) and (4.5, 3.5), inertia 1.5."
+       },
+       {
+        "problem": "Code: K-Means Model From The Notes",
+        "steps": [
+         "from sklearn.cluster import KMeans",
+         "from sklearn.datasets import make_blobs",
+         "X, _ = make_blobs(n_samples=300, centers=3, cluster_std=1.0, random_state=42)",
+         "kmeans = KMeans(n_clusters=3, tol=1e-4, max_iter=300, random_state=42, n_init=10)",
+         "kmeans.fit(X)",
+         "print(\"Centroids:\", kmeans.cluster_centers_)",
+         "print(\"Cluster labels:\", kmeans.labels_)",
+         "print(\"Iterations used:\", kmeans.n_iter_)",
+         "print(\"Inertia:\", kmeans.inertia_)",
+         "for i, center in enumerate(kmeans.cluster_centers_):",
+         "    print(f\"Cluster {i} center: {center}\")"
+        ],
+        "answer": "labels_ gives each point's cluster, cluster_centers_ the 3 centroids, inertia_ the tightness."
+       },
+       {
+        "problem": "Code: Elbow Method From The Class Notebook",
+        "steps": [
+         "inertias = []",
+         "k_values = range(1, 11)",
+         "for k in k_values:",
+         "    model = KMeans(n_clusters=k, tol=1e-2, random_state=42, n_init=5)",
+         "    model.fit(X)",
+         "    inertias.append(model.inertia_)",
+         "plt.plot(k_values, inertias, marker=\"o\")",
+         "plt.xlabel(\"Number of clusters (k)\")",
+         "plt.ylabel(\"Inertia\")"
+        ],
+        "answer": "Choose the k at the elbow, where the drop in inertia begins to slow significantly (around k = 3 for 3 blobs)."
+       }
+      ],
+      "common_mistakes": [
+       "Inertia is an output, not a hyperparameter; you cannot set it.",
+       "labels_ and cluster_centers_ end with an underscore because they exist only after fit.",
+       "Lower inertia means more compact clusters, but a bigger k always lowers it: use the elbow."
+      ],
+      "source_refs": [
+       "K-means notes.pdf",
+       "K-means1.ipynb to k-means4.ipynb (class notebooks)"
+      ],
+      "memory_aids": [
+       {
+        "label": "KMeans knobs",
+        "text": "N-T-M-R-N: n_clusters (how many), tol (how precise), max_iter (how long), random_state (repeatable), n_init (how many restarts)."
+       },
+       {
+        "label": "Loop",
+        "text": "Assign, Average, Again: assign to nearest centroid, average to move it, again until nothing changes."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "When K-Means Stops",
+        "columns": [
+         "Condition",
+         "Controlled By"
+        ],
+        "rows": [
+         [
+          "Assignments no longer change",
+          "The algorithm itself (most common rule)"
+         ],
+         [
+          "Centroids move less than a small tolerance",
+          "tol"
+         ],
+         [
+          "Decrease in inertia becomes negligible",
+          "tol"
+         ],
+         [
+          "Preset maximum number of iterations reached",
+          "max_iter"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M3: Association Rules and the Apriori Algorithm",
+      "summary": "Market Basket Analysis is a data mining technique that finds products frequently bought together, for example bread and butter, then eggs offered at a discount. An association rule is an if-then relationship A → B: the if part is the antecedent and the then part is the consequent. It shows co-occurrence, not causality. Three metrics measure an association: support, confidence and lift. The Apriori algorithm uses frequent itemsets to generate association rules and is based on the concept that a subset of a frequent itemset must also be a frequent itemset (the Apriori property). A frequent itemset is an itemset whose support value is greater than the minimum support threshold.",
+      "key_terms": [
+       {
+        "term": "Support",
+        "definition": "Proportion of transactions that contain the item or itemset: frequency / total transactions."
+       },
+       {
+        "term": "Confidence",
+        "definition": "How often A and B occur together given the number of times A occurs: Support(A and B) / Support(A)."
+       },
+       {
+        "term": "Lift",
+        "definition": "Strength of a rule: Support(A and B) / (Support(A) × Support(B)). Greater than 1 = positively correlated; less than 1 = negatively correlated."
+       },
+       {
+        "term": "Antecedent",
+        "definition": "The if part of the rule (A in A → B)."
+       },
+       {
+        "term": "Consequent",
+        "definition": "The then part of the rule (B in A → B)."
+       },
+       {
+        "term": "Minimum support",
+        "definition": "Threshold that filters out itemsets bought too rarely (a count of 2 in the Edureka example)."
+       },
+       {
+        "term": "Pruning",
+        "definition": "Dropping a candidate itemset when any of its subsets is not frequent."
+       },
+       {
+        "term": "Leverage",
+        "definition": "Difference between how often A and B actually occur together and how often they would if independent."
+       },
+       {
+        "term": "Conviction",
+        "definition": "Ratio of the expected frequency of A occurring without B to the actual frequency of A without B."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Apriori steps",
+        "statement": "Build itemsets of size 1 and count their support; drop those below the minimum support; join the survivors into itemsets of size 2, count, drop; repeat with size 3 after pruning; stop when no candidate reaches the minimum; then generate rules s → (I - s) for each non-empty subset s of a frequent itemset I, keeping those with Support(I) / Support(s) >= minimum confidence."
+       },
+       {
+        "name": "Direction matters",
+        "statement": "{1, 3} → 5 and 3 → {1, 5} look alike but have different confidence: it depends on what is left and right of the arrow."
+       },
+       {
+        "name": "Python library",
+        "statement": "pandas for the data and mlxtend for apriori and association_rules (from mlxtend.frequent_patterns import apriori, association_rules)."
+       },
+       {
+        "name": "Truth table first",
+        "statement": "Convert the raw transactions into 0 and 1 indicator columns (pd.get_dummies) before apriori; raw data fed directly gives errors."
+       },
+       {
+        "name": "Retail video results",
+        "statement": "Bread support 0.35, fruits 0.18, juice 0.24, butter 0.24, bread and butter 0.21. Rule bread → butter: confidence 0.61 and lift 2.4 as printed by mlxtend; recomputing from the rounded supports gives 0.21 / 0.35 = 0.60 and 0.60 / 0.24 = 2.50."
+       },
+       {
+        "name": "Thresholds used",
+        "statement": "Retail video: min_support=0.05, rules with lift >= 1, then strong rules with lift > 2, confidence > 0.6 and support > 0.2. Edureka online retail (France): min_support=0.07, then lift >= 6 and confidence >= 0.8."
+       },
+       {
+        "name": "Uses and limits",
+        "statement": "Retail, telecommunication (calling patterns, cross-selling) and financial services (credit card usage). Limits: cannot identify causality, weak with few products or transactions, data sparsity."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: Support, Confidence And Lift (Items A To E)",
+        "steps": [
+         "Transactions: T1 {A, B, C}, T2 {A, C, D}, T3 {B, C, D}, T4 {A, D, E}, T5 {B, C, E}.",
+         "A → D: support 2/5 = 0.4, confidence 2/3 = 0.67, lift 0.4 / (0.6 × 0.6) = 1.11.",
+         "C → A: support 0.4, confidence 2/4 = 0.5, lift 0.4 / (0.8 × 0.6) = 0.83.",
+         "A → C: support 0.4, confidence 0.67, lift 0.83.",
+         "B, C → A: support 1/5 = 0.2, confidence 1/3 = 0.33, lift 0.56."
+        ],
+        "answer": "Only A → D has lift above 1 (1.11), so only it is a positive association."
+       },
+       {
+        "problem": "Worked Example: Apriori With Minimum Support Count 2",
+        "steps": [
+         "T1 {1, 3, 4}, T2 {2, 3, 5}, T3 {1, 2, 3, 5}, T4 {2, 5}, T5 {1, 3, 5}.",
+         "C1 counts: 1 = 3, 2 = 3, 3 = 4, 4 = 1, 5 = 4. Item 4 (count 1) is eliminated, F1 = {1, 2, 3, 5}.",
+         "C2 counts: {1, 2} = 1, {1, 3} = 3, {1, 5} = 2, {2, 3} = 2, {2, 5} = 3, {3, 5} = 3. Drop {1, 2}.",
+         "C3: {1, 2, 3} and {1, 2, 5} are pruned because their subset {1, 2} is not frequent.",
+         "{1, 3, 5} = 2 and {2, 3, 5} = 2 survive. C4 {1, 2, 3, 5} has count 1, so stop.",
+         "Rules from {1, 3, 5} with minimum confidence 60%: {1, 3} → 5 = 2/3 = 66.67% selected; {1, 5} → 3 = 2/2 = 100% selected; 3 → {1, 5} = 2/4 = 50% rejected; 5 → {1, 3} = 50% rejected."
+        ],
+        "answer": "Frequent itemsets {1, 3, 5} and {2, 3, 5}; rules with 50% confidence are rejected."
+       },
+       {
+        "problem": "Code: Market Basket Analysis In Python (Retail Video)",
+        "steps": [
+         "import pandas as pd",
+         "import mlxtend",
+         "from mlxtend.frequent_patterns import apriori, association_rules",
+         "df = pd.read_csv(\"retail_data.csv\")",
+         "df.head()",
+         "basket = pd.get_dummies(df.iloc[:, 1:4])   # drop Transaction ID, one 0/1 column per product",
+         "frequent_items = apriori(basket, min_support=0.05, use_colnames=True)",
+         "rules = association_rules(frequent_items, metric=\"lift\", min_threshold=1)",
+         "strong = rules[(rules[\"lift\"] > 2) & (rules[\"confidence\"] > 0.6) & (rules[\"support\"] > 0.2)]"
+        ],
+        "answer": "The rules table shows antecedents, consequents, support, confidence, lift, leverage and conviction."
+       }
+      ],
+      "common_mistakes": [
+       "Confidence divides by the transactions that contain A (with or without B). The retail video says 'only A'; that word is misleading.",
+       "Lift above 1 is what you take seriously; lift below 1 means having A does not raise the chance of B.",
+       "Caption fixes: 'a prairie', 'ebrary' and 'a Priory' mean Apriori; 'ml extend' means mlxtend; 'convection' means conviction; the Edureka minimum support of '0.7' is 7 percent, min_support=0.07."
+      ],
+      "source_refs": [
+       "videos/guVvtZ7ZClw.txt (Edureka: Apriori Algorithm Explained)",
+       "videos/rI_T8BVMwPI.txt (Market Basket Analysis Using Apriori in Python)",
+       "M3S1 - Understanding Unsupervised Learning.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "S-C-L",
+        "text": "Support = how popular; Confidence = how reliable A → B is; Lift = how much A boosts B."
+       },
+       {
+        "label": "Apriori property",
+        "text": "If a set is frequent, every piece of it is frequent. If a piece is rare, the whole set is rare, so prune it."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Association Metrics",
+        "columns": [
+         "Metric",
+         "Formula",
+         "Read It As"
+        ],
+        "rows": [
+         [
+          "Support(A)",
+          "Transactions with A / total transactions",
+          "How popular A is"
+         ],
+         [
+          "Confidence(A → B)",
+          "Support(A and B) / Support(A)",
+          "Of the baskets with A, how many also have B"
+         ],
+         [
+          "Lift(A → B)",
+          "Support(A and B) / (Support(A) × Support(B))",
+          "> 1 positive, = 1 independent, < 1 negative"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M4: Features, Labels and Data Types",
+      "summary": "Data is a key point in any machine learning technique: how you represent your features can have an enormous effect on model performance. A feature is an individual measurable property or characteristic of a phenomenon being observed. Features are the input variables the model uses to make predictions, also known as independent variables, predictors or attributes. One column of a dataset is one feature, and the more number of features are known as dimensions. Labels are the outcomes or answers the model aims to predict; in supervised learning they are provided with the training data.",
+      "key_terms": [
+       {
+        "term": "Feature",
+        "definition": "Input variable: e.g. bedrooms, square footage and location for house prices; keywords, email length and sender address for a spam classifier."
+       },
+       {
+        "term": "Label",
+        "definition": "Output the model predicts. Dependent: it depends on the input features. Categorical (spam or not spam) or numerical (price of a house)."
+       },
+       {
+        "term": "Dimensions",
+        "definition": "The number of features in the dataset."
+       },
+       {
+        "term": "Categorical data",
+        "definition": "Has a specific set of possible values: animal species, street names, house colors, binned numbers."
+       },
+       {
+        "term": "Numerical data",
+        "definition": "Can be meaningfully multiplied: a 200 square meter house is worth roughly twice a 100 square meter one."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Characteristics of features",
+        "statement": "Measurable (quantifiable), Independent (each gives unique information), Varied Types (numerical such as age and height, categorical such as gender and color, text such as reviews and comments)."
+       },
+       {
+        "name": "Characteristics of labels",
+        "statement": "Dependent, and either categorical or numerical."
+       },
+       {
+        "name": "Integers can be categorical",
+        "statement": "A postal code is an integer but should be categorical; numeric postal codes would make 20004 look twice as large a signal as 10002."
+       },
+       {
+        "name": "M1 data types",
+        "statement": "Nominal: names without order (letters, words, gender). Ordinal: ordered categories. Discrete: countable (number of students). Continuous: any value on a scale (quantitative)."
+       }
+      ],
+      "worked_examples": [],
+      "common_mistakes": [
+       "Features are independent variables; labels are the dependent variable.",
+       "A number is not automatically numerical data: ask whether multiplying it means something."
+      ],
+      "source_refs": [
+       "M4 - Representing Data and Engineering Features - Main.pdf",
+       "developers.google.com/machine-learning/crash-course/categorical-data",
+       "andyhub_ml_notes.json"
+      ],
+      "memory_aids": [
+       {
+        "label": "Feature traits",
+        "text": "M-I-V: Measurable, Independent, Varied."
+       },
+       {
+        "label": "Label traits",
+        "text": "Labels are the Dependent Answer: D for dependent, A for answer."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Features vs Labels (Slide Table)",
+        "columns": [
+         "size",
+         "edge",
+         "color"
+        ],
+        "rows": [
+         [
+          "small",
+          "dotted",
+          "green"
+         ],
+         [
+          "big",
+          "striped",
+          "yellow"
+         ],
+         [
+          "medium",
+          "normal",
+          "green"
+         ],
+         [
+          "Feature",
+          "Feature",
+          "Label"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M4: Feature Engineering Techniques and Benefits",
+      "summary": "Feature engineering is the question of how to represent your data best for a particular application. It is the pre-processing step of machine learning used to transform raw data into features that can be used for creating a predictive model with machine learning or statistical modelling. It covers selecting relevant features, handling missing data, encoding the data and normalizing it. It is iterative and needs domain knowledge.",
+      "key_terms": [
+       {
+        "term": "Data Cleaning and Imputation",
+        "definition": "Addresses missing values and inconsistencies so the training data is reliable."
+       },
+       {
+        "term": "Feature Scaling",
+        "definition": "Standardizes the range of numerical features so all contribute equally and no single feature dominates."
+       },
+       {
+        "term": "Feature Encoding",
+        "definition": "Converts categorical features (colors, names) into numerical values; common techniques are one-hot encoding and label encoding."
+       },
+       {
+        "term": "Feature Creation",
+        "definition": "Derives new features from existing ones by combining or transforming them."
+       },
+       {
+        "term": "Feature Selection",
+        "definition": "Keeps the most relevant features, removing irrelevant or redundant ones to cut complexity."
+       },
+       {
+        "term": "Feature Extraction",
+        "definition": "Extracts features from raw data, e.g. dimensionality reduction that keeps the most important information (PCA)."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Pipeline diagram",
+        "statement": "Source 1 to Source n → Select and merge → Raw Data → Clean and transform → Features → Modeling → Insights."
+       },
+       {
+        "name": "Benefits",
+        "statement": "Model performance (accuracy, precision, recall), computational efficiency (faster training), interpretability (easier to understand), generalization (better on unseen data)."
+       },
+       {
+        "name": "IBM grouping",
+        "statement": "Feature transformation changes the data type (binning, one-hot encoding); feature extraction and feature selection are forms of dimensionality reduction; feature scaling changes range and distribution but keeps the data type."
+       },
+       {
+        "name": "SA1 link",
+        "statement": "SA1 keyed 'Data reduction is a feature engineering technique' as True."
+       }
+      ],
+      "worked_examples": [],
+      "common_mistakes": [
+       "Feature extraction makes new (fewer) features; feature selection keeps a subset of the existing ones.",
+       "Feature scaling keeps the data type; feature transformation (binning, encoding) changes it."
+      ],
+      "source_refs": [
+       "M4 - Representing Data and Engineering Features - Main.pdf",
+       "ibm.com/think/topics/feature-engineering"
+      ],
+      "memory_aids": [
+       {
+        "label": "Six techniques",
+        "text": "Clean, Scale, Encode, then Create, Select, Extract."
+       },
+       {
+        "label": "Four benefits",
+        "text": "P-E-I-G: Performance, Efficiency, Interpretability, Generalization."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Which Technique Is It?",
+        "columns": [
+         "Clue In The Question",
+         "Technique"
+        ],
+        "rows": [
+         [
+          "Missing values, inconsistencies",
+          "Data Cleaning and Imputation"
+         ],
+         [
+          "Range of numbers, no feature dominates",
+          "Feature Scaling"
+         ],
+         [
+          "Colors or names to numbers",
+          "Feature Encoding"
+         ],
+         [
+          "New feature from old ones",
+          "Feature Creation"
+         ],
+         [
+          "Drop irrelevant or redundant features",
+          "Feature Selection"
+         ],
+         [
+          "Dimensionality reduction, keep important information",
+          "Feature Extraction"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M4: Encoding Categorical Data",
+      "summary": "Models can only train on numbers, so categorical values must be encoded. Mapping categories straight to index numbers makes the model treat them as continuous values (purple would look six times orange). One-hot encoding creates a separate 0 or 1 column for each category, also called dummy variables; it ignores order, so it is best for nominal categories. Label and ordinal encoding assign one integer per category: use ordinal encoding when the categories have a natural order. The M4 slides name one-hot encoding and label encoding; the code names below come from the market basket video (pd.get_dummies), the M1 notebook (ordinal encoding on Titanic) and the encoding reading.",
+      "key_terms": [
+       {
+        "term": "One-hot encoding",
+        "definition": "One binary column per category; the row has 1 in its category column and 0 elsewhere."
+       },
+       {
+        "term": "Dummy (indicator) variable",
+        "definition": "A 0 or 1 column made by one-hot encoding; pd.get_dummies creates them."
+       },
+       {
+        "term": "Label encoding",
+        "definition": "One integer per category; LabelEncoder assigns them in alphabetical order."
+       },
+       {
+        "term": "Ordinal encoding",
+        "definition": "Integers that follow a real order, e.g. kindergarten < elementary < middle < high school < college."
+       },
+       {
+        "term": "Sparse feature",
+        "definition": "A feature whose values are mostly zero, as one-hot columns usually are."
+       },
+       {
+        "term": "Out-of-vocabulary (OOV)",
+        "definition": "A single catch-all bucket for rare outlier categories."
+       }
+      ],
+      "properties": [
+       {
+        "name": "pandas",
+        "statement": "pd.get_dummies(df) creates the dummy columns; the retail video uses it to make the 0 and 1 truth table."
+       },
+       {
+        "name": "scikit-learn",
+        "statement": "from sklearn.preprocessing import OneHotEncoder, LabelEncoder, OrdinalEncoder."
+       },
+       {
+        "name": "OneHotEncoder options",
+        "statement": "OneHotEncoder(drop=\"first\") drops one column to avoid perfect multicollinearity in linear regression; sparse_output=False returns a normal array instead of a sparse matrix."
+       },
+       {
+        "name": "High cardinality",
+        "statement": "Many categories make one-hot encoding create many sparse columns (the curse of dimensionality); options are grouping rare classes, hashing or embeddings."
+       },
+       {
+        "name": "Count the columns",
+        "statement": "A car_color feature with 8 colors becomes 8 one-hot columns."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Code: Encoders In Python",
+        "steps": [
+         "import pandas as pd",
+         "dummies = pd.get_dummies(df)",
+         "from sklearn.preprocessing import OneHotEncoder, LabelEncoder, OrdinalEncoder",
+         "encoder = OneHotEncoder(drop=\"first\", sparse_output=False)",
+         "x_ohe = encoder.fit_transform(df[[\"Subject\"]])",
+         "le = LabelEncoder()",
+         "df[\"Subject_num\"] = le.fit_transform(df[\"Subject\"])",
+         "grade = [\"kindergarten\", \"elementary school\", \"middle school\", \"high school\", \"college\"]",
+         "ordinal = OrdinalEncoder(categories=[grade])",
+         "df[\"Category\"] = ordinal.fit_transform(df[[\"Grade\"]])"
+        ],
+        "answer": "get_dummies and OneHotEncoder give 0/1 columns; LabelEncoder and OrdinalEncoder give one integer column."
+       }
+      ],
+      "common_mistakes": [
+       "Label encoding a category without order (favorite subject) introduces an order where none exists.",
+       "One-hot encoding loses order information, so do not use it when the order matters."
+      ],
+      "source_refs": [
+       "M4 - Representing Data and Engineering Features - Main.pdf",
+       "developers.google.com/machine-learning/crash-course/categorical-data",
+       "ibm.com/think/topics/feature-engineering",
+       "towardsdatascience.com: 3 Key Encoding Techniques for Machine Learning",
+       "videos/rI_T8BVMwPI.txt (Market Basket Analysis Using Apriori in Python)"
+      ],
+      "memory_aids": [
+       {
+        "label": "Pick the encoder",
+        "text": "Order matters? Ordinal. No order and few categories? One-hot. Hundreds of categories? Group, hash or embed."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Encoding Comparison",
+        "columns": [
+         "Encoding",
+         "Output",
+         "Best For",
+         "Risk"
+        ],
+        "rows": [
+         [
+          "One-hot (get_dummies, OneHotEncoder)",
+          "One 0/1 column per category",
+          "Nominal categories",
+          "Many sparse columns"
+         ],
+         [
+          "Label (LabelEncoder)",
+          "One integer column, alphabetical",
+          "Simple, low memory",
+          "Fake order between categories"
+         ],
+         [
+          "Ordinal (OrdinalEncoder)",
+          "One integer column in a given order",
+          "Ordered categories",
+          "Wrong if the order is not real"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M4: Binning, Interactions, Polynomials and Scaling",
+      "summary": "Binning transforms continuous numerical values into categorical features, for example ages grouped into 18-25 and 25-30; bins can then be smoothed by means, medians or boundaries. Feature crosses take the Cartesian product of two or more categorical or bucketed features and encode interactions between them. Like polynomial transforms, they let linear models handle nonlinearities; polynomial transforms typically combine numerical data. The SVM notes show the same idea: adding a nonlinear feature lets a linear model separate the classes with a plane in a three-dimensional space, and the kernel trick gets this without computing the expansion. Scaling changes the range of numerical features: min-max scaling to 0 and 1 (MinMaxScaler) and z-score scaling, also called standardization, to mean 0 and standard deviation 1 (StandardScaler).",
+      "key_terms": [
+       {
+        "term": "Binning",
+        "definition": "Continuous values into bins (categories); the inverse of one-hot encoding in IBM's description."
+       },
+       {
+        "term": "Feature cross",
+        "definition": "Product of categorical features, e.g. edge (smooth, toothed, lobed) × arrangement (opposite, alternate)."
+       },
+       {
+        "term": "Polynomial transform",
+        "definition": "New numerical feature from powers or products of numerical features."
+       },
+       {
+        "term": "Min-max scaling",
+        "definition": "x' = (x - min) / (max - min); values fall between 0 and 1."
+       },
+       {
+        "term": "Z-score scaling",
+        "definition": "z = (x - mean) / standard deviation; mean 0, standard deviation 1."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Sparse crosses",
+        "statement": "Crossing two sparse features gives an even sparser feature: 100 elements × 200 elements = 20,000 elements."
+       },
+       {
+        "name": "Fit on training only",
+        "statement": "Fit the scaler on the training set and transform the test set with the training minimum and range (or mean and standard deviation), never the test set's own."
+       },
+       {
+        "name": "Who needs scaling",
+        "statement": "Distance-based models (k-NN, SVM, K-means) need scaling; trees and forests do not."
+       },
+       {
+        "name": "Code",
+        "statement": "scaler = StandardScaler(); X_train_scaled = scaler.fit_transform(X_train); X_test_scaled = scaler.transform(X_test). MinMaxScaler works the same way."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: Min-Max And Z-Score Scaling",
+        "steps": [
+         "Min-max: x = 30, min = 10, max = 60: (30 - 10) / (60 - 10) = 20 / 50 = 0.4.",
+         "Z-score: x = 70, mean = 50, standard deviation = 10: (70 - 50) / 10 = 2.0."
+        ],
+        "answer": "Min-max gives 0.4; the z-score is 2.0 (two standard deviations above the mean)."
+       }
+      ],
+      "common_mistakes": [
+       "Binning turns numbers into categories; encoding turns categories into numbers. Do not mix them up.",
+       "Calling fit_transform on the test set leaks test information; use transform."
+      ],
+      "source_refs": [
+       "M4 - Representing Data and Engineering Features - Main.pdf",
+       "developers.google.com/machine-learning/crash-course/categorical-data",
+       "ibm.com/think/topics/feature-engineering",
+       "M2S3 drive notes/Support Vector Machine - Notes.pdf",
+       "andyhub_ml_notes.json"
+      ],
+      "memory_aids": [
+       {
+        "label": "Scalers",
+        "text": "MinMax = Map to 0 to 1; Standard = Shift to mean 0, Stretch to standard deviation 1."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Scaling Comparison",
+        "columns": [
+         "",
+         "MinMaxScaler",
+         "StandardScaler"
+        ],
+        "rows": [
+         [
+          "Formula",
+          "(x - min) / (max - min)",
+          "(x - mean) / standard deviation"
+         ],
+         [
+          "Result",
+          "Values between 0 and 1",
+          "Mean 0, standard deviation 1"
+         ],
+         [
+          "Other name",
+          "Normalization",
+          "Standardization (z-score, variance scaling)"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M5: Model Evaluation and Hyperparameter Tuning",
+      "summary": "Evaluation is an important final step in any machine learning workflow: it identifies when you have succeeded and need to stop the experiment. Hyperparameters are settings that control the learning process of the model (n_neighbors, max_depth, C, learning_rate); parameters are what the model learns from the data (coef_, intercept_). Hyperparameter optimization is the process of selecting the optimal values for a model's hyperparameters. Note: the M5 slide decks are titled 'Module 4: Feature Engineering, Model Evaluation Improvement'; this reviewer files them under M5 as the course outline does.",
+      "key_terms": [
+       {
+        "term": "Offline evaluation",
+        "definition": "Performance metrics such as cross validation, model evaluation and k-fold validation on historical data."
+       },
+       {
+        "term": "Online evaluation",
+        "definition": "Putting your ML models in production, or in a KPI dashboard."
+       },
+       {
+        "term": "Manual search",
+        "definition": "Manually trying out different hyperparameter values and evaluating the performance."
+       },
+       {
+        "term": "Grid search",
+        "definition": "Defining a grid of possible hyperparameter values and evaluating every combination (GridSearchCV)."
+       },
+       {
+        "term": "Random search",
+        "definition": "Randomly sampling combinations from a predefined search space (RandomizedSearchCV)."
+       },
+       {
+        "term": "Bayesian optimization",
+        "definition": "A probabilistic model of the score, P(score | hyperparameters), picks the most promising combination next; finds a good one in relatively few iterations but runs sequentially, so it does not allow distributed processing."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Why evaluate",
+        "statement": "To determine when you have succeeded, how much you have succeeded, when to stop, and when to update the model."
+       },
+       {
+        "name": "Basic questions",
+        "statement": "When to evaluate? What metric to use? On what data?"
+       },
+       {
+        "name": "GridSearchCV results",
+        "statement": "best_params_ (best combination), best_score_ (mean cross-validated score), best_estimator_ (refit model to use on the test set)."
+       },
+       {
+        "name": "RandomizedSearchCV",
+        "statement": "param_distributions with randint(50, 200) and n_iter=100 sampled combinations."
+       },
+       {
+        "name": "Bayesian code",
+        "statement": "from bayes_opt import BayesianOptimization; optimizer.maximize(init_points=5, n_iter=25); optimizer.max['params']."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: Counting Grid Search Combinations",
+        "steps": [
+         "n_estimators has 3 values, max_depth has 4, min_samples_split has 3.",
+         "Combinations = 3 × 4 × 3 = 36.",
+         "With cv=5 each combination is trained 5 times: 36 × 5 = 180 fits."
+        ],
+        "answer": "36 combinations (180 fits with 5-fold cross-validation)."
+       },
+       {
+        "problem": "Code: GridSearchCV On Iris",
+        "steps": [
+         "from sklearn.model_selection import train_test_split, GridSearchCV",
+         "from sklearn.ensemble import RandomForestClassifier",
+         "model = RandomForestClassifier(random_state=42)",
+         "param_grid = {",
+         "    'n_estimators': [50, 100, 200],",
+         "    'max_depth': [None, 10, 20, 30],",
+         "    'min_samples_split': [2, 5, 10]",
+         "}",
+         "grid_search = GridSearchCV(estimator=model, param_grid=param_grid, cv=5, n_jobs=-1, scoring='accuracy')",
+         "grid_search.fit(X_train, y_train)",
+         "print(f'Best Parameters: {grid_search.best_params_}')",
+         "print(f'Best Score: {grid_search.best_score_:.2f}')",
+         "best_model = grid_search.best_estimator_"
+        ],
+        "answer": "best_params_ shows the winning combination; best_estimator_ is evaluated on the test set."
+       },
+       {
+        "problem": "Code: RandomizedSearchCV On Iris",
+        "steps": [
+         "from sklearn.model_selection import RandomizedSearchCV",
+         "from scipy.stats import randint",
+         "param_dist = {",
+         "    'n_estimators': randint(50, 200),",
+         "    'max_depth': [None, 10, 20, 30],",
+         "    'min_samples_split': randint(2, 11)",
+         "}",
+         "random_search = RandomizedSearchCV(estimator=model, param_distributions=param_dist,",
+         "                                   n_iter=100, cv=5, n_jobs=-1, random_state=42, scoring='accuracy')",
+         "random_search.fit(X_train, y_train)"
+        ],
+        "answer": "Same attributes as grid search: best_params_, best_score_, best_estimator_."
+       }
+      ],
+      "common_mistakes": [
+       "GridSearchCV takes param_grid; RandomizedSearchCV takes param_distributions and n_iter.",
+       "Manual search in the slides scores each combination on the test set; grid and random search use cross-validation (cv=5)."
+      ],
+      "source_refs": [
+       "M5 - Model Evaluation Improvement - Main.pdf",
+       "M5S1 - Model Tuning.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "Four searches",
+        "text": "Manual (by hand), Grid (every cell), Random (sample cells), Bayesian (learn which cell next)."
+       },
+       {
+        "label": "Hyper vs plain",
+        "text": "Hyperparameters are set Before training; parameters are learned During training."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Hyperparameter Search Comparison",
+        "columns": [
+         "Technique",
+         "How",
+         "scikit-learn"
+        ],
+        "rows": [
+         [
+          "Manual Search",
+          "Try values by hand",
+          "Nested for loops"
+         ],
+         [
+          "Grid Search",
+          "Every combination in the grid",
+          "GridSearchCV(param_grid=...)"
+         ],
+         [
+          "Random Search",
+          "Random combinations from a space",
+          "RandomizedSearchCV(param_distributions=..., n_iter=...)"
+         ],
+         [
+          "Bayesian Optimization",
+          "Probabilistic model picks the next combination; sequential",
+          "bayes_opt BayesianOptimization"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M5: Data Splitting and Cross-Validation",
+      "summary": "Training, validation and test splits: hold-out validation, random sampling and cross-validation splitting (k-fold, stratified, LOOCV, shuffle split). The hold-out method splits the data into parts, one for training and the rest for validating and testing; for model selection it separates the data into three sets: training, validation and test. In k-fold cross-validation the dataset is randomly split into k groups (k is usually five or ten); each fold is used as the validation set in turn while the remaining k-1 folds train the model, the process repeats k times, and the metrics are averaged to estimate generalization performance.",
+      "key_terms": [
+       {
+        "term": "Random sampling",
+        "definition": "Shuffle and assign samples by ratio; unbiased for class-balanced data but not a correct approach for imbalanced datasets."
+       },
+       {
+        "term": "Stratified cross-validation",
+        "definition": "Each fold keeps the same class distribution as the entire dataset; essential for classification with imbalanced classes."
+       },
+       {
+        "term": "LOOCV",
+        "definition": "Leave One Out Cross Validation: a special case of k-fold where the number of folds equals the number of data points; each point is the test set once."
+       },
+       {
+        "term": "Shuffle-split",
+        "definition": "Each split samples train_size points for training and test_size disjoint points for testing, repeated n_splits times (the slide text says n_iter, the older name)."
+       },
+       {
+        "term": "StratifiedShuffleSplit",
+        "definition": "The stratified variant of ShuffleSplit; more reliable for classification."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Classes",
+        "statement": "from sklearn.model_selection import KFold, StratifiedKFold, LeaveOneOut, ShuffleSplit, cross_val_score."
+       },
+       {
+        "name": "KFold code",
+        "statement": "kf = KFold(n_splits=5, shuffle=True, random_state=42); scores = cross_val_score(model, X, y, cv=kf, scoring='accuracy'); scores.mean()."
+       },
+       {
+        "name": "ShuffleSplit code",
+        "statement": "ShuffleSplit(test_size=.5, train_size=.5, n_splits=10) gave 10 scores between 0.893 and 0.973 for logistic regression on iris."
+       },
+       {
+        "name": "Uses",
+        "statement": "K-fold is essential for model assessment, selection and hyperparameter tuning."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: Split Sizes On Iris (150 Samples)",
+        "steps": [
+         "train_test_split(X, y, test_size=0.2): test = 150 × 0.2 = 30, training = 120.",
+         "Second split of the 120 with test_size=0.25: validation = 120 × 0.25 = 30, training = 90.",
+         "Final split: 90 training, 30 validation, 30 test (60%, 20%, 20%).",
+         "5-fold CV: each round trains on 4 folds and validates on 1. LOOCV on iris trains 150 models."
+        ],
+        "answer": "90 / 30 / 30. The slide comment says '80% - 20% of the remaining 80%', but test_size=0.25 means 75% / 25% of it."
+       },
+       {
+        "problem": "Code: Cross-Validation Variants",
+        "steps": [
+         "from sklearn.model_selection import KFold, StratifiedKFold, LeaveOneOut, cross_val_score",
+         "model = RandomForestClassifier(random_state=42)",
+         "kf = KFold(n_splits=5, shuffle=True, random_state=42)",
+         "scores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')",
+         "skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+         "scores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')",
+         "loo = LeaveOneOut()",
+         "scores = cross_val_score(model, X, y, cv=loo, scoring='accuracy')",
+         "print(f'Mean cross-validation score: {scores.mean():.2f}')"
+        ],
+        "answer": "Only the cv object changes; cross_val_score does the k rounds and returns one score per fold."
+       }
+      ],
+      "common_mistakes": [
+       "Slide error: the split comment says '(80% - 20% of the remaining 80%)' but the code uses test_size=0.25.",
+       "KFold takes n_splits, not n_folds; cross_val_score takes cv=, not kf=.",
+       "LOOCV is k-fold with k = number of data points, so it is the slowest."
+      ],
+      "source_refs": [
+       "M5 - Model Evaluation Improvement - Main.pdf",
+       "M5S1 - Model Tuning.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "k-fold rule",
+        "text": "k rounds, each trains on k - 1 folds and tests on 1."
+       },
+       {
+        "label": "Stratified",
+        "text": "Stratified = Same Shares: every fold has the same class proportions as the whole dataset."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Splitting Methods",
+        "columns": [
+         "Method",
+         "Test Data Each Round",
+         "Rounds"
+        ],
+        "rows": [
+         [
+          "Hold-out (train/test)",
+          "One fixed test set",
+          "1"
+         ],
+         [
+          "Hold-out (train/validation/test)",
+          "Validation for selection, test for the final check",
+          "1"
+         ],
+         [
+          "K-fold",
+          "One of k folds",
+          "k (usually 5 or 10)"
+         ],
+         [
+          "Stratified k-fold",
+          "One fold with the same class mix",
+          "k"
+         ],
+         [
+          "LOOCV",
+          "One data point",
+          "Number of data points"
+         ],
+         [
+          "Shuffle-split",
+          "test_size random points",
+          "n_splits"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M5: Detecting and Handling Overfitting",
+      "summary": "Overfitting shows up as a model that predicts very accurately on the training set but much worse on new data. You detect it by comparing training and test scores, by cross-validation scores, or by the OOB score in a random forest. Evaluation on held-out data is what decides whether a fix worked; the test set is used once at the end, while the validation set or cross-validation guides the tuning.",
+      "key_terms": [],
+      "properties": [
+       {
+        "name": "Detect",
+        "statement": "Training R2 or accuracy much higher than test (SA1: a sign of overfitting); training accuracy 99% vs OOB 84%; a cross-validation mean far below the training score."
+       },
+       {
+        "name": "Linear models",
+        "statement": "Regularization: Ridge (L2) or Lasso (L1) with a larger alpha (larger penalty)."
+       },
+       {
+        "name": "k-NN",
+        "statement": "Increase k (n_neighbors): k = 1 is the most complex model."
+       },
+       {
+        "name": "Decision trees and forests",
+        "statement": "Limit max_depth, increase min_samples_leaf, limit max_leaf_nodes; use a Random Forest to average many trees."
+       },
+       {
+        "name": "Gradient Boosting",
+        "statement": "Lower learning_rate (with more n_estimators) or limit the depth."
+       },
+       {
+        "name": "SVM",
+        "statement": "Use a soft margin and tune C; keep the polynomial degree low (2 to 5)."
+       },
+       {
+        "name": "Features and data",
+        "statement": "Feature selection removes irrelevant or redundant features; a larger variety of data points lets you use a more complex model without overfitting."
+       },
+       {
+        "name": "Tuning",
+        "statement": "Choose hyperparameters with cross-validation (GridSearchCV, RandomizedSearchCV) or a validation set."
+       }
+      ],
+      "worked_examples": [],
+      "common_mistakes": [
+       "Underfitting is the opposite: low scores on both training and test; fix it with a more complex model.",
+       "Do not tune on the test set: tuning on it makes the final score too optimistic."
+      ],
+      "source_refs": [
+       "M5 - Model Evaluation Improvement - Main.pdf",
+       "M5S1 - Model Tuning.pdf",
+       "ml_past_quizzes.py (real SA1 items)",
+       "andyhub_ml_notes.json",
+       "ml_past_quizzes.py (real SA3 items)"
+      ],
+      "memory_aids": [
+       {
+        "label": "Gap = overfit",
+        "text": "Big train-test gap: overfit. Both low: underfit. Both high and close: generalizes."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Overfitting Fixes By Model",
+        "columns": [
+         "Model",
+         "Make It Simpler By"
+        ],
+        "rows": [
+         [
+          "Ridge / Lasso",
+          "Larger alpha"
+         ],
+         [
+          "k-NN",
+          "Larger n_neighbors"
+         ],
+         [
+          "Decision Tree",
+          "Smaller max_depth, larger min_samples_leaf"
+         ],
+         [
+          "Random Forest",
+          "Limit max_leaf_nodes or increase min_samples_leaf"
+         ],
+         [
+          "Gradient Boosting",
+          "Lower learning_rate, smaller max_depth"
+         ],
+         [
+          "SVM",
+          "Smaller C (softer margin), lower degree"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M5: Classification Metrics",
+      "summary": "Evaluation metrics are quantitative measures used to assess the performance of a model and to compare models. For classification (discrete target) the slides list the confusion matrix, accuracy, precision, recall, F-score and AUC. A confusion matrix is a tabular representation of the prediction outcomes of a binary classifier on test data whose true values are known. True Positives (TP) are correctly classified as positive; False Positives (FP) are incorrectly classified as positive (Type I error); True Negatives (TN) are correctly classified as negative; False Negatives (FN) are incorrectly classified as negative (Type II error).",
+      "key_terms": [
+       {
+        "term": "Accuracy",
+        "definition": "Correct predictions / total predictions = (TP + TN) / (TP + TN + FP + FN). Use it when the classes are approximately balanced, not when the target majorly belongs to one class."
+       },
+       {
+        "term": "Precision",
+        "definition": "TP / (TP + FP): of all positive predictions, how many were right."
+       },
+       {
+        "term": "Recall",
+        "definition": "TP / (TP + FN), also known as sensitivity or true positive rate: of all actual positives, how many were caught."
+       },
+       {
+        "term": "F1-score",
+        "definition": "Harmonic mean of precision and recall: 2 × Precision × Recall / (Precision + Recall)."
+       },
+       {
+        "term": "Specificity",
+        "definition": "TN / (TN + FP): the ability to correctly reject negative cases."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Trade-off",
+        "statement": "Improving precision typically reduces recall and vice versa; it is managed by adjusting the decision threshold. High precision, low recall: confident but misses actual positives. High recall, low precision: catches almost all positives but includes many false positives."
+       },
+       {
+        "name": "scikit-learn layout",
+        "statement": "confusion_matrix(y_true, y_pred) puts true labels in rows and predictions in columns: [[TN, FP], [FN, TP]]; tn, fp, fn, tp = cm.ravel()."
+       },
+       {
+        "name": "Multiclass",
+        "statement": "precision_score(y_test, predictions, average='macro') averages over the classes (iris)."
+       },
+       {
+        "name": "Report",
+        "statement": "classification_report(y_test, y_pred, target_names=iris.target_names) prints precision, recall, f1-score and support per class; ConfusionMatrixDisplay(confusion_matrix=cm).plot(cmap=plt.cm.Blues) draws it."
+       },
+       {
+        "name": "Other metrics on the slide",
+        "statement": "Classification: precision-recall, ROC-AUC, accuracy, log-loss. Regression: MSPE, MSAE, R Square, Adjusted R Square. Unsupervised: Rand Index, Mutual Information. Others: CV error, heuristic methods to find K, BLEU score (NLP)."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: Metrics From The Slide Confusion Matrix",
+        "steps": [
+         "TP = 5600, FP = 600, FN = 500, TN = 3300 (total 10000).",
+         "Accuracy = (5600 + 3300) / 10000 = 0.89.",
+         "Precision = 5600 / (5600 + 600) = 0.90.",
+         "Recall = 5600 / (5600 + 500) = 0.92.",
+         "F1 = 2 × 0.90 × 0.92 / (0.90 + 0.92) = 0.91.",
+         "Specificity = 3300 / (3300 + 600) = 0.85."
+        ],
+        "answer": "Accuracy 0.89, precision 0.90, recall 0.92, F1 0.91, specificity 0.85."
+       },
+       {
+        "problem": "Worked Example: Accuracy And Specificity From The Slides",
+        "steps": [
+         "Accuracy example: TP 50, TN 40, FP 5, FN 5: (50 + 40) / 100 = 0.90.",
+         "user_data matrix [[65 3] [4 28]]: correct = 65 + 28 = 93, incorrect = 4 + 3 = 7.",
+         "Specificity code: y_true = [0, 0, 1, 1, 0, 1, 0, 0, 1, 0], y_pred = [0, 0, 1, 0, 0, 1, 0, 1, 1, 0].",
+         "cm = [[5 1] [1 3]] so TN = 5, FP = 1, FN = 1, TP = 3; specificity = 5 / 6 = 0.83."
+        ],
+        "answer": "0.90 accuracy; 93 correct predictions; specificity 0.83."
+       },
+       {
+        "problem": "Code: Specificity And The Report",
+        "steps": [
+         "from sklearn.metrics import confusion_matrix, classification_report",
+         "from sklearn.metrics import precision_score, recall_score, f1_score",
+         "cm = confusion_matrix(y_true, y_pred)",
+         "tn, fp, fn, tp = cm.ravel()",
+         "specificity = tn / (tn + fp)",
+         "print(f'Specificity: {specificity:.2f}')",
+         "precision = precision_score(y_test, predictions, average='macro')",
+         "recall = recall_score(y_test, predictions, average='macro')",
+         "f1 = f1_score(y_test, predictions, average='macro')",
+         "report = classification_report(y_test, y_pred, target_names=iris.target_names)",
+         "print(report)"
+        ],
+        "answer": "Specificity has no direct sklearn function on the slides: compute it from cm.ravel()."
+       }
+      ],
+      "common_mistakes": [
+       "Slide error: the user_data slide says '64+28= 92 correct predictions', but the matrix shows 65, so 65 + 28 = 93.",
+       "Slide wording: 'accuracy by taking average of the values lying across the main diagonal' means the SUM of the diagonal divided by the total. 'Predicated Class' on the slide means Predicted Class.",
+       "The user_data code comment says 'Decision Tree classifier' but the code builds RandomForestClassifier(n_estimators=10, criterion=\"entropy\").",
+       "FP is Type I (false alarm); FN is Type II (miss).",
+       "F1 is not the plain average: precision 0.5 and recall 1.0 give F1 = 2 × 0.5 × 1.0 / 1.5 = 0.67, not 0.75."
+      ],
+      "source_refs": [
+       "M5 - Model Evaluation Improvement - Main.pdf",
+       "M5S2 - Evaluation Metrics.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "P vs R",
+        "text": "Precision looks at the Predicted positives; Recall looks at the Real positives."
+       },
+       {
+        "label": "Type I vs II",
+        "text": "Type I = one wrong alarm (FP); Type II = two eyes closed, missed it (FN)."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Confusion Matrix (Slide Layout)",
+        "columns": [
+         "",
+         "Actual Positive",
+         "Actual Negative"
+        ],
+        "rows": [
+         [
+          "Predicted Positive",
+          "TP",
+          "FP (Type I)"
+         ],
+         [
+          "Predicted Negative",
+          "FN (Type II)",
+          "TN"
+         ]
+        ]
+       },
+       {
+        "title": "Classification Metrics",
+        "columns": [
+         "Metric",
+         "Formula",
+         "Question It Answers"
+        ],
+        "rows": [
+         [
+          "Accuracy",
+          "(TP + TN) / all",
+          "How often is the model right?"
+         ],
+         [
+          "Precision",
+          "TP / (TP + FP)",
+          "When it says positive, is it right?"
+         ],
+         [
+          "Recall (sensitivity, TPR)",
+          "TP / (TP + FN)",
+          "Did it catch the actual positives?"
+         ],
+         [
+          "Specificity",
+          "TN / (TN + FP)",
+          "Did it reject the actual negatives?"
+         ],
+         [
+          "F1-score",
+          "2PR / (P + R)",
+          "Balance of precision and recall"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M5: ROC Curve and AUC",
+      "summary": "AUC (Area Under the Curve) is the area under the Receiver Operating Characteristic (ROC) curve. The ROC curve shows the performance of a classification model at different threshold levels. It plots the True Positive Rate (y-axis: how many of the positive cases the model catches) against the False Positive Rate (x-axis: how often a negative instance is wrongly classified as positive). Why use ROC-AUC: it is threshold invariant, showing performance across all thresholds, which helps you choose the ideal threshold later.",
+      "key_terms": [
+       {
+        "term": "TPR",
+        "definition": "TP / (TP + FN), the same as recall."
+       },
+       {
+        "term": "FPR",
+        "definition": "FP / (FP + TN), equal to 1 - specificity."
+       },
+       {
+        "term": "AUC = 1",
+        "definition": "Perfect classifier."
+       },
+       {
+        "term": "AUC = 0.5",
+        "definition": "No better than random guessing (the diagonal line)."
+       },
+       {
+        "term": "0.5 < AUC < 1",
+        "definition": "Has some ability to discriminate between classes (the slide plot shows AUC = 0.84)."
+       },
+       {
+        "term": "AUC < 0.5",
+        "definition": "Worse than random guessing, not useful (the slide plot shows AUC = 0.31)."
+       }
+      ],
+      "properties": [
+       {
+        "name": "Probabilities, not classes",
+        "statement": "AUC needs probabilities: y_probs = model.predict_proba(X_test)[:, 1] (the positive class column). Accuracy, precision, recall and F1 use y_pred = model.predict(X_test)."
+       },
+       {
+        "name": "Functions",
+        "statement": "roc_auc_score(y_test, y_probs) gives the AUC; fpr, tpr, thresholds = roc_curve(y_test, y_probs) gives the curve; auc(fpr, tpr) also gives the area."
+       },
+       {
+        "name": "Slide results",
+        "statement": "Binary make_classification data with LogisticRegression: AUC-ROC 0.98, accuracy 0.97, precision 0.97, recall 0.96, F1 0.97. Random forest on iris: AUC 1.00."
+       },
+       {
+        "name": "Better and worse",
+        "statement": "Curves toward the top-left corner are better; the perfect classifier is the point (0, 1)."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Code: AUC And ROC Curve",
+        "steps": [
+         "from sklearn.metrics import roc_auc_score, roc_curve, auc",
+         "y_probs = model.predict_proba(X_test)[:, 1]",
+         "y_pred = model.predict(X_test)",
+         "roc_auc = roc_auc_score(y_test, y_probs)",
+         "fpr, tpr, thresholds = roc_curve(y_test, y_probs)",
+         "plt.plot(fpr, tpr, color='darkorange', lw=2, label=f'ROC curve (area = {roc_auc:.2f})')",
+         "plt.plot([0, 1], [0, 1], color='navy', lw=2, linestyle='--')",
+         "plt.xlabel('False Positive Rate')",
+         "plt.ylabel('True Positive Rate')",
+         "plt.title('Receiver Operating Characteristic')",
+         "plt.legend(loc=\"lower right\")",
+         "plt.show()"
+        ],
+        "answer": "The navy dashed diagonal is the random classifier (AUC 0.5)."
+       }
+      ],
+      "common_mistakes": [
+       "The x-axis is FPR and the y-axis is TPR, not the other way round.",
+       "Passing predict() output to roc_auc_score throws away the threshold information; use predict_proba()[:, 1]."
+      ],
+      "source_refs": [
+       "M5 - Model Evaluation Improvement - Main.pdf",
+       "M5S2 - Evaluation Metrics.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "Axes",
+        "text": "Y = Yes caught (TPR); X = eXtra false alarms (FPR)."
+       },
+       {
+        "label": "AUC scale",
+        "text": "1 perfect, 0.5 coin flip, below 0.5 worse than a coin."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "AUC Interpretation",
+        "columns": [
+         "AUC",
+         "Meaning"
+        ],
+        "rows": [
+         [
+          "1",
+          "Perfect classifier"
+         ],
+         [
+          "Between 0.5 and 1",
+          "Some ability to discriminate"
+         ],
+         [
+          "0.5",
+          "No better than random guessing"
+         ],
+         [
+          "Below 0.5",
+          "Worse than random guessing"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "M5: Regression Metrics",
+      "summary": "Popular metrics for regression models are the Mean Absolute Error (MAE), Mean Squared Error (MSE), Root Mean Squared Error (RMSE) and the R2 score. MAE is the average of the absolute differences between predicted and actual values; values closer to 0 are better. MSE is the average of the squared differences; because errors are squared it only takes non-negative values, and it is much preferred because it is differentiable and hence optimized better. RMSE = sqrt(MSE) and measures how well predictions align with actual values in the target's own units. R2, the coefficient of determination, compares the model with a constant baseline at the mean and shows how well the predictors explain the variance in the outcome.",
+      "key_terms": [
+       {
+        "term": "MAE",
+        "definition": "(1/n) Σ |y - ŷ|; mean_absolute_error."
+       },
+       {
+        "term": "MSE",
+        "definition": "(1/n) Σ (y - ŷ)^2; mean_squared_error."
+       },
+       {
+        "term": "RMSE",
+        "definition": "sqrt(MSE); np.sqrt(mean_squared_error(y_true, y_pred))."
+       },
+       {
+        "term": "R2 score",
+        "definition": "1 - SSres / SStot = 1 - Σ (y - ŷ)^2 / Σ (y - mean of y)^2; r2_score."
+       },
+       {
+        "term": "SSres",
+        "definition": "Sum of squares of residuals (RSS)."
+       },
+       {
+        "term": "SStot",
+        "definition": "Total sum of squares around the mean (TSS)."
+       }
+      ],
+      "properties": [
+       {
+        "name": "R2 = 1",
+        "statement": "The model explains 100% of the variance."
+       },
+       {
+        "name": "R2 = 0",
+        "statement": "No better than simply predicting the mean."
+       },
+       {
+        "name": "0 < R2 < 1",
+        "statement": "Explains part of the variance: R2 = 0.75 means 75% of the variance is explained and 25% is unexplained."
+       },
+       {
+        "name": "R2 < 0",
+        "statement": "Worse than predicting the mean. Slide example: a line forced through y = 150 at x = 0 gives R2 = 1 - 11623 / 1320 = -7.8."
+       },
+       {
+        "name": "Imports",
+        "statement": "from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score."
+       }
+      ],
+      "worked_examples": [
+       {
+        "problem": "Worked Example: The Slide Regression Numbers",
+        "steps": [
+         "true_values = [2.5, 3.7, 1.8, 4.0, 5.2]; predicted_values = [2.1, 3.9, 1.7, 3.8, 5.0].",
+         "Absolute errors 0.4, 0.2, 0.1, 0.2, 0.2: MAE = 1.1 / 5 = 0.22.",
+         "Squared errors 0.16, 0.04, 0.01, 0.04, 0.04: MSE = 0.29 / 5 = 0.058, printed as 0.06.",
+         "RMSE = sqrt(0.058) = 0.24.",
+         "Mean of y = 3.44, SStot = 7.052, R2 = 1 - 0.29 / 7.052 = 0.96.",
+         "House prices: errors 10000, 10000, 10000, 20000, 10000; MSE = 160,000,000; RMSE = 12649.11."
+        ],
+        "answer": "MAE 0.22, MSE 0.06, R2 0.96, house-price RMSE 12649.11."
+       },
+       {
+        "problem": "Code: Regression Metrics From The Slides",
+        "steps": [
+         "from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+         "import numpy as np",
+         "mae = mean_absolute_error(true_values, predicted_values)",
+         "mse = mean_squared_error(true_values, predicted_values)",
+         "rmse = np.sqrt(mean_squared_error(true_prices, predicted_prices))",
+         "r2 = r2_score(true_values, predicted_values)",
+         "print('Mean Absolute Error : ', round(mae, 2))",
+         "print('Root Mean Squared Error : ', round(rmse, 2))"
+        ],
+        "answer": "The slide prints MAE 0.22, MSE 0.06, RMSE 12649.11 and R2 0.96."
+       }
+      ],
+      "common_mistakes": [
+       "Slide error: the RMSE slide says RMSE is 'also known as Coefficient of Determination'. That name belongs to the R2 score (the R2 slide says so correctly).",
+       "There is no rmse function on the slides: take np.sqrt of mean_squared_error.",
+       "The RMSE slide imports LinearRegression but never uses it."
+      ],
+      "source_refs": [
+       "M5 - Model Evaluation Improvement - Main.pdf",
+       "M5S2 - Evaluation Metrics.pdf"
+      ],
+      "memory_aids": [
+       {
+        "label": "Error family",
+        "text": "MAE averages the gaps, MSE averages the squared gaps, RMSE takes the root to return to the original units."
+       },
+       {
+        "label": "R2",
+        "text": "R2 is a score (higher is better, max 1); MAE, MSE and RMSE are errors (lower is better, best 0)."
+       }
+      ],
+      "comparisons": [
+       {
+        "title": "Regression Metrics",
+        "columns": [
+         "Metric",
+         "Formula",
+         "Best Value",
+         "sklearn"
+        ],
+        "rows": [
+         [
+          "MAE",
+          "(1/n) Σ |y - ŷ|",
+          "0",
+          "mean_absolute_error"
+         ],
+         [
+          "MSE",
+          "(1/n) Σ (y - ŷ)^2",
+          "0",
+          "mean_squared_error"
+         ],
+         [
+          "RMSE",
+          "sqrt(MSE)",
+          "0",
+          "np.sqrt(mean_squared_error(...))"
+         ],
+         [
+          "R2",
+          "1 - SSres / SStot",
+          "1",
+          "r2_score"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "formula_sheet": [
+     {
+      "name": "Entropy",
+      "expression": "E(S) = -p1 log2(p1) - p2 log2(p2)",
+      "when_to_use": "Impurity of a node; 0 pure, 1 evenly mixed (two classes)."
+     },
+     {
+      "name": "Information gain",
+      "expression": "Entropy(Parent) - Weighted Entropy(Children)",
+      "when_to_use": "ID3 picks the attribute with the highest gain."
+     },
+     {
+      "name": "Gini impurity",
+      "expression": "1 - Σ p_i^2",
+      "when_to_use": "CART picks the split with the lowest weighted Gini."
+     },
+     {
+      "name": "Weighted MSE (CART regression)",
+      "expression": "(nL / n) MSE_L + (nR / n) MSE_R",
+      "when_to_use": "Regression tree picks the smallest weighted MSE."
+     },
+     {
+      "name": "Euclidean distance",
+      "expression": "sqrt((x1 - x2)^2 + (y1 - y2)^2)",
+      "when_to_use": "K-means and k-NN distance to a centroid or neighbor."
+     },
+     {
+      "name": "Inertia",
+      "expression": "Σ (distance from each point to its centroid)^2",
+      "when_to_use": "K-means compactness; elbow method."
+     },
+     {
+      "name": "Support",
+      "expression": "Transactions containing the itemset / total transactions",
+      "when_to_use": "Popularity of an itemset (Apriori)."
+     },
+     {
+      "name": "Confidence",
+      "expression": "Support(A and B) / Support(A)",
+      "when_to_use": "Reliability of the rule A → B."
+     },
+     {
+      "name": "Lift",
+      "expression": "Support(A and B) / (Support(A) × Support(B))",
+      "when_to_use": "Strength of A → B: above 1 positive, below 1 negative."
+     },
+     {
+      "name": "Min-max scaling",
+      "expression": "(x - min) / (max - min)",
+      "when_to_use": "MinMaxScaler, values between 0 and 1."
+     },
+     {
+      "name": "Z-score scaling",
+      "expression": "(x - mean) / standard deviation",
+      "when_to_use": "StandardScaler, mean 0 and standard deviation 1."
+     },
+     {
+      "name": "Accuracy",
+      "expression": "(TP + TN) / (TP + TN + FP + FN)",
+      "when_to_use": "Balanced classes."
+     },
+     {
+      "name": "Precision",
+      "expression": "TP / (TP + FP)",
+      "when_to_use": "Cost of false positives is high."
+     },
+     {
+      "name": "Recall (sensitivity, TPR)",
+      "expression": "TP / (TP + FN)",
+      "when_to_use": "Cost of missed positives is high."
+     },
+     {
+      "name": "F1-score",
+      "expression": "2 × Precision × Recall / (Precision + Recall)",
+      "when_to_use": "Balance of precision and recall."
+     },
+     {
+      "name": "Specificity",
+      "expression": "TN / (TN + FP)",
+      "when_to_use": "Ability to reject negatives."
+     },
+     {
+      "name": "False positive rate",
+      "expression": "FP / (FP + TN)",
+      "when_to_use": "ROC curve x-axis."
+     },
+     {
+      "name": "MAE",
+      "expression": "(1/n) Σ |y - ŷ|",
+      "when_to_use": "Average absolute error."
+     },
+     {
+      "name": "MSE",
+      "expression": "(1/n) Σ (y - ŷ)^2",
+      "when_to_use": "Average squared error; differentiable."
+     },
+     {
+      "name": "RMSE",
+      "expression": "sqrt(MSE)",
+      "when_to_use": "Error in the target's units."
+     },
+     {
+      "name": "R2 score",
+      "expression": "1 - SSres / SStot",
+      "when_to_use": "Share of variance explained; 1 perfect, 0 = mean, below 0 worse than the mean."
+     }
+    ],
+    "self_check": [
+     {
+      "question": "What does unsupervised learning operate without?",
+      "answer": "labeled data"
+     },
+     {
+      "question": "Name the three types of unsupervised learning on the slides.",
+      "answer": "Clustering groups, Dimensionality reduction shrinks, Association links"
+     },
+     {
+      "question": "Which two algorithms does dimensionality reduction use on the slide?",
+      "answer": "PCA and SVD"
+     },
+     {
+      "question": "Which KMeans hyperparameter forces the algorithm to stop even if it has not converged?",
+      "answer": "max_iter"
+     },
+     {
+      "question": "What does n_init=10 do?",
+      "answer": "Runs K-means 10 times with different initial centroid positions"
+     },
+     {
+      "question": "Is inertia a hyperparameter?",
+      "answer": "Not a hyperparameter; an output metric"
+     },
+     {
+      "question": "How do you pick k with the elbow method?",
+      "answer": "the k where adding more clusters no longer produces a large drop in inertia"
+     },
+     {
+      "question": "State the Apriori property.",
+      "answer": "a subset of a frequent itemset must also be a frequent itemset"
+     },
+     {
+      "question": "Confidence of the rule A → B?",
+      "answer": "Support(A and B) / Support(A)"
+     },
+     {
+      "question": "Lift of A → D in the A to E example?",
+      "answer": "1.11"
+     },
+     {
+      "question": "What are features also known as?",
+      "answer": "independent variables, predictors or attributes"
+     },
+     {
+      "question": "Name the six feature engineering techniques.",
+      "answer": "Clean, Scale, Encode, then Create, Select, Extract"
+     },
+     {
+      "question": "Which pandas function makes dummy variables?",
+      "answer": "pd.get_dummies"
+     },
+     {
+      "question": "Which encoding suits ordered categories?",
+      "answer": "Ordinal encoding"
+     },
+     {
+      "question": "What is z-score scaling also called?",
+      "answer": "standardization"
+     },
+     {
+      "question": "Why can Bayesian optimization not be distributed?",
+      "answer": "runs sequentially"
+     },
+     {
+      "question": "Iris (150) split 0.2 then 0.25: train, validation, test sizes?",
+      "answer": "90 training, 30 validation, 30 test"
+     },
+     {
+      "question": "Which cross-validation keeps the class distribution in every fold?",
+      "answer": "Stratified cross-validation"
+     },
+     {
+      "question": "A False Positive is which error type?",
+      "answer": "Type I error"
+     },
+     {
+      "question": "Recall is also known as?",
+      "answer": "sensitivity or true positive rate"
+     },
+     {
+      "question": "Which axis of the ROC curve shows the False Positive Rate?",
+      "answer": "x-axis"
+     },
+     {
+      "question": "What does AUC = 0.5 mean?",
+      "answer": "No better than random guessing"
+     },
+     {
+      "question": "Which metric is the coefficient of determination?",
+      "answer": "R2 score"
+     },
+     {
+      "question": "Compute the MAE of the slide regression example.",
+      "answer": "MAE = 1.1 / 5 = 0.22"
+     }
+    ],
+    "cram_sheet": [
+     {
+      "topic": "Exam style",
+      "remember": "Doc Fanny copies slide sentences into true or false items, asks full forms, sklearn parameter names, attributes with trailing underscores, and small calculations."
+     },
+     {
+      "topic": "M3 types",
+      "remember": "Clustering (similarity groups), dimensionality reduction (PCA, SVD), association (market basket)."
+     },
+     {
+      "topic": "K-means",
+      "remember": "n_clusters, tol=1e-4, max_iter=300 (default), random_state=42, n_init=10; labels_, cluster_centers_, n_iter_, inertia_. Inertia is an output; elbow picks k."
+     },
+     {
+      "topic": "Apriori",
+      "remember": "Support = popularity, confidence = Support(A and B) / Support(A), lift = Support(A and B) / (Support(A) × Support(B)); subsets of frequent itemsets are frequent; mlxtend apriori(min_support) then association_rules(metric='lift', min_threshold=1)."
+     },
+     {
+      "topic": "M4 features",
+      "remember": "Feature = measurable input (independent variable, predictor, attribute); label = dependent output; more features = dimensions."
+     },
+     {
+      "topic": "M4 techniques",
+      "remember": "Cleaning/imputation, scaling, encoding, creation, selection, extraction. Benefits: performance, efficiency, interpretability, generalization."
+     },
+     {
+      "topic": "M4 encoding",
+      "remember": "One-hot = get_dummies / OneHotEncoder (nominal); ordinal = OrdinalEncoder (ordered); label encoding can fake an order. Binning turns numbers into categories."
+     },
+     {
+      "topic": "M5 tuning",
+      "remember": "Hyperparameters control learning. Manual, grid (GridSearchCV, param_grid), random (RandomizedSearchCV, n_iter), Bayesian (sequential). best_params_, best_score_, best_estimator_."
+     },
+     {
+      "topic": "M5 splitting",
+      "remember": "Hold-out (train/test or train/validation/test), random sampling (not for imbalanced), k-fold (5 or 10), stratified (same class mix), LOOCV (folds = data points), ShuffleSplit."
+     },
+     {
+      "topic": "M5 classification",
+      "remember": "Accuracy (TP+TN)/all; precision TP/(TP+FP); recall TP/(TP+FN); F1 harmonic mean; specificity TN/(TN+FP); FP = Type I, FN = Type II; tn, fp, fn, tp = cm.ravel()."
+     },
+     {
+      "topic": "M5 ROC",
+      "remember": "x = FPR, y = TPR; AUC 1 perfect, 0.5 random, below 0.5 worse; use predict_proba(X_test)[:, 1]."
+     },
+     {
+      "topic": "M5 regression",
+      "remember": "MAE, MSE (differentiable), RMSE = sqrt(MSE), R2 = coefficient of determination (not RMSE)."
+     }
+    ]
+   }
+  }
+ ],
+ "decks": [
+  {
+   "name": "ML Finals Flashcards",
+   "subject": "Machine Learning Algorithm",
+   "modules_included": "Finals: M1 to M5",
+   "cards": [
+    {
+     "type": "multiple_choice",
+     "question": "What is the full form of CHAID?",
+     "correct_answer": "Chi-square Automatic Interaction Detection",
+     "options": "[\"Classification Hierarchical Automatic Interaction Detection\", \"Chi-square Automatic Iterative Dichotomiser\", \"Chi-square Automatic Interaction Detection\", \"Chi-square Adaptive Interaction Decision\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Data reduction is a feature engineering technique.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Supervised algorithms address classification problems where the independent variable is categorical.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which encoding suits the ordered categories kindergarten, elementary school, middle school, high school, college?",
+     "correct_answer": "Ordinal encoding",
+     "options": "[\"Ordinal encoding\", \"Feature crossing\", \"Binning\", \"One-hot encoding\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What model parameter stores the feature coefficients?",
+     "correct_answer": "coef_",
+     "options": "[\"intercept_\", \"coef_\", \"params_\", \"score_\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The KNN hyperparameter that determines the number of neighbors (scikit-learn).",
+     "correct_answer": "n_neighbors",
+     "options": "[\"k_neighbor\", \"n_neighbors\", \"neighbors\", \"k\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code builds association rules from frequent_items that have a lift of at least 1?",
+     "correct_answer": "rules = association_rules(frequent_items, metric=\"lift\", min_threshold=1)",
+     "options": "[\"rules = association_rules(frequent_items, lift=1)\", \"rules = association_rules(frequent_items, metric=\\\"lift\\\", min_threshold=1)\", \"rules = association_rules(frequent_items, metric=\\\"lift\\\", min_support=1)\", \"rules = apriori(frequent_items, metric=\\\"lift\\\", min_threshold=1)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, High Model Complexity is underfitting.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Why does SVM attempt to maximize the margin?",
+     "correct_answer": "To improve classification confidence",
+     "options": "[\"To eliminate the need for kernels\", \"To improve classification confidence\", \"To increase the number of support vectors\", \"To reduce the dimensionality of data\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Unsupervised learning operates without labeled data.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In GBM, the ____ are updated according to the mistake rate of the training examples.",
+     "correct_answer": "Weights",
+     "options": "[\"Weights\", \"Previous error\", \"Error\", \"Weak learner\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "ML is a research field at the intersection of __________, artificial intelligence, and computer science.",
+     "correct_answer": "Statistics",
+     "options": "[\"Economics\", \"Statistics\", \"Biology\", \"Physics\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The 'offset' parameter is also called ________.",
+     "correct_answer": "Intercept",
+     "options": "[\"Coefficient\", \"Intercept\", \"Weight\", \"Slope\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "These concepts help to understand how well a model performs: Overfitting, Underfitting, __________.",
+     "correct_answer": "Generalization",
+     "options": "[\"Regularization\", \"Variance\", \"Generalization\", \"Bias\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Using z-score scaling (StandardScaler), what is the scaled value of x = 70 if the mean is 50 and the standard deviation is 10?",
+     "correct_answer": "2.0",
+     "options": "[\"0.2\", \"2.0\", \"1.4\", \"20\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In the K-means notes, what is the default value of max_iter?",
+     "correct_answer": "300",
+     "options": "[\"1000\", \"100\", \"300\", \"10\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "An AUC of 0.5 means the model is:",
+     "correct_answer": "No better than random guessing",
+     "options": "[\"A perfect classifier\", \"Correct on exactly half of the positives only\", \"Worse than random guessing\", \"No better than random guessing\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A Random Forest model experiences overfitting. Which hyperparameter adjustment is most likely to help?",
+     "correct_answer": "Limit max_leaf_nodes or increase min_samples_leaf",
+     "options": "[\"Increase max_leaf_nodes indefinitely\", \"Decrease n_estimators to 1\", \"Set random_state to 0\", \"Limit max_leaf_nodes or increase min_samples_leaf\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "It is recommended not to use the Accuracy measure when:",
+     "correct_answer": "The target variable majorly belongs to one class",
+     "options": "[\"The classes are approximately balanced\", \"The target variable majorly belongs to one class\", \"The test set has more than 100 rows\", \"The model is a random forest\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The RMSE slide says RMSE is also known as Coefficient of Determination. Which metric is actually the Coefficient of Determination?",
+     "correct_answer": "R2 Score",
+     "options": "[\"RMSE\", \"R2 Score\", \"MSE\", \"MAE\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which hyperparameter combination is most likely to increase the predictive power of a Random Forest model?",
+     "correct_answer": "n_estimators=200, carefully tuned max_features",
+     "options": "[\"random_state=42\", \"n_estimators= default, max_features=default\", \"n_estimators=200, carefully tuned max_features\", \"n_jobs=-1\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code will load the iris dataset?",
+     "correct_answer": "import seaborn as sns\niris = sns.load_dataset(\"iris\")",
+     "options": "[\"import seaborn as sns\\niris = sns.load_data(\\\"iris\\\")\", \"Not in the options\", \"import seaborn as sns\\niris = sns.load(\\\"iris\\\")\", \"import seaborn as sns\\niris = sns.load_dataset(\\\"iris\\\")\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, Low Model Complexity is overfitting.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This dataset is used in the process of using the model obtained after learning for prediction.",
+     "correct_answer": "Test Set",
+     "options": "[\"Training and Test Set\", \"Model Set\", \"Training set\", \"Test Set\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code will display the summary of features with missing values?",
+     "correct_answer": "missing_values_summary = df.isnull().sum()",
+     "options": "[\"missing_values_summary = df.isnull().sum()\", \"missing_values_summary = df.isna().sum()\", \"missing_values_summary = df.is_NaN().sum()\", \"missing_values_summary = df.is_null().sum()\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Lasso uses L2 Regularization.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, voting means for each test point, we count how many neighbors belong to a class e.g. how many belong to class 0 and how many neighbors belong to class 1.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Supply the missing library to import R2 and MSE.\nfrom sklearn.___________ import r2_score, mean_squared_error",
+     "correct_answer": "metrics",
+     "options": "[\"preprocessing\", \"linear_model\", \"metrics\", \"model_selection\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A decision tree that uses Gini impurity for classification.",
+     "correct_answer": "CART",
+     "options": "[\"CART\", \"ID3\", \"MARS\", \"C4.5\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code gives the probabilities of the positive class needed by roc_auc_score?",
+     "correct_answer": "y_probs = model.predict_proba(X_test)[:, 1]",
+     "options": "[\"y_probs = model.score(X_test)[:, 1]\", \"y_probs = model.predict_proba(X_test)[:, 1]\", \"y_probs = model.predict_proba(X_test)[:, 0]\", \"y_probs = model.predict(X_test)[:, 1]\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This K-means hyperparameter forces the algorithm to stop after that many update cycles even if it has not converged.",
+     "correct_answer": "max_iter",
+     "options": "[\"max_iter\", \"n_clusters\", \"n_init\", \"tol\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "How many columns will be extracted by the following code?\nX = df_array[:,1:14]",
+     "correct_answer": "13",
+     "options": "[\"15\", \"14\", \"13\", \"12\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code returns the four train_test_split outputs in the correct order?",
+     "correct_answer": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)",
+     "options": "[\"X_train, y_train, X_test, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\", \"y_train, y_test, X_train, X_test = train_test_split(X, y, test_size=0.3, random_state=42)\", \"X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\", \"X_test, X_train, y_test, y_train = train_test_split(X, y, test_size=0.3, random_state=42)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Based on the ML application table scenario, when rule complexity is complex and problem scale is large, ML application is:",
+     "correct_answer": "ML Algorithms",
+     "options": "[\"Manual Rules\", \"ML Algorithms\", \"Rule-based Algorithms\", \"Simple Problem\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A typical example of an Association rule is:",
+     "correct_answer": "Market Basket Analysis",
+     "options": "[\"Market Basket Analysis\", \"Customer Segmentation\", \"Anomaly Detection\", \"Principal Component Analysis\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Linear Regression is also known as Ordinal Least Squares.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The precision and recall trade-off is managed by adjusting the classifier's:",
+     "correct_answer": "Decision threshold",
+     "options": "[\"Decision threshold\", \"Number of folds\", \"Learning rate\", \"Random state\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In 5-fold cross-validation, how many folds are used for training in each round?",
+     "correct_answer": "4",
+     "options": "[\"4\", \"10\", \"5\", \"1\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In the slides, dimensionality reduction uses which two algorithms to reduce the number of data inputs?",
+     "correct_answer": "PCA and SVD",
+     "options": "[\"K-Means and Apriori\", \"ID3 and CART\", \"PCA and SVD\", \"Eclat and FP-Growth\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Using min-max scaling, what is the scaled value of x = 30 if the feature minimum is 10 and the maximum is 60?",
+     "correct_answer": "0.4",
+     "options": "[\"0.6\", \"0.5\", \"30\", \"0.4\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In practice, the most common rule for when K-means stops is:",
+     "correct_answer": "When updating the centroids no longer changes which cluster each data point belongs to",
+     "options": "[\"When inertia reaches 0\", \"When all n_init runs are used up\", \"When updating the centroids no longer changes which cluster each data point belongs to\", \"When every cluster has the same number of points\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, Low Model Complexity is underfitting.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary purpose of the max_depth hyperparameter in a Decision Tree?",
+     "correct_answer": "To limit the height of the tree and reduce overfitting",
+     "options": "[\"To determine the number of target classes\", \"To limit the height of the tree and reduce overfitting\", \"To increase Information Gain\", \"To increase the number of features used for splitting\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In a confusion matrix, a False Positive is also called a:",
+     "correct_answer": "Type I error",
+     "options": "[\"True Negative\", \"Specificity error\", \"Type I error\", \"Type II error\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code will create an instance of a simple mean imputer?",
+     "correct_answer": "imputerMean = SimpleImputer(strategy='mean', missing_values=np.nan)",
+     "options": "[\"imputerMean = SimpleImputer(strategy='mean', missing_values=np.nan)\", \"imputerMean = MeanImputer(strategy='mean', missing_values=np.nan)\", \"imputerMean = MeanImputer(strategy='mean', missing_values=np.null)\", \"imputerMean = SimpleImputer(strategy='mean', missing_values=np.null)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The 'k' in k-Nearest neighbors refers to the new closest data point.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In the elbow method, which k do you choose?",
+     "correct_answer": "The k where adding more clusters no longer produces a large drop in inertia",
+     "options": "[\"The k where inertia reaches exactly 0\", \"The largest k tested\", \"The k with the highest inertia\", \"The k where adding more clusters no longer produces a large drop in inertia\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In random forest, this state considers all features to create different data samples.",
+     "correct_answer": "Bootstrapping",
+     "options": "[\"Pruning\", \"Bootstrapping\", \"Boosting\", \"Bagging\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In the retail market basket video, bread → butter has a lift of 2.4. What does this mean?",
+     "correct_answer": "A customer who bought bread is 2.4 times more likely to buy butter than a customer who did not buy bread",
+     "options": "[\"Bread appears in 2.4 times more transactions than butter\", \"A customer who bought bread is 2.4 times more likely to buy butter than a customer who did not buy bread\", \"The rule is correct 2.4 percent of the time\", \"2.4 percent of all transactions contain bread and butter\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the default value of gamma?",
+     "correct_answer": "1/n features",
+     "options": "[\"1/n features\", \"n features\", \"1\", \"1-n features\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "During the training phase of Random Forest, each decision tree is trained using:",
+     "correct_answer": "A bootstrap sample of the training data",
+     "options": "[\"A bootstrap sample of the training data\", \"Only the test data\", \"A single feature\", \"The entire dataset without modification\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the likely effect of increasing n_estimators from 10 to 200?",
+     "correct_answer": "Improves prediction stability but increases training time",
+     "options": "[\"Decreases model accuracy significantly\", \"Reduces the number of features used for training\", \"Eliminates the need for bootstrapping\", \"Improves prediction stability but increases training time\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "From the slide code, y_true = [0, 0, 1, 1, 0, 1, 0, 0, 1, 0] and y_pred = [0, 0, 1, 0, 0, 1, 0, 1, 1, 0]. What is the specificity?",
+     "correct_answer": "0.83",
+     "options": "[\"0.60\", \"0.83\", \"0.80\", \"0.75\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Deriving new features from existing ones by combining or transforming them is called:",
+     "correct_answer": "Feature Creation",
+     "options": "[\"Data Cleaning\", \"Feature Creation\", \"Feature Selection\", \"Feature Extraction\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "There is a regression variant of the k-nearest neighbors algorithm.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The user_data code printed the confusion matrix [[65 3]\n [4 28]]. How many correct predictions are there?",
+     "correct_answer": "93",
+     "options": "[\"93\", \"100\", \"7\", \"92\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Precision is 0.5 and recall is 1.0. What is the F1-score?",
+     "correct_answer": "0.67",
+     "options": "[\"1.00\", \"0.75\", \"0.67\", \"0.50\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "K-nearest neighbors make a prediction for a new data point by finding the data that match from the training dataset.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A dataset has 9 Yes and 5 No examples. What is its entropy?",
+     "correct_answer": "0.94",
+     "options": "[\"0.94\", \"0.36\", \"1.00\", \"0.50\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which ensemble method is applied by Random Forest?",
+     "correct_answer": "Bagging",
+     "options": "[\"Boosting\", \"Stacking\", \"Bagging\", \"Pruning\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This type of unsupervised learning classifies objects into clusters on the basis of similarities.",
+     "correct_answer": "Clustering",
+     "options": "[\"Association\", \"Dimensionality Reduction\", \"Classification\", \"Clustering\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This technique transforms continuous numerical values into categorical features, for example ages grouped into 18-25 and 25-30.",
+     "correct_answer": "Binning",
+     "options": "[\"Binning\", \"Scaling\", \"One-hot encoding\", \"Imputation\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code imports the Apriori functions used in the market basket videos?",
+     "correct_answer": "from mlxtend.frequent_patterns import apriori, association_rules",
+     "options": "[\"from pandas import apriori, association_rules\", \"from mlxtend.frequent_patterns import apriori, association_rules\", \"from mlxtend.apriori import frequent_patterns, association_rules\", \"from sklearn.cluster import apriori, association_rules\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code will import Linear Regression?",
+     "correct_answer": "from sklearn.linear_model import LinearRegression",
+     "options": "[\"from sklearn.linear_model import Regression\", \"from sklearn.linear_model import LinearRegression\", \"from sklearn.model_selection import LinearRegression\", \"from sklearn.LinearRegression import Linear_Model\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In a three-dimensional feature space, how many dimensions does the SVM hyperplane have?",
+     "correct_answer": "2",
+     "options": "[\"1\", \"2\", \"4\", \"3\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "param_grid = {'n_estimators': [50, 100, 200], 'max_depth': [None, 10, 20, 30], 'min_samples_split': [2, 5, 10]}. How many hyperparameter combinations does grid search evaluate?",
+     "correct_answer": "36",
+     "options": "[\"10\", \"180\", \"9\", \"36\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, when you choose a small value of k (e.g., k=1), the model becomes more complex.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Features are also known as:",
+     "correct_answer": "Independent variables, predictors, or attributes",
+     "options": "[\"Labels, classes, or answers\", \"Observations, records, or rows\", \"Independent variables, predictors, or attributes\", \"Dependent variables, outcomes, or targets\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In DecisionTreeClassifier(), what is the default value of random state?",
+     "correct_answer": "None",
+     "options": "[\"100\", \"None\", \"0\", \"1\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A car_color feature has 8 possible colors. How many columns does one-hot encoding create for it?",
+     "correct_answer": "8",
+     "options": "[\"8\", \"3\", \"1\", \"16\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A feature in machine learning refers to an individual ________ property or characteristic of a phenomenon being observed.",
+     "correct_answer": "measurable",
+     "options": "[\"predicted\", \"dependent\", \"measurable\", \"labeled\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Using Euclidean distance, how far is point (4, 3) from centroid (1, 1)?",
+     "correct_answer": "3.61",
+     "options": "[\"3.61\", \"5.00\", \"13.00\", \"2.24\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This type of unsupervised learning is used to find the relationships between variables in a large database and determines the set of items that occur together.",
+     "correct_answer": "Association",
+     "options": "[\"Association\", \"Clustering\", \"Dimensionality Reduction\", \"Regression\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What does the max_features hyperparameter control?",
+     "correct_answer": "The number of features considered when looking for the best split",
+     "options": "[\"The number of features considered when looking for the best split\", \"The maximum number of output classes\", \"The maximum number of leaves in the tree\", \"The number of samples used during training\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Feature engineering is the pre-processing step of machine learning used to transform ________ into features.",
+     "correct_answer": "raw data",
+     "options": "[\"labels\", \"raw data\", \"predictions\", \"trained models\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary objective of Gradient Boosting during training?",
+     "correct_answer": "Minimize a loss function using gradient descent",
+     "options": "[\"Maximize the number of trees in the ensemble\", \"Minimize a loss function using gradient descent\", \"Eliminate all residual errors in one iteration\", \"Randomly select training examples for each iteration\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Supply the missing library to import the Ridge model.\nfrom sklearn.____________ import Ridge",
+     "correct_answer": "linear_model",
+     "options": "[\"neighbors\", \"model_selection\", \"linear_model\", \"metrics\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which statement correctly describes the Kernel Trick?",
+     "correct_answer": "It computes distances in a higher-dimensional space without explicitly transforming the data.",
+     "options": "[\"It selects the best support vectors automatically.\", \"It converts classification problems into regression problems.\", \"It computes distances in a higher-dimensional space without explicitly transforming the data.\", \"It reduces the number of features in the dataset.\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which benefit of feature engineering means well-chosen features make a model easier to understand?",
+     "correct_answer": "Interpretability",
+     "options": "[\"Model performance\", \"Interpretability\", \"Computational efficiency\", \"Generalization\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In KMeans(n_clusters=3, tol=1e-4, max_iter=300, random_state=42, n_init=10), what does n_clusters=3 do?",
+     "correct_answer": "Tells K-means to divide the data into 3 groups",
+     "options": "[\"Keeps the 3 closest points to each centroid\", \"Runs K-means 3 times with different centroids\", \"Stops K-means after 3 iterations\", \"Tells K-means to divide the data into 3 groups\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In an n-dimensional feature space, the n is the number of features you are using to describe your target variable.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "AdaBoost builds shallow trees known as _____.",
+     "correct_answer": "Decision stumps",
+     "options": "[\"Random forests\", \"Decision trees\", \"Support vectors\", \"Decision stumps\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In SVM, what is the default value of the gamma parameter?",
+     "correct_answer": "scale",
+     "options": "[\"0.1\", \"1.0\", \"scale\", \"auto\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which hyperparameter combination is most likely to produce an overfitted tree?",
+     "correct_answer": "max_depth = None, min_samples_leaf = 1",
+     "options": "[\"max_depth = 2, min_samples_leaf = 20\", \"max_depth = 5, min_samples_leaf = 5\", \"max_depth = None, min_samples_leaf = 1\", \"max_depth = 3, min_samples_leaf = 10\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In GBM, what is the default value of n_estimators?",
+     "correct_answer": "100",
+     "options": "[\"none\", \"100\", \"5\", \"10\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Using T1 {1, 3, 4}, T2 {2, 3, 5}, T3 {1, 2, 3, 5}, T4 {2, 5}, T5 {1, 3, 5}, what is the confidence of the rule {1, 3} → 5?",
+     "correct_answer": "66.67%",
+     "options": "[\"50%\", \"40%\", \"100%\", \"66.67%\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the default value of the gamma hyperparameter in Scikit-learn's SVM (SVC)?",
+     "correct_answer": "scale",
+     "options": "[\"1.0\", \"0.1\", \"auto\", \"scale\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code will scale the numeric value of 'column_to_scale' attribute?",
+     "correct_answer": "scaler = StandardScaler()\nscaled_column = scaler.fit_transform(column_to_scale)",
+     "options": "[\"scaler = StandardScaler()\\nscaled_column = scaler.fit(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.transform(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.FitTransform(column_to_scale)\", \"scaler = StandardScaler()\\nscaled_column = scaler.fit_transform(column_to_scale)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This ensemble method works by fitting new models to the residual errors of prior models.",
+     "correct_answer": "Gradient Boosting",
+     "options": "[\"Bagging\", \"Pruning\", \"Random Forest\", \"Gradient Boosting\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "C4.5, the successor of ID3, uses which metric instead of information gain?",
+     "correct_answer": "Gain ratio",
+     "options": "[\"Mean squared error\", \"Gain ratio\", \"Gini impurity\", \"Chi-square test\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code will display the final centroid coordinates of a fitted K-means model?",
+     "correct_answer": "print(kmeans.cluster_centers_)",
+     "options": "[\"print(kmeans.centroids_)\", \"print(kmeans.cluster_centers)\", \"print(kmeans.cluster_centers_)\", \"print(kmeans.labels_)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This parameter in the random forest determines how to split the node in each tree.",
+     "correct_answer": "criterion",
+     "options": "[\"max_features\", \"criterion\", \"n_jobs\", \"n_estimators\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Each node in a decision tree represents __________.",
+     "correct_answer": "Feature (attribute)",
+     "options": "[\"Feature (attribute)\", \"State\", \"Weight\", \"Class label\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "These are settings that control the learning process of the model.",
+     "correct_answer": "Hyperparameters",
+     "options": "[\"Labels\", \"Hyperparameters\", \"Features\", \"Parameters\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A continuous data is:",
+     "correct_answer": "Quantitative",
+     "options": "[\"Quantitative\", \"Qualitative\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which is not true about Machine Learning?",
+     "correct_answer": "Enable computers to operate autonomously with explicit programming.",
+     "options": "[\"Automation by machine learning can mitigate risks caused by fatigue or inattention.\", \"Machines driven by algorithms designed by humans are able to learn latent rules and inherent patterns and to fulfill tasks desired by humans.\", \"Their maintenance is much lower than a human's and costs a lot less in the long run.\", \"Enable computers to operate autonomously with explicit programming.\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Regularization means explicitly restricting a model to avoid overfitting.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In Ridge regression, if α (alpha) is lesser, the penalty becomes larger.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A confusion matrix has TP = 5600, FP = 600, FN = 500, and TN = 3300. What is the precision?",
+     "correct_answer": "0.90",
+     "options": "[\"0.89\", \"0.90\", \"0.92\", \"0.85\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A node contains 10 \"Yes\" instances and 0 \"No\" instances. What is its entropy?",
+     "correct_answer": "0.00",
+     "options": "[\"0.50\", \"0.25\", \"0.00\", \"1.00\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Postal codes are integers. How should a postal code feature be represented?",
+     "correct_answer": "As categorical data",
+     "options": "[\"As numerical data\", \"As a continuous label\", \"As categorical data\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The Apriori algorithm is based on the concept that a subset of a frequent itemset must also be a frequent itemset.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the main risk of label encoding a category without order, such as favorite subject?",
+     "correct_answer": "It introduces an order where none exists",
+     "options": "[\"It turns numbers into text\", \"It creates too many columns\", \"It introduces an order where none exists\", \"It deletes the categorical feature\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Compared to grid search or random search, Bayesian optimization must be computed sequentially, so it:",
+     "correct_answer": "Does not allow distributed processing",
+     "options": "[\"Cannot use past evaluation results\", \"Does not allow distributed processing\", \"Always needs more iterations\", \"Tests every hyperparameter combination\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the full form of CART?",
+     "correct_answer": "Classification and Regression Tree",
+     "options": "[\"Classification and Random Tree\", \"Clustering and Regression Tree\", \"Classification and Rule Tree\", \"Classification and Regression Tree\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code computes the RMSE of true_prices and predicted_prices?",
+     "correct_answer": "rmse = np.sqrt(mean_squared_error(true_prices, predicted_prices))",
+     "options": "[\"rmse = root_mean_squared(true_prices, predicted_prices)\", \"rmse = mean_squared_error(np.sqrt(true_prices), predicted_prices)\", \"rmse = np.sqrt(mean_squared_error(true_prices, predicted_prices))\", \"rmse = np.sqrt(mean_absolute_error(true_prices, predicted_prices))\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Suppose we have a random forest model named rfc, which code will display its oob score?",
+     "correct_answer": "rfc.oob_score_",
+     "options": "[\"oob_score_\", \"rfc.oobscore_\", \"rfc.oob_score\", \"rfc.oob_score_\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In Ridge regression, if α (alpha) is larger, the penalty becomes lesser.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which hyperparameter is commonly adjusted together with learning_rate?",
+     "correct_answer": "n_estimators",
+     "options": "[\"n_estimators\", \"max_features\", \"test_size\", \"random_state\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Information Gain is computed using which formula?",
+     "correct_answer": "Information Gain = Entropy(Parent) − Weighted Entropy(Children)",
+     "options": "[\"Information Gain = Entropy(Children) − Entropy(Parent)\", \"Information Gain = Weighted Entropy(Children) ÷ Entropy(Parent)\", \"Information Gain = Entropy(Parent) × Entropy(Children)\", \"Information Gain = Entropy(Parent) − Weighted Entropy(Children)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The first algorithm for random decision forests was created by ________.",
+     "correct_answer": "Tin Kam Ho",
+     "options": "[\"Tim Kan Ho\", \"Tin Kam Ho\", \"Tim Kam Ho\", \"Tin Kan Ho\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the full form of OLS?",
+     "correct_answer": "Ordinary Least Squares",
+     "options": "[\"Oriented Least Squares\", \"Ordinary Least Squares\", \"Not in the options\", \"Ordinal Least Squares\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What problem of Decision Trees is primarily addressed by Random Forest?",
+     "correct_answer": "Overfitting due to high variance",
+     "options": "[\"High bias\", \"Overfitting due to high variance\", \"Slow training speed\", \"Lack of interpretability\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "After grid_search.fit(X_train, y_train), which code shows the best hyperparameter combination?",
+     "correct_answer": "grid_search.best_params_",
+     "options": "[\"grid_search.best_params_\", \"grid_search.params_\", \"grid_search.best_estimator_\", \"grid_search.best_score_\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In the association rule A → B (if A then B), A is called the:",
+     "correct_answer": "Antecedent",
+     "options": "[\"Lift\", \"Consequent\", \"Antecedent\", \"Itemset\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "During the Gradient Boosting process, which of the following changes after each iteration?",
+     "correct_answer": "The residuals (errors) being predicted",
+     "options": "[\"The original training dataset\", \"The residuals (errors) being predicted\", \"The target classes\", \"The input features\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which statement best describes the ID3 algorithm?",
+     "correct_answer": "It builds decision trees by selecting attributes with the highest Information Gain",
+     "options": "[\"It is mainly used for regression tasks\", \"It builds decision trees by selecting attributes with the highest entropy.\", \"It uses the Gini Index to select attributes\", \"It builds decision trees by selecting attributes with the highest Information Gain\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code imports the class used for random search?",
+     "correct_answer": "from sklearn.model_selection import RandomizedSearchCV",
+     "options": "[\"from sklearn.model_selection import RandomizedSearchCV\", \"from sklearn.ensemble import RandomizedSearchCV\", \"from sklearn.model_selection import RandomSearchCV\", \"from sklearn.metrics import RandomizedSearchCV\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This cross-validation technique ensures that each fold maintains the same class distribution as the entire dataset.",
+     "correct_answer": "Stratified cross-validation",
+     "options": "[\"Shuffle-split cross-validation\", \"Hold-out validation\", \"Leave-one-out cross-validation\", \"Stratified cross-validation\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Letters, Symbols, Words, Gender are samples of:",
+     "correct_answer": "Nominal data",
+     "options": "[\"Discrete data\", \"Ordinal data\", \"Nominal data\", \"Continuous data\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Cluster 1 has centroid (1.5, 1) with points (1, 1) and (2, 1). Cluster 2 has centroid (4.5, 3.5) with points (4, 3) and (5, 4). What is the inertia?",
+     "correct_answer": "1.5",
+     "options": "[\"0.5\", \"1.0\", \"1.5\", \"3.0\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Polynomial transforms typically combine ________ data, while feature crosses combine categorical data.",
+     "correct_answer": "numerical",
+     "options": "[\"categorical\", \"labeled\", \"text\", \"numerical\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "True numerical data is data that can be meaningfully:",
+     "correct_answer": "Multiplied",
+     "options": "[\"Grouped into a fixed set of values\", \"Sorted alphabetically\", \"Multiplied\", \"Used only as a label\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What does n_init=10 do in KMeans?",
+     "correct_answer": "Runs K-means 10 times with different initial centroids and keeps the run with the lowest inertia",
+     "options": "[\"Limits each run to 10 iterations\", \"Runs K-means 10 times with different initial centroids and keeps the run with the lowest inertia\", \"Fixes the random starting conditions to 10\", \"Divides the data into 10 clusters\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "On the ROC curve, which rate is plotted on the x-axis?",
+     "correct_answer": "False Positive Rate",
+     "options": "[\"False Positive Rate\", \"Precision\", \"True Positive Rate\", \"Specificity\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, High Model Complexity is overfitting.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "CART implement an n-ary tree.",
+     "correct_answer": "FALSE",
+     "options": "[\"TRUE\", \"FALSE\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which is a disadvantage of unsupervised learning?",
+     "correct_answer": "The result might be less accurate because the algorithm does not know the exact output in advance",
+     "options": "[\"It cannot organize large datasets into clusters\", \"Unlabeled data is harder to get than labeled data\", \"It requires every training example to be labeled\", \"The result might be less accurate because the algorithm does not know the exact output in advance\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In Random Forest bootstrap sampling, about what percentage of the training samples are NOT selected for a particular tree (the out-of-bag samples)?",
+     "correct_answer": "37%",
+     "options": "[\"10%\", \"63%\", \"37%\", \"50%\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Number of students in the class is a sample of:",
+     "correct_answer": "Discrete data",
+     "options": "[\"Continuous data\", \"Ordinal data\", \"Nominal data\", \"Discrete data\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "When comparing training set and test set scores, we find that we predict very accurately on the training set, but the R2 on the test set is much worse. This is a sign of underfitting.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "For regression, the CART algorithm chooses the split with the lowest weighted:",
+     "correct_answer": "Mean squared error",
+     "options": "[\"Chi-square value\", \"Entropy\", \"Mean squared error\", \"Gini impurity\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which pandas code creates dummy (indicator) variables, one 0 or 1 column per category?",
+     "correct_answer": "pd.get_dummies(df)",
+     "options": "[\"pd.dummies(df)\", \"df.one_hot()\", \"pd.get_dummy(df)\", \"pd.get_dummies(df)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Transactions: T1 {A, B, C}, T2 {A, C, D}, T3 {B, C, D}, T4 {A, D, E}, T5 {B, C, E}. What is the lift of the rule A → D?",
+     "correct_answer": "1.11",
+     "options": "[\"0.67\", \"0.83\", \"1.11\", \"0.40\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Why is Gini slightly faster than entropy?",
+     "correct_answer": "Gini does not require logarithmic calculations",
+     "options": "[\"Gini does not require logarithmic calculations\", \"Gini skips the weighted average of the children\", \"Gini only works on two classes\", \"Gini uses fewer training samples\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A cluster contains the points (1, 1) and (2, 1). Where does K-means move its centroid in the update step?",
+     "correct_answer": "(1.5, 1)",
+     "options": "[\"(1.5, 1.5)\", \"(1.5, 1)\", \"(1, 1)\", \"(3, 2)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "An R2 score of 0.75 means:",
+     "correct_answer": "75% of the variance is explained by the model and 25% is unexplained",
+     "options": "[\"The model is correct on 75% of the rows\", \"75% of the variance is explained by the model and 25% is unexplained\", \"The model is 25% worse than predicting the mean\", \"The mean absolute error is 0.25\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The _____ are methods that combine multiple ML models.",
+     "correct_answer": "Ensembles",
+     "options": "[\"Kernels\", \"Ensembles\", \"Decision trees\", \"Hyperplanes\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code finds the itemsets that have at least 5 percent support?",
+     "correct_answer": "frequent_items = apriori(df, min_support=0.05, use_colnames=True)",
+     "options": "[\"frequent_items = association_rules(df, min_support=0.05)\", \"frequent_items = apriori(df, min_threshold=0.05, use_colnames=True)\", \"frequent_items = apriori(df, min_support=0.05, use_colnames=True)\", \"frequent_items = apriori(df, min_support=5, use_colnames=True)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Iris (150 samples) is split with test_size=0.2, then the remaining training data is split again with test_size=0.25. How many samples are in the validation set?",
+     "correct_answer": "30",
+     "options": "[\"24\", \"96\", \"30\", \"40\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code performs 5-fold cross-validation on model?",
+     "correct_answer": "kf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')",
+     "options": "[\"kf = KFold(n_splits=5, shuffle=True, random_state=42)\\nscores = cross_val_score(model, X, y, kf=5, scoring='accuracy')\", \"kf = KFold(n_folds=5, shuffle=True, random_state=42)\\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\", \"kf = KFold(n_splits=5, shuffle=True, random_state=42)\\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\", \"kf = KFold(n_splits=5, shuffle=True, random_state=42)\\nscores = cross_validate_score(model, X, y, cv=kf, scoring='accuracy')\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Transactions: T1 {1, 3, 4}, T2 {2, 3, 5}, T3 {1, 2, 3, 5}, T4 {2, 5}, T5 {1, 3, 5}. With a minimum support count of 2, which single item is eliminated in the first Apriori step?",
+     "correct_answer": "Item 4",
+     "options": "[\"Item 5\", \"Item 1\", \"Item 2\", \"Item 4\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Feature encoding converts categorical features into numerical values. Which two common techniques do the slides name?",
+     "correct_answer": "One-hot encoding and label encoding",
+     "options": "[\"Imputation and normalization\", \"One-hot encoding and label encoding\", \"PCA and SVD\", \"Binning and scaling\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The 'slope' parameter is also called _______ or coefficients.",
+     "correct_answer": "Weight",
+     "options": "[\"Bias\", \"Weight\", \"Offset\", \"Intercept\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which formula gives the confidence of the rule A → B?",
+     "correct_answer": "Support(A and B) / Support(A)",
+     "options": "[\"Support(A) / Support(B)\", \"Support(A and B) / Support(A)\", \"Support(A and B) / Support(B)\", \"Support(A and B) / (Support(A) × Support(B))\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Each feature should ideally be ________ of the others, providing unique information to the model.",
+     "correct_answer": "independent",
+     "options": "[\"independent\", \"dependent\", \"a copy\", \"the label\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A model is shown images labeled 'dogs' and 'cars', then asked what a new image is. This is an example of:",
+     "correct_answer": "Supervised learning",
+     "options": "[\"Dimensionality reduction\", \"Unsupervised learning\", \"Supervised learning\", \"Association\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The _____ allows the models to make informed predictions even when faced with previously unseen data.",
+     "correct_answer": "Generalization",
+     "options": "[\"Generalization\", \"Overfit\", \"Underfit\", \"Not in the options\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which algorithm is listed under Association (Data Mining) in the unsupervised learning algorithms chart?",
+     "correct_answer": "FP-Growth Algorithm",
+     "options": "[\"Hierarchical\", \"FP-Growth Algorithm\", \"Kernel Principal Component Analysis\", \"Fuzzy C-Means\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Inertia in K-means measures:",
+     "correct_answer": "The total squared distance from every data point to the centroid of its assigned cluster",
+     "options": "[\"The number of iterations used before convergence\", \"The percentage of points that changed cluster\", \"The total squared distance from every data point to the centroid of its assigned cluster\", \"The distance between the two farthest centroids\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary goal of a Support Vector Machine (SVM)?",
+     "correct_answer": "To find a hyperplane that best separates different classes of data points",
+     "options": "[\"To create multiple decision trees\", \"To randomly group similar observations\", \"To minimize the number of features in a dataset\", \"To find a hyperplane that best separates different classes of data points\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "It computes the similarity between two data points in a transformed feature space.",
+     "correct_answer": "Kernel Function",
+     "options": "[\"All the given options\", \"Kernel Function\", \"Kernel method\", \"Kernel trick\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In k-NN, Euclidean distance (by default) is used to choose the right distance measure.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The _____ reduces overfitting by averaging trees that predict well.",
+     "correct_answer": "Random Forest",
+     "options": "[\"Gradient Boosting\", \"Decision Tree\", \"Ensembles\", \"Random Forest\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This feature engineering technique standardizes the range of numerical features so that no single feature dominates the analysis.",
+     "correct_answer": "Feature Scaling",
+     "options": "[\"Feature Creation\", \"Feature Encoding\", \"Feature Scaling\", \"Feature Selection\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "When comparing training set and test set scores, we find that we predict very accurately on the training set, but the R2 on the test set is much worse. This is a sign of:",
+     "correct_answer": "Overfitting",
+     "options": "[\"Underfitting\", \"Overfitting\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Inertia is a hyperparameter of K-means.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Using the same matrix (TP = 5600, FP = 600, FN = 500, TN = 3300), what is the recall?",
+     "correct_answer": "0.92",
+     "options": "[\"0.15\", \"0.92\", \"0.89\", \"0.90\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "With reference to our notes, a common value for the number of features considered at each split in a classification problem is:",
+     "correct_answer": "√(Total Features)",
+     "options": "[\"Total Features / 2\", \"√(Total Features)\", \"log(Total Features)\", \"log2(Total Features)\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A limitation of Market Basket Analysis is that it:",
+     "correct_answer": "Cannot identify causality or the reasons behind the relationships",
+     "options": "[\"Cannot identify causality or the reasons behind the relationships\", \"Works best with very few products and transactions\", \"Can only be used in retail stores\", \"Requires labeled training data\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The ID3 algorithm was developed by:",
+     "correct_answer": "Ross Quinlan",
+     "options": "[\"Leo Breiman\", \"Jerome Friedman\", \"Ross Quinlan\", \"Gordon Kass\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The larger variety of data points your data set contains, the more complex a model you can use without overfitting.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary purpose of the learning_rate parameter in a Gradient Boosting Classifier?",
+     "correct_answer": "To control the contribution of each tree to the final model",
+     "options": "[\"To control the contribution of each tree to the final model\", \"To determine the number of classes\", \"To determine the number of features used for training\", \"To select the best splitting criterion\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The 'k' in k-Nearest neighbors refers to an arbitrary number of neighbors.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which type of evaluation puts your ML models in production or in a KPI dashboard?",
+     "correct_answer": "Online Evaluation",
+     "options": "[\"Cross-Validation\", \"Offline Evaluation\", \"Hold-out Validation\", \"Online Evaluation\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A Random Forest has a training accuracy of 99% but an OOB score of 84%. This most likely indicates:",
+     "correct_answer": "Overfitting",
+     "options": "[\"Good generalization\", \"Too few features\", \"Overfitting\", \"Underfitting\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The _____ are the data points that are closest to the hyperplane.",
+     "correct_answer": "Support vector",
+     "options": "[\"Soft margin\", \"Hard margin\", \"Margin\", \"Support vector\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In GB, what may happen when the learning_rate is set too high?",
+     "correct_answer": "The model may converge faster but overfit the training data",
+     "options": "[\"The model learns too slowly\", \"The model will always underfit\", \"The model may converge faster but overfit the training data\", \"The number of features increases automatically\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "How does Gradient Boosting produce its final prediction?",
+     "correct_answer": "By summing the contributions of successive trees",
+     "options": "[\"By summing the contributions of successive trees\", \"By majority voting among trees\", \"By selecting the best-performing tree\", \"By averaging all tree outputs\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A type of SVM margin that is used when the data is linearly separable, and we don't want to have any misclassifications.",
+     "correct_answer": "Hard margin",
+     "options": "[\"Hard margin\", \"Support vector\", \"Soft margin\", \"Kernel margin\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which of the following is listed in the slides as an application of unsupervised learning?",
+     "correct_answer": "Genetics",
+     "options": "[\"Genetics\", \"House price prediction from labeled sales\", \"Spam filtering with labeled emails\", \"Loan approval with known past defaults\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What will most likely happen if max_depth is set to a very large value?",
+     "correct_answer": "The model may overfit the training data",
+     "options": "[\"The model will ignore important features\", \"The model may overfit the training data\", \"The model may underfit the data.\", \"The tree will contain only one node\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the primary function of n_jobs = -1?",
+     "correct_answer": "Uses all available processors for computation",
+     "options": "[\"Uses all available processors for computation\", \"Limits the model to one tree\", \"Disables parallel processing\", \"Uses only one processor\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "LOOCV uses as many folds as there are data points. How many times is the model trained on the 150-sample Iris dataset?",
+     "correct_answer": "150",
+     "options": "[\"150\", \"5\", \"1\", \"149\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "true_values = [2.5, 3.7, 1.8, 4.0, 5.2] and predicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]. What is the Mean Absolute Error?",
+     "correct_answer": "0.22",
+     "options": "[\"0.22\", \"0.24\", \"1.10\", \"0.06\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Machine Learning is a field of study concerned with giving computers the ability to ________ without being explicitly programmed.",
+     "correct_answer": "Learn",
+     "options": "[\"Predict\", \"Store\", \"Compute\", \"Learn\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "After kmeans.fit(X), which attribute contains each data point's cluster number?",
+     "correct_answer": "kmeans.labels_",
+     "options": "[\"kmeans.cluster_centers_\", \"kmeans.labels_\", \"kmeans.n_iter_\", \"kmeans.inertia_\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This refers to the error resulting from sensitivity to the noise in the training data.",
+     "correct_answer": "Not in the options",
+     "options": "[\"Generalization\", \"Underfit\", \"Overfit\", \"Not in the options\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This parameter is the random forest cross-validation method.",
+     "correct_answer": "oob_score",
+     "options": "[\"oob_score\", \"criterion\", \"n_jobs\", \"n_estimators\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "When the model fits too closely to the training dataset, it is ___________.",
+     "correct_answer": "Overfit",
+     "options": "[\"Underfit\", \"Regularized\", \"Overfit\", \"Generalized\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In the estimation of regression model, predicting worse than the average can result in negative numbers.",
+     "correct_answer": "True",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code drops one category column to avoid perfect multicollinearity in linear regression?",
+     "correct_answer": "OneHotEncoder(drop=\"first\")",
+     "options": "[\"OneHotEncoder(drop=True)\", \"LabelEncoder(drop=\\\"first\\\")\", \"OneHotEncoder(drop=\\\"first\\\")\", \"OneHotEncoder(sparse_output=\\\"first\\\")\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Based on the ML application table scenario, when rule complexity is simple and problem scale is large, ML application is:",
+     "correct_answer": "Rule-based Algorithms",
+     "options": "[\"Rule-based Algorithms\", \"Simple Problem\", \"Manual Rules\", \"ML Algorithms\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Given the Information Gains below, which attribute would ID3 choose?\nTemperature 0.12, Humidity 0.28, Wind 0.09, Outlook 0.21",
+     "correct_answer": "Humidity",
+     "options": "[\"Outlook\", \"Humidity\", \"Wind\", \"Temperature\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Increasing tol from 1e-4 to 1e-2 may make K-means:",
+     "correct_answer": "Stop sooner",
+     "options": "[\"Ignore max_iter\", \"Take more iterations\", \"Stop sooner\", \"Use more clusters\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which feature engineering technique reduces model complexity by eliminating irrelevant or redundant features?",
+     "correct_answer": "Feature Selection",
+     "options": "[\"Feature Selection\", \"Feature Encoding\", \"Feature Scaling\", \"Feature Creation\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In Apriori, a frequent itemset is an itemset whose support value is:",
+     "correct_answer": "Greater than the minimum support threshold",
+     "options": "[\"Lower than the minimum confidence\", \"Greater than 1\", \"Greater than the minimum support threshold\", \"Equal to the lift\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In the slides, the more number of features in a dataset are known as:",
+     "correct_answer": "Dimensions",
+     "options": "[\"Observations\", \"Dimensions\", \"Clusters\", \"Labels\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In the feature engineering diagram, which step sits between Raw Data and Features?",
+     "correct_answer": "Clean and transform",
+     "options": "[\"Select and merge\", \"Clean and transform\", \"Insights\", \"Modeling\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the full form of PCA?",
+     "correct_answer": "Principal Component Analysis",
+     "options": "[\"Partial Component Analysis\", \"Primary Component Analysis\", \"Principal Component Analysis\", \"Principal Cluster Analysis\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A table has the columns size, edge, and color, and the model predicts color. In this table, color is the:",
+     "correct_answer": "Label",
+     "options": "[\"Observation\", \"Feature\", \"Label\", \"Dimension\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Crossing a 100-element sparse feature with a 200-element sparse feature creates a feature cross with how many elements?",
+     "correct_answer": "20,000",
+     "options": "[\"200\", \"100\", \"20,000\", \"300\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Which code imports the scikit-learn one-hot encoder?",
+     "correct_answer": "from sklearn.preprocessing import OneHotEncoder",
+     "options": "[\"from sklearn.encoders import OneHotEncoder\", \"from sklearn.preprocessing import OneHotEncoder\", \"from sklearn.preprocessing import OneHotEncoding\", \"from sklearn.metrics import OneHotEncoder\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A Decision Tree is overfitting the training data. Which action is most likely to reduce overfitting?",
+     "correct_answer": "Increase min_samples_leaf",
+     "options": "[\"Increase min_samples_leaf\", \"Decrease min_samples_leaf\", \"Increase max_depth\", \"Increase the number of classes\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A model which does not capture the underlying relationship in the dataset on which it's trained.",
+     "correct_answer": "Underfit",
+     "options": "[\"Bias\", \"Overfit\", \"Underfit\", \"Generalization\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "This hyperparameter optimization technique defines a grid of possible values and evaluates the model's performance for each combination.",
+     "correct_answer": "Grid Search",
+     "options": "[\"Manual Search\", \"Random Search\", \"Grid Search\", \"Bayesian Optimization\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Using the same 5 transactions with a minimum support count of 2, which two 3-itemsets are frequent?",
+     "correct_answer": "{1, 3, 5} and {2, 3, 5}",
+     "options": "[\"{1, 3, 5} and {2, 3, 5}\", \"{1, 3, 5} and {1, 2, 5}\", \"{1, 2, 3} and {1, 2, 5}\", \"{1, 2, 3} and {2, 3, 5}\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "A lift value less than 1 indicates that the two items are:",
+     "correct_answer": "Negatively correlated",
+     "options": "[\"Negatively correlated\", \"Independent of each other\", \"A frequent itemset\", \"Positively correlated\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "What is the full form of ID3?",
+     "correct_answer": "Iterative Dichotomiser 3",
+     "options": "[\"Iterative Decision Tree 3\", \"Iterative Dichotomiser 3\", \"Iterative Dichotometer 3\", \"Interactive Dichotomiser 3\"]",
+     "times_missed": 0
+    },
+    {
+     "type": "multiple_choice",
+     "question": "The 'offset' parameter is also called slope.",
+     "correct_answer": "False",
+     "options": "[\"True\", \"False\"]",
+     "times_missed": 0
+    }
+   ]
+  }
+ ]
+}
