@@ -1,0 +1,866 @@
+{
+  "notes": [
+    {
+      "title": "ML Finals Code Fill-ins",
+      "subject": "Machine Learning Algorithm",
+      "module_ids": [],
+      "content": {
+        "sections": [
+          {
+            "heading": "Snippet A: M1/M2 preprocessing and regression",
+            "summary": "Sources: M1_DataPreprocessing.ipynb; ML Exam Prep/ml_code_blocks.py; ML Exam Prep/ml_past_quizzes.py. Independent M1 preprocessing warm-up, then one wave-data regression split shared by KNN and the linear models. The permitted code blocks supply the taught regression sequences; the correct SA1 answer supplies isnull().sum().",
+            "key_terms": [],
+            "properties": [],
+            "memory_aids": [],
+            "comparisons": [],
+            "worked_examples": [
+              {
+                "problem": "Fill each blank with the exact module code.",
+                "steps": [
+                  "import numpy as np",
+                  "import pandas as pd",
+                  "from sklearn.impute import ____(1)",
+                  "df = pd.read_csv('diabetes_NaN_age 3.csv')",
+                  "missing_values_summary = df.____(2)().sum()",
+                  "imputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)",
+                  "df['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()",
+                  "from sklearn.preprocessing import StandardScaler",
+                  "scaler = StandardScaler()",
+                  "numeric_cols = df.select_dtypes(include='number').columns",
+                  "df[numeric_cols] = scaler.____(3)(df[numeric_cols])",
+                  "import mglearn",
+                  "from sklearn.model_selection import train_test_split",
+                  "from sklearn.neighbors import KNeighborsRegressor",
+                  "X, y = mglearn.datasets.make_wave(n_samples=60)",
+                  "X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)",
+                  "reg = KNeighborsRegressor(____(4)=3)",
+                  "reg.fit(X_train, y_train)",
+                  "print(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))",
+                  "from sklearn.____(5) import LinearRegression",
+                  "lr = LinearRegression().fit(X_train, y_train)",
+                  "print(\"lr.coef_: {}\".format(lr.____(6)))",
+                  "print(\"lr.intercept_: {}\".format(lr.____(7)))",
+                  "print(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))",
+                  "print(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))",
+                  "from sklearn.linear_model import Ridge",
+                  "ridge = ____(8)().fit(X_train, y_train)",
+                  "print(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))",
+                  "from sklearn.linear_model import Lasso",
+                  "lasso = ____(9)().fit(X_train, y_train)",
+                  "lasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)"
+                ],
+                "answer": "Try the entire snippet before opening the full answer key."
+              },
+              {
+                "problem": "Full answer key and completed snippet",
+                "steps": [
+                  "import numpy as np",
+                  "import pandas as pd",
+                  "from sklearn.impute import SimpleImputer",
+                  "df = pd.read_csv('diabetes_NaN_age 3.csv')",
+                  "missing_values_summary = df.isnull().sum()",
+                  "imputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)",
+                  "df['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()",
+                  "from sklearn.preprocessing import StandardScaler",
+                  "scaler = StandardScaler()",
+                  "numeric_cols = df.select_dtypes(include='number').columns",
+                  "df[numeric_cols] = scaler.fit_transform(df[numeric_cols])",
+                  "import mglearn",
+                  "from sklearn.model_selection import train_test_split",
+                  "from sklearn.neighbors import KNeighborsRegressor",
+                  "X, y = mglearn.datasets.make_wave(n_samples=60)",
+                  "X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)",
+                  "reg = KNeighborsRegressor(n_neighbors=3)",
+                  "reg.fit(X_train, y_train)",
+                  "print(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))",
+                  "from sklearn.linear_model import LinearRegression",
+                  "lr = LinearRegression().fit(X_train, y_train)",
+                  "print(\"lr.coef_: {}\".format(lr.coef_))",
+                  "print(\"lr.intercept_: {}\".format(lr.intercept_))",
+                  "print(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))",
+                  "print(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))",
+                  "from sklearn.linear_model import Ridge",
+                  "ridge = Ridge().fit(X_train, y_train)",
+                  "print(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))",
+                  "from sklearn.linear_model import Lasso",
+                  "lasso = Lasso().fit(X_train, y_train)",
+                  "lasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)"
+                ],
+                "answer": "____(1): SimpleImputer\n____(2): isnull\n____(3): fit_transform\n____(4): n_neighbors\n____(5): linear_model\n____(6): coef_\n____(7): intercept_\n____(8): Ridge\n____(9): Lasso"
+              }
+            ],
+            "common_mistakes": [
+              "SA1: coef_ stores feature weights; intercept_ stores the offset. Keep the trailing underscore.",
+              "SA1 keyed isna() wrong: use isnull().sum() for its missing-value question.",
+              "SA1: LinearRegression, Ridge and Lasso come from sklearn.linear_model.",
+              "SA1: the KNN parameter is n_neighbors, not k or neighbors.",
+              "Fill-in answers must be typed in CAPITAL LETTERS."
+            ],
+            "source_refs": [
+              "M1_DataPreprocessing.ipynb",
+              "ML Exam Prep/ml_code_blocks.py",
+              "ML Exam Prep/ml_past_quizzes.py"
+            ]
+          },
+          {
+            "heading": "Snippet B: M2S3 tree, forest, boosting and SVC",
+            "summary": "Sources: class.ipynb; ML Exam Prep/ml_code_blocks.py; ML Exam Prep/sources/finals/M2S3 drive notes/GB Machines - learning_rate.pdf. Use the class heart-data split for each classifier, with scaling before SVC fitting. Tree/SVC sequences come from the permitted code blocks; boosting comes from the learning-rate PDF.",
+            "key_terms": [],
+            "properties": [],
+            "memory_aids": [],
+            "comparisons": [],
+            "worked_examples": [
+              {
+                "problem": "Fill each blank with the exact module code.",
+                "steps": [
+                  "import pandas as pd, numpy as np",
+                  "df = pd.read_csv('heart_v2.csv')  # Load the dataset",
+                  "X = df.drop('heart disease',axis=1)",
+                  "y = df['heart disease']",
+                  "from sklearn.model_selection import train_test_split",
+                  "X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)",
+                  "from sklearn.tree import ____(1)",
+                  "tree = DecisionTreeClassifier(max_depth=4, random_state=0)",
+                  "tree.fit(X_train, y_train)",
+                  "print(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))",
+                  "from sklearn.____(2) import RandomForestClassifier",
+                  "classifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,",
+                  "                                       n_estimators=100, ____(3)=True)",
+                  "classifier_rf.fit(X_train, y_train)",
+                  "print(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))",
+                  "classifier_rf.____(4)",
+                  "predictions = classifier_rf.predict(X_test)",
+                  "from sklearn.metrics import accuracy_score",
+                  "accuracy = accuracy_score(y_test, predictions)",
+                  "print(f'Accuracy: {accuracy * 100:.2f}%')",
+                  "from sklearn.ensemble import ____(5)",
+                  "clf = GradientBoostingClassifier(____(6)=0.1, n_estimators=100, random_state=42)",
+                  "clf.fit(X_train, y_train)",
+                  "predictions = clf.____(7)(X_test)",
+                  "accuracy = accuracy_score(y_test, predictions)",
+                  "print(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')",
+                  "from sklearn.svm import SVC",
+                  "min_on_training = X_train.min(axis=0)",
+                  "range_on_training = (X_train - min_on_training).max(axis=0)",
+                  "X_train_scaled = (X_train - min_on_training) / range_on_training",
+                  "X_test_scaled = (X_test - min_on_training) / range_on_training",
+                  "svc = ____(8)(C=1000)",
+                  "svc.fit(X_train_scaled, y_train)"
+                ],
+                "answer": "Try the entire snippet before opening the full answer key."
+              },
+              {
+                "problem": "Full answer key and completed snippet",
+                "steps": [
+                  "import pandas as pd, numpy as np",
+                  "df = pd.read_csv('heart_v2.csv')  # Load the dataset",
+                  "X = df.drop('heart disease',axis=1)",
+                  "y = df['heart disease']",
+                  "from sklearn.model_selection import train_test_split",
+                  "X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)",
+                  "from sklearn.tree import DecisionTreeClassifier",
+                  "tree = DecisionTreeClassifier(max_depth=4, random_state=0)",
+                  "tree.fit(X_train, y_train)",
+                  "print(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))",
+                  "from sklearn.ensemble import RandomForestClassifier",
+                  "classifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,",
+                  "                                       n_estimators=100, oob_score=True)",
+                  "classifier_rf.fit(X_train, y_train)",
+                  "print(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))",
+                  "classifier_rf.oob_score_",
+                  "predictions = classifier_rf.predict(X_test)",
+                  "from sklearn.metrics import accuracy_score",
+                  "accuracy = accuracy_score(y_test, predictions)",
+                  "print(f'Accuracy: {accuracy * 100:.2f}%')",
+                  "from sklearn.ensemble import GradientBoostingClassifier",
+                  "clf = GradientBoostingClassifier(learning_rate=0.1, n_estimators=100, random_state=42)",
+                  "clf.fit(X_train, y_train)",
+                  "predictions = clf.predict(X_test)",
+                  "accuracy = accuracy_score(y_test, predictions)",
+                  "print(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')",
+                  "from sklearn.svm import SVC",
+                  "min_on_training = X_train.min(axis=0)",
+                  "range_on_training = (X_train - min_on_training).max(axis=0)",
+                  "X_train_scaled = (X_train - min_on_training) / range_on_training",
+                  "X_test_scaled = (X_test - min_on_training) / range_on_training",
+                  "svc = SVC(C=1000)",
+                  "svc.fit(X_train_scaled, y_train)"
+                ],
+                "answer": "____(1): DecisionTreeClassifier\n____(2): ensemble\n____(3): oob_score\n____(4): oob_score_\n____(5): GradientBoostingClassifier\n____(6): learning_rate\n____(7): predict\n____(8): SVC"
+              }
+            ],
+            "common_mistakes": [
+              "SA3: oob_score=True enables the estimate; oob_score_ reads the fitted estimate.",
+              "Fill-in answers must be typed in CAPITAL LETTERS."
+            ],
+            "source_refs": [
+              "class.ipynb",
+              "ML Exam Prep/ml_code_blocks.py",
+              "ML Exam Prep/sources/finals/M2S3 drive notes/GB Machines - learning_rate.pdf"
+            ]
+          },
+          {
+            "heading": "Snippet C: M3 K-means and the elbow loop",
+            "summary": "Sources: K-means2.ipynb. Follow K-means2.ipynb in cell order: generate blobs, collect and plot inertia, then fit and inspect the chosen model.",
+            "key_terms": [],
+            "properties": [],
+            "memory_aids": [],
+            "comparisons": [],
+            "worked_examples": [
+              {
+                "problem": "Fill each blank with the exact module code.",
+                "steps": [
+                  "from sklearn.____(1) import KMeans",
+                  "from sklearn.datasets import make_blobs",
+                  "import matplotlib.pyplot as plt",
+                  "X, _ = make_blobs(",
+                  "    n_samples=400,",
+                  "    centers=3,",
+                  "    cluster_std=1.0,",
+                  "    random_state=42",
+                  ")",
+                  "inertias = []",
+                  "k_values = range(1, 11)",
+                  "for k in k_values:",
+                  "    model = ____(2)(",
+                  "        ____(3)=k,",
+                  "        tol=1e-2,",
+                  "        random_state=42,",
+                  "        n_init=5",
+                  "    )",
+                  "    model.fit(X)",
+                  "    inertias.append(model.____(4))",
+                  "plt.plot(k_values, inertias, marker=\"o\")",
+                  "plt.show()",
+                  "kmeans = KMeans(",
+                  "    n_clusters=3,",
+                  "    ____(5)=1e-4,",
+                  "    max_iter=300,",
+                  "    random_state=42,",
+                  "    ____(6)=10",
+                  ")",
+                  "kmeans.fit(X)",
+                  "print(\"Centroids:\\n\", kmeans.____(7))",
+                  "print(\"Cluster labels:\\n\", kmeans.____(8))",
+                  "print(\"Iterations used:\", kmeans.n_iter_)",
+                  "print(\"Inertia:\", kmeans.inertia_)"
+                ],
+                "answer": "Try the entire snippet before opening the full answer key."
+              },
+              {
+                "problem": "Full answer key and completed snippet",
+                "steps": [
+                  "from sklearn.cluster import KMeans",
+                  "from sklearn.datasets import make_blobs",
+                  "import matplotlib.pyplot as plt",
+                  "X, _ = make_blobs(",
+                  "    n_samples=400,",
+                  "    centers=3,",
+                  "    cluster_std=1.0,",
+                  "    random_state=42",
+                  ")",
+                  "inertias = []",
+                  "k_values = range(1, 11)",
+                  "for k in k_values:",
+                  "    model = KMeans(",
+                  "        n_clusters=k,",
+                  "        tol=1e-2,",
+                  "        random_state=42,",
+                  "        n_init=5",
+                  "    )",
+                  "    model.fit(X)",
+                  "    inertias.append(model.inertia_)",
+                  "plt.plot(k_values, inertias, marker=\"o\")",
+                  "plt.show()",
+                  "kmeans = KMeans(",
+                  "    n_clusters=3,",
+                  "    tol=1e-4,",
+                  "    max_iter=300,",
+                  "    random_state=42,",
+                  "    n_init=10",
+                  ")",
+                  "kmeans.fit(X)",
+                  "print(\"Centroids:\\n\", kmeans.cluster_centers_)",
+                  "print(\"Cluster labels:\\n\", kmeans.labels_)",
+                  "print(\"Iterations used:\", kmeans.n_iter_)",
+                  "print(\"Inertia:\", kmeans.inertia_)"
+                ],
+                "answer": "____(1): cluster\n____(2): KMeans\n____(3): n_clusters\n____(4): inertia_\n____(5): tol\n____(6): n_init\n____(7): cluster_centers_\n____(8): labels_"
+              }
+            ],
+            "common_mistakes": [
+              "Fill-in answers must be typed in CAPITAL LETTERS."
+            ],
+            "source_refs": [
+              "K-means2.ipynb"
+            ]
+          },
+          {
+            "heading": "Snippet D: M5 cross-validation and grid search",
+            "summary": "Sources: ML Exam Prep/sources/finals/M5S1 - Model Tuning.pdf; class.ipynb; ML Exam Prep/ml_code_blocks.py. Compare KFold, StratifiedKFold and ShuffleSplit on iris, then fit the class notebook's forest grid on the same split. PDF screenshot pages are discovered during the complete scan, not selected by page number.",
+            "key_terms": [],
+            "properties": [],
+            "memory_aids": [],
+            "comparisons": [],
+            "worked_examples": [
+              {
+                "problem": "Fill each blank with the exact module code.",
+                "steps": [
+                  "from sklearn import datasets",
+                  "from sklearn.model_selection import ____(1), cross_val_score",
+                  "from sklearn.ensemble import RandomForestClassifier",
+                  "iris = datasets.load_iris()",
+                  "X = iris.data",
+                  "y = iris.target",
+                  "model = RandomForestClassifier(random_state=42)",
+                  "kf = KFold(____(2)=5, shuffle=True, random_state=42)",
+                  "scores = ____(3)(model, X, y, cv=kf, scoring='accuracy')",
+                  "from sklearn.model_selection import ____(4), cross_val_score",
+                  "skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+                  "scores = cross_val_score(model, X, y, ____(5)=skf, scoring='accuracy')",
+                  "from sklearn.model_selection import train_test_split",
+                  "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)",
+                  "from sklearn.linear_model import LogisticRegression",
+                  "logreg = LogisticRegression().fit(X_train, y_train)",
+                  "from sklearn.model_selection import ____(6)",
+                  "shuffle_split = ShuffleSplit(test_size=.5, train_size=.5, ____(7)=10)",
+                  "scores = cross_val_score(logreg, iris.data, iris.target, cv=____(8))",
+                  "print(\"Cross-validation scores:\\n{}\".format(scores))",
+                  "rf = RandomForestClassifier(random_state=42, n_jobs=-1)",
+                  "params = {",
+                  "    'max_depth': [2,3,5,10,20],",
+                  "    'min_samples_leaf': [5,10,20,50,100,200],",
+                  "    'n_estimators': [10,25,30,50,100,200]",
+                  "}",
+                  "from sklearn.model_selection import ____(9)",
+                  "grid_search = GridSearchCV(estimator=rf,",
+                  "                           ____(10)=params,",
+                  "                           cv = 4,",
+                  "                           n_jobs=-1, verbose=1, ____(11)=\"accuracy\")   #verbose parameter controls the level of detail",
+                  "grid_search.fit(X_train, y_train)",
+                  "grid_search.____(12)",
+                  "print(f'Best Parameters: {grid_search.best_params_}')"
+                ],
+                "answer": "Try the entire snippet before opening the full answer key."
+              },
+              {
+                "problem": "Full answer key and completed snippet",
+                "steps": [
+                  "from sklearn import datasets",
+                  "from sklearn.model_selection import KFold, cross_val_score",
+                  "from sklearn.ensemble import RandomForestClassifier",
+                  "iris = datasets.load_iris()",
+                  "X = iris.data",
+                  "y = iris.target",
+                  "model = RandomForestClassifier(random_state=42)",
+                  "kf = KFold(n_splits=5, shuffle=True, random_state=42)",
+                  "scores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')",
+                  "from sklearn.model_selection import StratifiedKFold, cross_val_score",
+                  "skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+                  "scores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')",
+                  "from sklearn.model_selection import train_test_split",
+                  "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)",
+                  "from sklearn.linear_model import LogisticRegression",
+                  "logreg = LogisticRegression().fit(X_train, y_train)",
+                  "from sklearn.model_selection import ShuffleSplit",
+                  "shuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)",
+                  "scores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)",
+                  "print(\"Cross-validation scores:\\n{}\".format(scores))",
+                  "rf = RandomForestClassifier(random_state=42, n_jobs=-1)",
+                  "params = {",
+                  "    'max_depth': [2,3,5,10,20],",
+                  "    'min_samples_leaf': [5,10,20,50,100,200],",
+                  "    'n_estimators': [10,25,30,50,100,200]",
+                  "}",
+                  "from sklearn.model_selection import GridSearchCV",
+                  "grid_search = GridSearchCV(estimator=rf,",
+                  "                           param_grid=params,",
+                  "                           cv = 4,",
+                  "                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail",
+                  "grid_search.fit(X_train, y_train)",
+                  "grid_search.best_score_",
+                  "print(f'Best Parameters: {grid_search.best_params_}')"
+                ],
+                "answer": "____(1): KFold\n____(2): n_splits\n____(3): cross_val_score\n____(4): StratifiedKFold\n____(5): cv\n____(6): ShuffleSplit\n____(7): n_splits\n____(8): shuffle_split\n____(9): GridSearchCV\n____(10): param_grid\n____(11): scoring\n____(12): best_score_"
+              }
+            ],
+            "common_mistakes": [
+              "Fill-in answers must be typed in CAPITAL LETTERS."
+            ],
+            "source_refs": [
+              "ML Exam Prep/sources/finals/M5S1 - Model Tuning.pdf",
+              "class.ipynb",
+              "ML Exam Prep/ml_code_blocks.py"
+            ]
+          },
+          {
+            "heading": "Snippet E: M5 classification and regression metrics",
+            "summary": "Sources: ML Exam Prep/sources/finals/M5S1 - Model Tuning.pdf; ML Exam Prep/sources/finals/M5S2 - Evaluation Metrics.pdf; class.ipynb; ML Exam Prep/sources/finals/M2S3 drive notes/GB Machines - learning_rate.pdf. Use the taught iris split and forest, then compute precision/recall, a confusion matrix and a classification report. The final fixed true/predicted arrays are the PDF's separate regression-metrics example, not iris predictions.",
+            "key_terms": [],
+            "properties": [],
+            "memory_aids": [],
+            "comparisons": [],
+            "worked_examples": [
+              {
+                "problem": "Fill each blank with the exact module code.",
+                "steps": [
+                  "from sklearn import datasets",
+                  "iris = datasets.load_iris()",
+                  "X = iris.data",
+                  "y = iris.target",
+                  "from sklearn.model_selection import train_test_split",
+                  "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)",
+                  "from sklearn.ensemble import RandomForestClassifier",
+                  "model = RandomForestClassifier(random_state=42)",
+                  "model.fit(X_train, y_train)",
+                  "predictions = model.predict(X_test)",
+                  "from sklearn.____(1) import precision_score, recall_score, f1_score",
+                  "precision = ____(2)(y_test, predictions, average='macro')",
+                  "y_pred = model.predict(X_test)",
+                  "recall = ____(3)(y_test, y_pred)",
+                  "from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay",
+                  "cm = ____(4)(y_test, y_pred)",
+                  "disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)",
+                  "from sklearn.metrics import ____(5)",
+                  "report = classification_report(y_test, y_pred, target_names=iris.target_names)",
+                  "print(report)",
+                  "from sklearn.metrics import mean_squared_error",
+                  "true_values = [2.5, 3.7, 1.8, 4.0, 5.2]",
+                  "predicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]",
+                  "mse = ____(6)(true_values, predicted_values)",
+                  "from sklearn.metrics import ____(7)",
+                  "r2 = r2_score(true_values, predicted_values)",
+                  "print('R-squared (R2) Score: ', round(r2,____(8)))"
+                ],
+                "answer": "Try the entire snippet before opening the full answer key."
+              },
+              {
+                "problem": "Full answer key and completed snippet",
+                "steps": [
+                  "from sklearn import datasets",
+                  "iris = datasets.load_iris()",
+                  "X = iris.data",
+                  "y = iris.target",
+                  "from sklearn.model_selection import train_test_split",
+                  "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)",
+                  "from sklearn.ensemble import RandomForestClassifier",
+                  "model = RandomForestClassifier(random_state=42)",
+                  "model.fit(X_train, y_train)",
+                  "predictions = model.predict(X_test)",
+                  "from sklearn.metrics import precision_score, recall_score, f1_score",
+                  "precision = precision_score(y_test, predictions, average='macro')",
+                  "y_pred = model.predict(X_test)",
+                  "recall = recall_score(y_test, y_pred)",
+                  "from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay",
+                  "cm = confusion_matrix(y_test, y_pred)",
+                  "disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)",
+                  "from sklearn.metrics import classification_report",
+                  "report = classification_report(y_test, y_pred, target_names=iris.target_names)",
+                  "print(report)",
+                  "from sklearn.metrics import mean_squared_error",
+                  "true_values = [2.5, 3.7, 1.8, 4.0, 5.2]",
+                  "predicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]",
+                  "mse = mean_squared_error(true_values, predicted_values)",
+                  "from sklearn.metrics import r2_score",
+                  "r2 = r2_score(true_values, predicted_values)",
+                  "print('R-squared (R2) Score: ', round(r2,2))"
+                ],
+                "answer": "____(1): metrics\n____(2): precision_score\n____(3): recall_score\n____(4): confusion_matrix\n____(5): classification_report\n____(6): mean_squared_error\n____(7): r2_score\n____(8): 2"
+              }
+            ],
+            "common_mistakes": [
+              "SA1: r2_score and mean_squared_error come from sklearn.metrics, not sklearn.linear_model.",
+              "Fill-in answers must be typed in CAPITAL LETTERS."
+            ],
+            "source_refs": [
+              "ML Exam Prep/sources/finals/M5S1 - Model Tuning.pdf",
+              "ML Exam Prep/sources/finals/M5S2 - Evaluation Metrics.pdf",
+              "class.ipynb",
+              "ML Exam Prep/sources/finals/M2S3 drive notes/GB Machines - learning_rate.pdf"
+            ]
+          }
+        ],
+        "formula_sheet": [],
+        "self_check": [],
+        "cram_sheet": [
+          {
+            "topic": "Source coverage",
+            "remember": "M4 get_dummies: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M4 binning: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M4 scaling: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M4 polynomial features: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M3 association-rule algorithms: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M1/M2 1:14 slicing (quiz-only): no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M1/M2 seaborn iris loader (quiz-only): no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M5 precision: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M5 recall: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M5 confusion matrix: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M5 classification report: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M5 R2: no module code (0 hits across text and complete PDF OCR scan)."
+          },
+          {
+            "topic": "Source coverage",
+            "remember": "M5 MSE: no module code (0 hits across text and complete PDF OCR scan)."
+          }
+        ]
+      }
+    }
+  ],
+  "decks": [
+    {
+      "name": "ML Finals Code Fill-ins",
+      "subject": "Machine Learning Algorithm",
+      "modules_included": "Finals code: M1, M2, M2S3, M3 and M5",
+      "cards": [
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (1). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import ____(1)\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.isnull().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.fit_transform(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(n_neighbors=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.linear_model import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.coef_))\nprint(\"lr.intercept_: {}\".format(lr.intercept_))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = Ridge().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = Lasso().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "SimpleImputer",
+          "options": "[\"StandardScaler\", \"simpleimputer\", \"SimpleImputer\", \"MeanImputer\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (2). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.____(2)().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.fit_transform(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(n_neighbors=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.linear_model import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.coef_))\nprint(\"lr.intercept_: {}\".format(lr.intercept_))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = Ridge().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = Lasso().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "isnull",
+          "options": "[\"IsNull\", \"isnull\", \"is_null\", \"is_NaN\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (3). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.isnull().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.____(3)(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(n_neighbors=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.linear_model import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.coef_))\nprint(\"lr.intercept_: {}\".format(lr.intercept_))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = Ridge().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = Lasso().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "fit_transform",
+          "options": "[\"fit_transform\", \"FitTransform\", \"fit\", \"predict\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (4). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.isnull().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.fit_transform(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(____(4)=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.linear_model import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.coef_))\nprint(\"lr.intercept_: {}\".format(lr.intercept_))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = Ridge().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = Lasso().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "n_neighbors",
+          "options": "[\"neighbors\", \"k_neighbor\", \"k\", \"n_neighbors\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (5). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.isnull().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.fit_transform(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(n_neighbors=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.____(5) import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.coef_))\nprint(\"lr.intercept_: {}\".format(lr.intercept_))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = Ridge().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = Lasso().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "linear_model",
+          "options": "[\"model_selection\", \"preprocessing\", \"linear_model\", \"metrics\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (6). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.isnull().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.fit_transform(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(n_neighbors=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.linear_model import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.____(6)))\nprint(\"lr.intercept_: {}\".format(lr.intercept_))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = Ridge().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = Lasso().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "coef_",
+          "options": "[\"coeff_\", \"coef_\", \"coef\", \"intercept_\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (7). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.isnull().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.fit_transform(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(n_neighbors=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.linear_model import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.coef_))\nprint(\"lr.intercept_: {}\".format(lr.____(7)))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = Ridge().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = Lasso().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "intercept_",
+          "options": "[\"intercept_\", \"intercept\", \"coef_\", \"offset_\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (8). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.isnull().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.fit_transform(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(n_neighbors=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.linear_model import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.coef_))\nprint(\"lr.intercept_: {}\".format(lr.intercept_))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = ____(8)().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = Lasso().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "Ridge",
+          "options": "[\"Lasso\", \"LinearRegression\", \"ridge\", \"Ridge\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet A: M1/M2 preprocessing and regression, blank (9). Supply the exact module code:\nimport numpy as np\nimport pandas as pd\nfrom sklearn.impute import SimpleImputer\ndf = pd.read_csv('diabetes_NaN_age 3.csv')\nmissing_values_summary = df.isnull().sum()\nimputer_mean = SimpleImputer(strategy='mean', missing_values=np.nan)\ndf['Age'] = imputer_mean.fit_transform(df[['Age']]).ravel()\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nnumeric_cols = df.select_dtypes(include='number').columns\ndf[numeric_cols] = scaler.fit_transform(df[numeric_cols])\nimport mglearn\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsRegressor\nX, y = mglearn.datasets.make_wave(n_samples=60)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nreg = KNeighborsRegressor(n_neighbors=3)\nreg.fit(X_train, y_train)\nprint(\"Test set R^2: {:.2f}\".format(reg.score(X_test, y_test)))\nfrom sklearn.linear_model import LinearRegression\nlr = LinearRegression().fit(X_train, y_train)\nprint(\"lr.coef_: {}\".format(lr.coef_))\nprint(\"lr.intercept_: {}\".format(lr.intercept_))\nprint(\"Training set score: {:.2f}\".format(lr.score(X_train, y_train)))\nprint(\"Test set score: {:.2f}\".format(lr.score(X_test, y_test)))\nfrom sklearn.linear_model import Ridge\nridge = Ridge().fit(X_train, y_train)\nprint(\"Test set score: {:.2f}\".format(ridge.score(X_test, y_test)))\nfrom sklearn.linear_model import Lasso\nlasso = ____(9)().fit(X_train, y_train)\nlasso001 = Lasso(alpha=0.01, max_iter=100000).fit(X_train, y_train)",
+          "correct_answer": "Lasso",
+          "options": "[\"LogisticRegression\", \"lasso\", \"Lasso\", \"Ridge\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet B: M2S3 tree, forest, boosting and SVC, blank (1). Supply the exact module code:\nimport pandas as pd, numpy as np\ndf = pd.read_csv('heart_v2.csv')  # Load the dataset\nX = df.drop('heart disease',axis=1)\ny = df['heart disease']\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)\nfrom sklearn.tree import ____(1)\ntree = DecisionTreeClassifier(max_depth=4, random_state=0)\ntree.fit(X_train, y_train)\nprint(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))\nfrom sklearn.ensemble import RandomForestClassifier\nclassifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,\n                                       n_estimators=100, oob_score=True)\nclassifier_rf.fit(X_train, y_train)\nprint(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))\nclassifier_rf.oob_score_\npredictions = classifier_rf.predict(X_test)\nfrom sklearn.metrics import accuracy_score\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy: {accuracy * 100:.2f}%')\nfrom sklearn.ensemble import GradientBoostingClassifier\nclf = GradientBoostingClassifier(learning_rate=0.1, n_estimators=100, random_state=42)\nclf.fit(X_train, y_train)\npredictions = clf.predict(X_test)\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')\nfrom sklearn.svm import SVC\nmin_on_training = X_train.min(axis=0)\nrange_on_training = (X_train - min_on_training).max(axis=0)\nX_train_scaled = (X_train - min_on_training) / range_on_training\nX_test_scaled = (X_test - min_on_training) / range_on_training\nsvc = SVC(C=1000)\nsvc.fit(X_train_scaled, y_train)",
+          "correct_answer": "DecisionTreeClassifier",
+          "options": "[\"DecisiontreeClassifier\", \"DecisionTreeClassifier\", \"DecisionTreeRegressor\", \"RandomForestClassifier\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet B: M2S3 tree, forest, boosting and SVC, blank (2). Supply the exact module code:\nimport pandas as pd, numpy as np\ndf = pd.read_csv('heart_v2.csv')  # Load the dataset\nX = df.drop('heart disease',axis=1)\ny = df['heart disease']\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)\nfrom sklearn.tree import DecisionTreeClassifier\ntree = DecisionTreeClassifier(max_depth=4, random_state=0)\ntree.fit(X_train, y_train)\nprint(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))\nfrom sklearn.____(2) import RandomForestClassifier\nclassifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,\n                                       n_estimators=100, oob_score=True)\nclassifier_rf.fit(X_train, y_train)\nprint(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))\nclassifier_rf.oob_score_\npredictions = classifier_rf.predict(X_test)\nfrom sklearn.metrics import accuracy_score\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy: {accuracy * 100:.2f}%')\nfrom sklearn.ensemble import GradientBoostingClassifier\nclf = GradientBoostingClassifier(learning_rate=0.1, n_estimators=100, random_state=42)\nclf.fit(X_train, y_train)\npredictions = clf.predict(X_test)\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')\nfrom sklearn.svm import SVC\nmin_on_training = X_train.min(axis=0)\nrange_on_training = (X_train - min_on_training).max(axis=0)\nX_train_scaled = (X_train - min_on_training) / range_on_training\nX_test_scaled = (X_test - min_on_training) / range_on_training\nsvc = SVC(C=1000)\nsvc.fit(X_train_scaled, y_train)",
+          "correct_answer": "ensemble",
+          "options": "[\"ensemble\", \"tree\", \"metrics\", \"linear_model\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet B: M2S3 tree, forest, boosting and SVC, blank (3). Supply the exact module code:\nimport pandas as pd, numpy as np\ndf = pd.read_csv('heart_v2.csv')  # Load the dataset\nX = df.drop('heart disease',axis=1)\ny = df['heart disease']\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)\nfrom sklearn.tree import DecisionTreeClassifier\ntree = DecisionTreeClassifier(max_depth=4, random_state=0)\ntree.fit(X_train, y_train)\nprint(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))\nfrom sklearn.ensemble import RandomForestClassifier\nclassifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,\n                                       n_estimators=100, ____(3)=True)\nclassifier_rf.fit(X_train, y_train)\nprint(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))\nclassifier_rf.oob_score_\npredictions = classifier_rf.predict(X_test)\nfrom sklearn.metrics import accuracy_score\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy: {accuracy * 100:.2f}%')\nfrom sklearn.ensemble import GradientBoostingClassifier\nclf = GradientBoostingClassifier(learning_rate=0.1, n_estimators=100, random_state=42)\nclf.fit(X_train, y_train)\npredictions = clf.predict(X_test)\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')\nfrom sklearn.svm import SVC\nmin_on_training = X_train.min(axis=0)\nrange_on_training = (X_train - min_on_training).max(axis=0)\nX_train_scaled = (X_train - min_on_training) / range_on_training\nX_test_scaled = (X_test - min_on_training) / range_on_training\nsvc = SVC(C=1000)\nsvc.fit(X_train_scaled, y_train)",
+          "correct_answer": "oob_score",
+          "options": "[\"oob_score_\", \"oobscore\", \"OOB_SCORE\", \"oob_score\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet B: M2S3 tree, forest, boosting and SVC, blank (4). Supply the exact module code:\nimport pandas as pd, numpy as np\ndf = pd.read_csv('heart_v2.csv')  # Load the dataset\nX = df.drop('heart disease',axis=1)\ny = df['heart disease']\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)\nfrom sklearn.tree import DecisionTreeClassifier\ntree = DecisionTreeClassifier(max_depth=4, random_state=0)\ntree.fit(X_train, y_train)\nprint(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))\nfrom sklearn.ensemble import RandomForestClassifier\nclassifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,\n                                       n_estimators=100, oob_score=True)\nclassifier_rf.fit(X_train, y_train)\nprint(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))\nclassifier_rf.____(4)\npredictions = classifier_rf.predict(X_test)\nfrom sklearn.metrics import accuracy_score\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy: {accuracy * 100:.2f}%')\nfrom sklearn.ensemble import GradientBoostingClassifier\nclf = GradientBoostingClassifier(learning_rate=0.1, n_estimators=100, random_state=42)\nclf.fit(X_train, y_train)\npredictions = clf.predict(X_test)\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')\nfrom sklearn.svm import SVC\nmin_on_training = X_train.min(axis=0)\nrange_on_training = (X_train - min_on_training).max(axis=0)\nX_train_scaled = (X_train - min_on_training) / range_on_training\nX_test_scaled = (X_test - min_on_training) / range_on_training\nsvc = SVC(C=1000)\nsvc.fit(X_train_scaled, y_train)",
+          "correct_answer": "oob_score_",
+          "options": "[\"oobscore_\", \"OOB_SCORE_\", \"oob_score_\", \"oob_score\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet B: M2S3 tree, forest, boosting and SVC, blank (5). Supply the exact module code:\nimport pandas as pd, numpy as np\ndf = pd.read_csv('heart_v2.csv')  # Load the dataset\nX = df.drop('heart disease',axis=1)\ny = df['heart disease']\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)\nfrom sklearn.tree import DecisionTreeClassifier\ntree = DecisionTreeClassifier(max_depth=4, random_state=0)\ntree.fit(X_train, y_train)\nprint(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))\nfrom sklearn.ensemble import RandomForestClassifier\nclassifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,\n                                       n_estimators=100, oob_score=True)\nclassifier_rf.fit(X_train, y_train)\nprint(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))\nclassifier_rf.oob_score_\npredictions = classifier_rf.predict(X_test)\nfrom sklearn.metrics import accuracy_score\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy: {accuracy * 100:.2f}%')\nfrom sklearn.ensemble import ____(5)\nclf = GradientBoostingClassifier(learning_rate=0.1, n_estimators=100, random_state=42)\nclf.fit(X_train, y_train)\npredictions = clf.predict(X_test)\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')\nfrom sklearn.svm import SVC\nmin_on_training = X_train.min(axis=0)\nrange_on_training = (X_train - min_on_training).max(axis=0)\nX_train_scaled = (X_train - min_on_training) / range_on_training\nX_test_scaled = (X_test - min_on_training) / range_on_training\nsvc = SVC(C=1000)\nsvc.fit(X_train_scaled, y_train)",
+          "correct_answer": "GradientBoostingClassifier",
+          "options": "[\"GradientboostingClassifier\", \"GradientBoostingClassifier\", \"RandomForestClassifier\", \"GradientBoostingRegressor\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet B: M2S3 tree, forest, boosting and SVC, blank (6). Supply the exact module code:\nimport pandas as pd, numpy as np\ndf = pd.read_csv('heart_v2.csv')  # Load the dataset\nX = df.drop('heart disease',axis=1)\ny = df['heart disease']\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)\nfrom sklearn.tree import DecisionTreeClassifier\ntree = DecisionTreeClassifier(max_depth=4, random_state=0)\ntree.fit(X_train, y_train)\nprint(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))\nfrom sklearn.ensemble import RandomForestClassifier\nclassifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,\n                                       n_estimators=100, oob_score=True)\nclassifier_rf.fit(X_train, y_train)\nprint(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))\nclassifier_rf.oob_score_\npredictions = classifier_rf.predict(X_test)\nfrom sklearn.metrics import accuracy_score\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy: {accuracy * 100:.2f}%')\nfrom sklearn.ensemble import GradientBoostingClassifier\nclf = GradientBoostingClassifier(____(6)=0.1, n_estimators=100, random_state=42)\nclf.fit(X_train, y_train)\npredictions = clf.predict(X_test)\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')\nfrom sklearn.svm import SVC\nmin_on_training = X_train.min(axis=0)\nrange_on_training = (X_train - min_on_training).max(axis=0)\nX_train_scaled = (X_train - min_on_training) / range_on_training\nX_test_scaled = (X_test - min_on_training) / range_on_training\nsvc = SVC(C=1000)\nsvc.fit(X_train_scaled, y_train)",
+          "correct_answer": "learning_rate",
+          "options": "[\"learning_rate\", \"learning_rate_\", \"learn_rate\", \"Learning_rate\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet B: M2S3 tree, forest, boosting and SVC, blank (7). Supply the exact module code:\nimport pandas as pd, numpy as np\ndf = pd.read_csv('heart_v2.csv')  # Load the dataset\nX = df.drop('heart disease',axis=1)\ny = df['heart disease']\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)\nfrom sklearn.tree import DecisionTreeClassifier\ntree = DecisionTreeClassifier(max_depth=4, random_state=0)\ntree.fit(X_train, y_train)\nprint(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))\nfrom sklearn.ensemble import RandomForestClassifier\nclassifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,\n                                       n_estimators=100, oob_score=True)\nclassifier_rf.fit(X_train, y_train)\nprint(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))\nclassifier_rf.oob_score_\npredictions = classifier_rf.predict(X_test)\nfrom sklearn.metrics import accuracy_score\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy: {accuracy * 100:.2f}%')\nfrom sklearn.ensemble import GradientBoostingClassifier\nclf = GradientBoostingClassifier(learning_rate=0.1, n_estimators=100, random_state=42)\nclf.fit(X_train, y_train)\npredictions = clf.____(7)(X_test)\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')\nfrom sklearn.svm import SVC\nmin_on_training = X_train.min(axis=0)\nrange_on_training = (X_train - min_on_training).max(axis=0)\nX_train_scaled = (X_train - min_on_training) / range_on_training\nX_test_scaled = (X_test - min_on_training) / range_on_training\nsvc = SVC(C=1000)\nsvc.fit(X_train_scaled, y_train)",
+          "correct_answer": "predict",
+          "options": "[\"fit\", \"score\", \"Predict\", \"predict\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet B: M2S3 tree, forest, boosting and SVC, blank (8). Supply the exact module code:\nimport pandas as pd, numpy as np\ndf = pd.read_csv('heart_v2.csv')  # Load the dataset\nX = df.drop('heart disease',axis=1)\ny = df['heart disease']\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.7, random_state=42)\nfrom sklearn.tree import DecisionTreeClassifier\ntree = DecisionTreeClassifier(max_depth=4, random_state=0)\ntree.fit(X_train, y_train)\nprint(\"Accuracy on test set: {:.3f}\".format(tree.score(X_test, y_test)))\nfrom sklearn.ensemble import RandomForestClassifier\nclassifier_rf = RandomForestClassifier(random_state=42, n_jobs=-1, max_depth=5,\n                                       n_estimators=100, oob_score=True)\nclassifier_rf.fit(X_train, y_train)\nprint(\"Training Accuracy:\", classifier_rf.score(X_train, y_train))\nclassifier_rf.oob_score_\npredictions = classifier_rf.predict(X_test)\nfrom sklearn.metrics import accuracy_score\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy: {accuracy * 100:.2f}%')\nfrom sklearn.ensemble import GradientBoostingClassifier\nclf = GradientBoostingClassifier(learning_rate=0.1, n_estimators=100, random_state=42)\nclf.fit(X_train, y_train)\npredictions = clf.predict(X_test)\naccuracy = accuracy_score(y_test, predictions)\nprint(f'Accuracy with learning_rate=0.1: {accuracy * 100:.2f}%')\nfrom sklearn.svm import SVC\nmin_on_training = X_train.min(axis=0)\nrange_on_training = (X_train - min_on_training).max(axis=0)\nX_train_scaled = (X_train - min_on_training) / range_on_training\nX_test_scaled = (X_test - min_on_training) / range_on_training\nsvc = ____(8)(C=1000)\nsvc.fit(X_train_scaled, y_train)",
+          "correct_answer": "SVC",
+          "options": "[\"LinearSVC\", \"svc\", \"SVC\", \"SVR\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet C: M3 K-means and the elbow loop, blank (1). Supply the exact module code:\nfrom sklearn.____(1) import KMeans\nfrom sklearn.datasets import make_blobs\nimport matplotlib.pyplot as plt\nX, _ = make_blobs(\n    n_samples=400,\n    centers=3,\n    cluster_std=1.0,\n    random_state=42\n)\ninertias = []\nk_values = range(1, 11)\nfor k in k_values:\n    model = KMeans(\n        n_clusters=k,\n        tol=1e-2,\n        random_state=42,\n        n_init=5\n    )\n    model.fit(X)\n    inertias.append(model.inertia_)\nplt.plot(k_values, inertias, marker=\"o\")\nplt.show()\nkmeans = KMeans(\n    n_clusters=3,\n    tol=1e-4,\n    max_iter=300,\n    random_state=42,\n    n_init=10\n)\nkmeans.fit(X)\nprint(\"Centroids:\\n\", kmeans.cluster_centers_)\nprint(\"Cluster labels:\\n\", kmeans.labels_)\nprint(\"Iterations used:\", kmeans.n_iter_)\nprint(\"Inertia:\", kmeans.inertia_)",
+          "correct_answer": "cluster",
+          "options": "[\"cluster\", \"clusters\", \"neighbors\", \"decomposition\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet C: M3 K-means and the elbow loop, blank (2). Supply the exact module code:\nfrom sklearn.cluster import KMeans\nfrom sklearn.datasets import make_blobs\nimport matplotlib.pyplot as plt\nX, _ = make_blobs(\n    n_samples=400,\n    centers=3,\n    cluster_std=1.0,\n    random_state=42\n)\ninertias = []\nk_values = range(1, 11)\nfor k in k_values:\n    model = ____(2)(\n        n_clusters=k,\n        tol=1e-2,\n        random_state=42,\n        n_init=5\n    )\n    model.fit(X)\n    inertias.append(model.inertia_)\nplt.plot(k_values, inertias, marker=\"o\")\nplt.show()\nkmeans = KMeans(\n    n_clusters=3,\n    tol=1e-4,\n    max_iter=300,\n    random_state=42,\n    n_init=10\n)\nkmeans.fit(X)\nprint(\"Centroids:\\n\", kmeans.cluster_centers_)\nprint(\"Cluster labels:\\n\", kmeans.labels_)\nprint(\"Iterations used:\", kmeans.n_iter_)\nprint(\"Inertia:\", kmeans.inertia_)",
+          "correct_answer": "KMeans",
+          "options": "[\"Kmeans\", \"KNeighborsClassifier\", \"DBSCAN\", \"KMeans\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet C: M3 K-means and the elbow loop, blank (3). Supply the exact module code:\nfrom sklearn.cluster import KMeans\nfrom sklearn.datasets import make_blobs\nimport matplotlib.pyplot as plt\nX, _ = make_blobs(\n    n_samples=400,\n    centers=3,\n    cluster_std=1.0,\n    random_state=42\n)\ninertias = []\nk_values = range(1, 11)\nfor k in k_values:\n    model = KMeans(\n        ____(3)=k,\n        tol=1e-2,\n        random_state=42,\n        n_init=5\n    )\n    model.fit(X)\n    inertias.append(model.inertia_)\nplt.plot(k_values, inertias, marker=\"o\")\nplt.show()\nkmeans = KMeans(\n    n_clusters=3,\n    tol=1e-4,\n    max_iter=300,\n    random_state=42,\n    n_init=10\n)\nkmeans.fit(X)\nprint(\"Centroids:\\n\", kmeans.cluster_centers_)\nprint(\"Cluster labels:\\n\", kmeans.labels_)\nprint(\"Iterations used:\", kmeans.n_iter_)\nprint(\"Inertia:\", kmeans.inertia_)",
+          "correct_answer": "n_clusters",
+          "options": "[\"n_neighbors\", \"clusters\", \"n_clusters\", \"n_cluster\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet C: M3 K-means and the elbow loop, blank (4). Supply the exact module code:\nfrom sklearn.cluster import KMeans\nfrom sklearn.datasets import make_blobs\nimport matplotlib.pyplot as plt\nX, _ = make_blobs(\n    n_samples=400,\n    centers=3,\n    cluster_std=1.0,\n    random_state=42\n)\ninertias = []\nk_values = range(1, 11)\nfor k in k_values:\n    model = KMeans(\n        n_clusters=k,\n        tol=1e-2,\n        random_state=42,\n        n_init=5\n    )\n    model.fit(X)\n    inertias.append(model.____(4))\nplt.plot(k_values, inertias, marker=\"o\")\nplt.show()\nkmeans = KMeans(\n    n_clusters=3,\n    tol=1e-4,\n    max_iter=300,\n    random_state=42,\n    n_init=10\n)\nkmeans.fit(X)\nprint(\"Centroids:\\n\", kmeans.cluster_centers_)\nprint(\"Cluster labels:\\n\", kmeans.labels_)\nprint(\"Iterations used:\", kmeans.n_iter_)\nprint(\"Inertia:\", kmeans.inertia_)",
+          "correct_answer": "inertia_",
+          "options": "[\"score_\", \"inertia_\", \"inertia\", \"labels_\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet C: M3 K-means and the elbow loop, blank (5). Supply the exact module code:\nfrom sklearn.cluster import KMeans\nfrom sklearn.datasets import make_blobs\nimport matplotlib.pyplot as plt\nX, _ = make_blobs(\n    n_samples=400,\n    centers=3,\n    cluster_std=1.0,\n    random_state=42\n)\ninertias = []\nk_values = range(1, 11)\nfor k in k_values:\n    model = KMeans(\n        n_clusters=k,\n        tol=1e-2,\n        random_state=42,\n        n_init=5\n    )\n    model.fit(X)\n    inertias.append(model.inertia_)\nplt.plot(k_values, inertias, marker=\"o\")\nplt.show()\nkmeans = KMeans(\n    n_clusters=3,\n    ____(5)=1e-4,\n    max_iter=300,\n    random_state=42,\n    n_init=10\n)\nkmeans.fit(X)\nprint(\"Centroids:\\n\", kmeans.cluster_centers_)\nprint(\"Cluster labels:\\n\", kmeans.labels_)\nprint(\"Iterations used:\", kmeans.n_iter_)\nprint(\"Inertia:\", kmeans.inertia_)",
+          "correct_answer": "tol",
+          "options": "[\"tol\", \"max_iter\", \"n_init\", \"tolerance\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet C: M3 K-means and the elbow loop, blank (6). Supply the exact module code:\nfrom sklearn.cluster import KMeans\nfrom sklearn.datasets import make_blobs\nimport matplotlib.pyplot as plt\nX, _ = make_blobs(\n    n_samples=400,\n    centers=3,\n    cluster_std=1.0,\n    random_state=42\n)\ninertias = []\nk_values = range(1, 11)\nfor k in k_values:\n    model = KMeans(\n        n_clusters=k,\n        tol=1e-2,\n        random_state=42,\n        n_init=5\n    )\n    model.fit(X)\n    inertias.append(model.inertia_)\nplt.plot(k_values, inertias, marker=\"o\")\nplt.show()\nkmeans = KMeans(\n    n_clusters=3,\n    tol=1e-4,\n    max_iter=300,\n    random_state=42,\n    ____(6)=10\n)\nkmeans.fit(X)\nprint(\"Centroids:\\n\", kmeans.cluster_centers_)\nprint(\"Cluster labels:\\n\", kmeans.labels_)\nprint(\"Iterations used:\", kmeans.n_iter_)\nprint(\"Inertia:\", kmeans.inertia_)",
+          "correct_answer": "n_init",
+          "options": "[\"n_iter_\", \"init\", \"n_iterations\", \"n_init\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet C: M3 K-means and the elbow loop, blank (7). Supply the exact module code:\nfrom sklearn.cluster import KMeans\nfrom sklearn.datasets import make_blobs\nimport matplotlib.pyplot as plt\nX, _ = make_blobs(\n    n_samples=400,\n    centers=3,\n    cluster_std=1.0,\n    random_state=42\n)\ninertias = []\nk_values = range(1, 11)\nfor k in k_values:\n    model = KMeans(\n        n_clusters=k,\n        tol=1e-2,\n        random_state=42,\n        n_init=5\n    )\n    model.fit(X)\n    inertias.append(model.inertia_)\nplt.plot(k_values, inertias, marker=\"o\")\nplt.show()\nkmeans = KMeans(\n    n_clusters=3,\n    tol=1e-4,\n    max_iter=300,\n    random_state=42,\n    n_init=10\n)\nkmeans.fit(X)\nprint(\"Centroids:\\n\", kmeans.____(7))\nprint(\"Cluster labels:\\n\", kmeans.labels_)\nprint(\"Iterations used:\", kmeans.n_iter_)\nprint(\"Inertia:\", kmeans.inertia_)",
+          "correct_answer": "cluster_centers_",
+          "options": "[\"centroids_\", \"Cluster_centers_\", \"cluster_centers_\", \"cluster_centers\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet C: M3 K-means and the elbow loop, blank (8). Supply the exact module code:\nfrom sklearn.cluster import KMeans\nfrom sklearn.datasets import make_blobs\nimport matplotlib.pyplot as plt\nX, _ = make_blobs(\n    n_samples=400,\n    centers=3,\n    cluster_std=1.0,\n    random_state=42\n)\ninertias = []\nk_values = range(1, 11)\nfor k in k_values:\n    model = KMeans(\n        n_clusters=k,\n        tol=1e-2,\n        random_state=42,\n        n_init=5\n    )\n    model.fit(X)\n    inertias.append(model.inertia_)\nplt.plot(k_values, inertias, marker=\"o\")\nplt.show()\nkmeans = KMeans(\n    n_clusters=3,\n    tol=1e-4,\n    max_iter=300,\n    random_state=42,\n    n_init=10\n)\nkmeans.fit(X)\nprint(\"Centroids:\\n\", kmeans.cluster_centers_)\nprint(\"Cluster labels:\\n\", kmeans.____(8))\nprint(\"Iterations used:\", kmeans.n_iter_)\nprint(\"Inertia:\", kmeans.inertia_)",
+          "correct_answer": "labels_",
+          "options": "[\"target_\", \"labels_\", \"labels\", \"label_\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (1). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import ____(1), cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "KFold",
+          "options": "[\"Kfold\", \"K_Fold\", \"KfoldCV\", \"KFold\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (2). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(____(2)=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "n_splits",
+          "options": "[\"cv\", \"n_folds\", \"n_splits\", \"n_split\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (3). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = ____(3)(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "cross_val_score",
+          "options": "[\"Cross_val_score\", \"cross_val_score\", \"cross_validate_score\", \"cross_val_scores\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (4). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import ____(4), cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "StratifiedKFold",
+          "options": "[\"StratifiedKFold\", \"StratifiedKfold\", \"Stratified_KFold\", \"StratifiedKFoldCV\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (5). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, ____(5)=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "cv",
+          "options": "[\"CV\", \"n_splits\", \"scoring\", \"cv\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (6). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ____(6)\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "ShuffleSplit",
+          "options": "[\"Shuffle_Split\", \"ShuffleSplitCV\", \"ShuffleSplit\", \"ShuffledSplit\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (7). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, ____(7)=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "n_splits",
+          "options": "[\"cv\", \"n_splits\", \"n_iter\", \"n_folds\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (8). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=____(8))\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "shuffle_split",
+          "options": "[\"shuffle_split\", \"shuffleSplit\", \"shuffle_split_\", \"Shuffle_Split\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (9). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import ____(9)\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "GridSearchCV",
+          "options": "[\"GridSearchCv\", \"GridSearch\", \"Grid_Search_CV\", \"GridSearchCV\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (10). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           ____(10)=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "param_grid",
+          "options": "[\"parameter_grid\", \"grid_params\", \"param_grid\", \"params\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (11). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, ____(11)=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.best_score_\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "scoring",
+          "options": "[\"accuracy_score\", \"scoring\", \"score\", \"metric\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet D: M5 cross-validation and grid search, blank (12). Supply the exact module code:\nfrom sklearn import datasets\nfrom sklearn.model_selection import KFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nmodel = RandomForestClassifier(random_state=42)\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=kf, scoring='accuracy')\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nskf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=skf, scoring='accuracy')\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.linear_model import LogisticRegression\nlogreg = LogisticRegression().fit(X_train, y_train)\nfrom sklearn.model_selection import ShuffleSplit\nshuffle_split = ShuffleSplit(test_size=.5, train_size=.5, n_splits=10)\nscores = cross_val_score(logreg, iris.data, iris.target, cv=shuffle_split)\nprint(\"Cross-validation scores:\\n{}\".format(scores))\nrf = RandomForestClassifier(random_state=42, n_jobs=-1)\nparams = {\n    'max_depth': [2,3,5,10,20],\n    'min_samples_leaf': [5,10,20,50,100,200],\n    'n_estimators': [10,25,30,50,100,200]\n}\nfrom sklearn.model_selection import GridSearchCV\ngrid_search = GridSearchCV(estimator=rf,\n                           param_grid=params,\n                           cv = 4,\n                           n_jobs=-1, verbose=1, scoring=\"accuracy\")   #verbose parameter controls the level of detail\ngrid_search.fit(X_train, y_train)\ngrid_search.____(12)\nprint(f'Best Parameters: {grid_search.best_params_}')",
+          "correct_answer": "best_score_",
+          "options": "[\"best_score_\", \"best_score\", \"score_\", \"oob_score_\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet E: M5 classification and regression metrics, blank (1). Supply the exact module code:\nfrom sklearn import datasets\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nfrom sklearn.____(1) import precision_score, recall_score, f1_score\nprecision = precision_score(y_test, predictions, average='macro')\ny_pred = model.predict(X_test)\nrecall = recall_score(y_test, y_pred)\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ncm = confusion_matrix(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)\nfrom sklearn.metrics import classification_report\nreport = classification_report(y_test, y_pred, target_names=iris.target_names)\nprint(report)\nfrom sklearn.metrics import mean_squared_error\ntrue_values = [2.5, 3.7, 1.8, 4.0, 5.2]\npredicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]\nmse = mean_squared_error(true_values, predicted_values)\nfrom sklearn.metrics import r2_score\nr2 = r2_score(true_values, predicted_values)\nprint('R-squared (R2) Score: ', round(r2,2))",
+          "correct_answer": "metrics",
+          "options": "[\"model_selection\", \"preprocessing\", \"metrics\", \"linear_model\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet E: M5 classification and regression metrics, blank (2). Supply the exact module code:\nfrom sklearn import datasets\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nfrom sklearn.metrics import precision_score, recall_score, f1_score\nprecision = ____(2)(y_test, predictions, average='macro')\ny_pred = model.predict(X_test)\nrecall = recall_score(y_test, y_pred)\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ncm = confusion_matrix(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)\nfrom sklearn.metrics import classification_report\nreport = classification_report(y_test, y_pred, target_names=iris.target_names)\nprint(report)\nfrom sklearn.metrics import mean_squared_error\ntrue_values = [2.5, 3.7, 1.8, 4.0, 5.2]\npredicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]\nmse = mean_squared_error(true_values, predicted_values)\nfrom sklearn.metrics import r2_score\nr2 = r2_score(true_values, predicted_values)\nprint('R-squared (R2) Score: ', round(r2,2))",
+          "correct_answer": "precision_score",
+          "options": "[\"precision_score_\", \"precision_score\", \"Precision_score\", \"precision\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet E: M5 classification and regression metrics, blank (3). Supply the exact module code:\nfrom sklearn import datasets\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nfrom sklearn.metrics import precision_score, recall_score, f1_score\nprecision = precision_score(y_test, predictions, average='macro')\ny_pred = model.predict(X_test)\nrecall = ____(3)(y_test, y_pred)\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ncm = confusion_matrix(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)\nfrom sklearn.metrics import classification_report\nreport = classification_report(y_test, y_pred, target_names=iris.target_names)\nprint(report)\nfrom sklearn.metrics import mean_squared_error\ntrue_values = [2.5, 3.7, 1.8, 4.0, 5.2]\npredicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]\nmse = mean_squared_error(true_values, predicted_values)\nfrom sklearn.metrics import r2_score\nr2 = r2_score(true_values, predicted_values)\nprint('R-squared (R2) Score: ', round(r2,2))",
+          "correct_answer": "recall_score",
+          "options": "[\"recall_score\", \"Recall_score\", \"recall\", \"recall_score_\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet E: M5 classification and regression metrics, blank (4). Supply the exact module code:\nfrom sklearn import datasets\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nfrom sklearn.metrics import precision_score, recall_score, f1_score\nprecision = precision_score(y_test, predictions, average='macro')\ny_pred = model.predict(X_test)\nrecall = recall_score(y_test, y_pred)\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ncm = ____(4)(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)\nfrom sklearn.metrics import classification_report\nreport = classification_report(y_test, y_pred, target_names=iris.target_names)\nprint(report)\nfrom sklearn.metrics import mean_squared_error\ntrue_values = [2.5, 3.7, 1.8, 4.0, 5.2]\npredicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]\nmse = mean_squared_error(true_values, predicted_values)\nfrom sklearn.metrics import r2_score\nr2 = r2_score(true_values, predicted_values)\nprint('R-squared (R2) Score: ', round(r2,2))",
+          "correct_answer": "confusion_matrix",
+          "options": "[\"ConfusionMatrix\", \"confusion_matrix_\", \"confusion_metrics\", \"confusion_matrix\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet E: M5 classification and regression metrics, blank (5). Supply the exact module code:\nfrom sklearn import datasets\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nfrom sklearn.metrics import precision_score, recall_score, f1_score\nprecision = precision_score(y_test, predictions, average='macro')\ny_pred = model.predict(X_test)\nrecall = recall_score(y_test, y_pred)\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ncm = confusion_matrix(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)\nfrom sklearn.metrics import ____(5)\nreport = classification_report(y_test, y_pred, target_names=iris.target_names)\nprint(report)\nfrom sklearn.metrics import mean_squared_error\ntrue_values = [2.5, 3.7, 1.8, 4.0, 5.2]\npredicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]\nmse = mean_squared_error(true_values, predicted_values)\nfrom sklearn.metrics import r2_score\nr2 = r2_score(true_values, predicted_values)\nprint('R-squared (R2) Score: ', round(r2,2))",
+          "correct_answer": "classification_report",
+          "options": "[\"classification_report_\", \"classifier_report\", \"classification_report\", \"ClassificationReport\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet E: M5 classification and regression metrics, blank (6). Supply the exact module code:\nfrom sklearn import datasets\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nfrom sklearn.metrics import precision_score, recall_score, f1_score\nprecision = precision_score(y_test, predictions, average='macro')\ny_pred = model.predict(X_test)\nrecall = recall_score(y_test, y_pred)\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ncm = confusion_matrix(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)\nfrom sklearn.metrics import classification_report\nreport = classification_report(y_test, y_pred, target_names=iris.target_names)\nprint(report)\nfrom sklearn.metrics import mean_squared_error\ntrue_values = [2.5, 3.7, 1.8, 4.0, 5.2]\npredicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]\nmse = ____(6)(true_values, predicted_values)\nfrom sklearn.metrics import r2_score\nr2 = r2_score(true_values, predicted_values)\nprint('R-squared (R2) Score: ', round(r2,2))",
+          "correct_answer": "mean_squared_error",
+          "options": "[\"mean_squared_error_\", \"mean_squared_error\", \"MeanSquaredError\", \"mean_square_error\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet E: M5 classification and regression metrics, blank (7). Supply the exact module code:\nfrom sklearn import datasets\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nfrom sklearn.metrics import precision_score, recall_score, f1_score\nprecision = precision_score(y_test, predictions, average='macro')\ny_pred = model.predict(X_test)\nrecall = recall_score(y_test, y_pred)\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ncm = confusion_matrix(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)\nfrom sklearn.metrics import classification_report\nreport = classification_report(y_test, y_pred, target_names=iris.target_names)\nprint(report)\nfrom sklearn.metrics import mean_squared_error\ntrue_values = [2.5, 3.7, 1.8, 4.0, 5.2]\npredicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]\nmse = mean_squared_error(true_values, predicted_values)\nfrom sklearn.metrics import ____(7)\nr2 = r2_score(true_values, predicted_values)\nprint('R-squared (R2) Score: ', round(r2,2))",
+          "correct_answer": "r2_score",
+          "options": "[\"r2_score\", \"R2_score\", \"r_squared\", \"r2_score_\"]",
+          "times_missed": 0
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Snippet E: M5 classification and regression metrics, blank (8). Supply the exact module code:\nfrom sklearn import datasets\niris = datasets.load_iris()\nX = iris.data\ny = iris.target\nfrom sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nfrom sklearn.metrics import precision_score, recall_score, f1_score\nprecision = precision_score(y_test, predictions, average='macro')\ny_pred = model.predict(X_test)\nrecall = recall_score(y_test, y_pred)\nfrom sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay\ncm = confusion_matrix(y_test, y_pred)\ndisp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=iris.target_names)\nfrom sklearn.metrics import classification_report\nreport = classification_report(y_test, y_pred, target_names=iris.target_names)\nprint(report)\nfrom sklearn.metrics import mean_squared_error\ntrue_values = [2.5, 3.7, 1.8, 4.0, 5.2]\npredicted_values = [2.1, 3.9, 1.7, 3.8, 5.0]\nmse = mean_squared_error(true_values, predicted_values)\nfrom sklearn.metrics import r2_score\nr2 = r2_score(true_values, predicted_values)\nprint('R-squared (R2) Score: ', round(r2,____(8)))",
+          "correct_answer": "2",
+          "options": "[\"0\", \"1\", \"3\", \"2\"]",
+          "times_missed": 0
+        }
+      ]
+    }
+  ]
+}
