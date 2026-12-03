@@ -19,8 +19,8 @@ def main():
     payload = json.loads(payload_text)
     assert len(payload["notes"]) == len(payload["decks"]) == 1
     cards = payload["decks"][0]["cards"]
-    assert len(items) == len(cards) == 200, "Expected 200 items and 200 cards"
-    assert len({item["id"] for item in items}) == 200, "Duplicate item ID"
+    assert len(items) == len(cards) == 100, "Expected 100 items and 100 cards"
+    assert len({item["id"] for item in items}) == 100, "Duplicate item ID"
     for item, card in zip(items, cards):
         expected = "; ".join(choice for choice in item["choices"] if choice in item["correct"])
         options = json.loads(card["options"])
@@ -39,7 +39,7 @@ def main():
     tables = [table for section in content["sections"] for table in section["comparisons"]]
     assert [table["title"] for table in tables] == [heading for _, heading in build.GROUPS]
     rows = [row for table in tables for row in table["rows"]]
-    assert len(rows) == 200, "Expected 200 grouped table rows"
+    assert len(rows) == 100, "Expected 100 grouped table rows"
     note_text = "\n".join(cell for row in rows for cell in row)
     for item in items:
         assert item["question"] in note_text, item["id"]

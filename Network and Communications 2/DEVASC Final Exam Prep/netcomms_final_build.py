@@ -22,12 +22,12 @@ from netcomms_final_cards import final_cards, load
 
 TITLE = "NetComms 2 Final Reviewer"
 SUBJECT = "Network and Communications 2"
-INTRO = "These are the literal exam-bank questions and answers from ITExamAnswers."
+INTRO = "These are the literal exam-bank questions and answers from ITExamAnswers, 100 items focused on Modules 5 to 8."
 DOCX = os.path.join(SCHOOL, "PAMESA - NetComms 2 Final Reviewer.docx")
 PDF = os.path.splitext(DOCX)[0] + ".pdf"
 PAYLOAD = os.path.join(EXPORT, "payload_netcomms_final.json")
-GROUPS = [("course_final", "Course Final Exam"), ("practice_final", "Practice Final Exam")]
-GROUPS += [(f"m{number}", f"Module {number}") for number in range(1, 9)]
+GROUPS = [(f"m{number}", f"Module {number}") for number in range(5, 9)]
+GROUPS += [("course_final", "Course Final Exam (M5 to M8 topics)"), ("practice_final", "Practice Final Exam (M5 to M8 topics)")]
 
 
 def _row(item):
@@ -54,8 +54,8 @@ def final_section(n):
 def check_cards():
     items = load()
     cards = final_cards()
-    assert len(items) == len(cards) == 200
-    assert len({item["id"] for item in items}) == 200
+    assert len(items) == len(cards) == 100
+    assert len({item["id"] for item in items}) == 100
     for item, (question, correct, wrong) in zip(items, cards):
         options = [correct] + wrong
         assert len(options) in (3, 4), item["id"]
@@ -96,7 +96,7 @@ def build_deck():
         cards.append({"type": "multiple_choice", "question": question, "correct_answer": correct,
                       "options": json.dumps(options, ensure_ascii=False), "times_missed": 0})
     return {"name": "NetComms 2 Final Flashcards", "subject": SUBJECT,
-            "modules_included": "M1 to M8, Practice Final, Course Final", "cards": cards}
+            "modules_included": "M5 to M8, Course Final and Practice Final items on M5 to M8", "cards": cards}
 
 
 def main():

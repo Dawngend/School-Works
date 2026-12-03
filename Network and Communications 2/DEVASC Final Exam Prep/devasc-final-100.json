@@ -1,0 +1,2185 @@
+{
+ "metadata": {
+  "purpose": "100 choice items for the NetComms 2 (CS0016) final, cut from the 200 by Dawn on 2026-12-03, focused on the end modules (M5 to M8)",
+  "selection": "all 50 M5-M8 module-exam items + 50 Course Final and Practice Final items whose topic is M5 to M8 (network fundamentals, deployment and security, automation, Cisco platforms), tagged by hand; duplicate RESTCONF and Jenkins items dropped",
+  "source": "devasc-final-200.json",
+  "counts": {
+   "m5": 13,
+   "m6": 12,
+   "m7": 12,
+   "m8": 13,
+   "course_final": 47,
+   "practice_final": 3
+  }
+ },
+ "items": [
+  {
+   "number": 1,
+   "question": "What command can a technician use on a computer to see if DNS is functioning properly?",
+   "choices": [
+    "ipconfig",
+    "net share",
+    "nslookup",
+    "net use"
+   ],
+   "correct": [
+    "nslookup"
+   ],
+   "images": [],
+   "explanation": "Explanation: The nslookup command can be used to test DNS functionality.",
+   "id": "m5-001",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 2,
+   "question": "Which two OSI model layers have the same functionality as two layers of the TCP/IP model? (Choose two.)",
+   "choices": [
+    "physical",
+    "data link",
+    "network",
+    "transport",
+    "session"
+   ],
+   "correct": [
+    "network",
+    "transport"
+   ],
+   "images": [],
+   "explanation": "Explanation: The OSI transport layer is functionally equivalent to the TCP/IP transport layer, and the OSI network layer is equivalent to the TCP/IP Internet layer. The OSI data link and physical layers together are equivalent to the TCP/IP network access layer. The OSI session layer (with the presentation layer) is included within the TCP/IP application layer.",
+   "id": "m5-002",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 3,
+   "question": "What is one advantage of using the cut-through switching method instead of the store-and-forward switching method?",
+   "choices": [
+    "provides the flexibility to support any of Ethernet speeds",
+    "has a lower latency appropriate for high-performance computing applications",
+    "makes a fast forwarding decision based on the source MAC address of the frame",
+    "has a positive impact on bandwidth by dropping most of the invalid frames"
+   ],
+   "correct": [
+    "has a lower latency appropriate for high-performance computing applications"
+   ],
+   "images": [],
+   "explanation": "Explanation: Cut-through switching provides lower latency switching for high-performance computing (HPC) applications. Cut-through switching allows more invalid frames to cross the network than store-and-forward switching. The cut-through switching method can make a forwarding decision as soon as it looks up the destination MAC address of the frame.",
+   "id": "m5-003",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 4,
+   "question": "Which solution improves web response time by deploying multiple web servers and DNS servers?",
+   "choices": [
+    "memcaching",
+    "distributed databases",
+    "sharding",
+    "load balancing"
+   ],
+   "correct": [
+    "load balancing"
+   ],
+   "images": [],
+   "explanation": "Explanation: Maintaining availability is the primary concern for companies working with big data. Some solutions to improve the availability include the following: Load Balancing – deploying multiple web servers and DNS servers to respond to requests simultaneously Distributed Databases – improving database access speed and demands Memcaching – offloading demand on database servers by keeping frequently requested data available in memory for fast access Sharding – partitioning a large relational database across multiple servers to improve search speed",
+   "id": "m5-004",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 5,
+   "question": "What will a host on an Ethernet network do if it receives a frame with a unicast destination MAC address that does not match its own MAC address?",
+   "choices": [
+    "It will remove the frame from the media.",
+    "It will forward the frame to the next host.",
+    "It will strip off the data-link frame to check the destination IP address.",
+    "It will discard the frame."
+   ],
+   "correct": [
+    "It will discard the frame."
+   ],
+   "images": [],
+   "explanation": "Explanation: In an Ethernet network, each NIC in the network checks every arriving frame to see if the destination MAC address in the frame matches its own MAC address. If there is no match, the device discards the frame. If there is a match, the NIC passes the frame up to the next OSI layer.",
+   "id": "m5-005",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 6,
+   "question": "What is the common term given to SNMP log messages that are generated by network devices and sent to the SNMP server?",
+   "choices": [
+    "auditing",
+    "warnings",
+    "acknowledgments",
+    "traps"
+   ],
+   "correct": [
+    "traps"
+   ],
+   "images": [],
+   "explanation": "Explanation: Network devices being monitored by the SNMP protocol can be configured to generate log messages that are sent to an SNMP server. The log messages, also called traps, contain all type of information from simple status reports to complex urgent conditions that require immediate attention.",
+   "id": "m5-006",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 7,
+   "question": "What is the function of the Nslookup utility?",
+   "choices": [
+    "to manually force a client to send a DHCP request",
+    "to display all cached DNS entries on a host",
+    "to view the network settings on a host",
+    "to manually query the name servers to resolve a given host name"
+   ],
+   "correct": [
+    "to manually query the name servers to resolve a given host name"
+   ],
+   "images": [],
+   "explanation": "Explanation: Nslookup is a command-line utility that is used to send a query to DNS servers to resolve a specific host name to an IP address.",
+   "id": "m5-007",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 8,
+   "question": "What type of address is 01-00-5E-0A-00-02?",
+   "choices": [
+    "an address that reaches every host in the network",
+    "an address that reaches every host inside a local subnet",
+    "an address that reaches a specific group of hosts",
+    "an address that reaches one specific host"
+   ],
+   "correct": [
+    "an address that reaches a specific group of hosts"
+   ],
+   "images": [],
+   "explanation": "Explanation: The multicast MAC address is a special value that begins with 01-00-5E in hexadecimal. It allows a source device to send a packet to a group of devices.",
+   "id": "m5-008",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 11,
+   "question": "A high school in New York (school A) is using videoconferencing technology to establish student interactions with another high school (school B) in Russia. The videoconferencing is conducted between two end devices through the Internet. The network administrator of school A configures the end device with the IP address 209.165.201.10. The administrator sends a request for the IP address for the end device in school B and the response is 192.168.25.10. Neither school is using a VPN. The administrator knows immediately that this IP will not work. Why?",
+   "choices": [
+    "This is a link-local address.",
+    "This is a private IP address.",
+    "There is an IP address conflict.",
+    "This is a loopback address."
+   ],
+   "correct": [
+    "This is a private IP address."
+   ],
+   "images": [],
+   "explanation": "Explanation: The IP address 192.168.25.10 is an IPv4 private address. This address will not be routed over the Internet, so school A will not be able to reach school B. Because the address is a private one, it can be used freely on an internal network. As long as no two devices on the internal network are assigned the same private IP, there is no IP conflict issue. Devices that are assigned a private IP will need to use NAT in order to communicate over the Internet.",
+   "id": "m5-011",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 13,
+   "question": "Consider the following routing table entry for R1:",
+   "choices": [
+    "It is the interface on the final destination router that is directly connected to the 10.1.1.0/24 network.",
+    "It is the R1 interface through which the EIGRP update was learned.",
+    "It is the interface on the next-hop router when the destination IP address the 10.1.1.0/24 network.",
+    "It is the interface on R1 used to send data that is destined for 10.1.1.0/24."
+   ],
+   "correct": [
+    "It is the interface on R1 used to send data that is destined for 10.1.1.0/24."
+   ],
+   "images": [],
+   "explanation": "Explanation: The Serial0/0/0 indicates the outgoing interface on R1 that is used to send packets for the 10.1.1.0/24 destination network.",
+   "id": "m5-013",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 14,
+   "question": "A device has an IPV6 address listed as 2001:0DB8:75a3:0214:0607:1234:aa10:ba01. What is the interface ID of the device?",
+   "choices": [
+    "2001:0DB8:75a3",
+    "ba01",
+    "0607:1234:aa10:ba01",
+    "2001:0DB8"
+   ],
+   "correct": [
+    "0607:1234:aa10:ba01"
+   ],
+   "images": [],
+   "explanation": "Explanation: An IPv6 address comprises 128 bits represented as eight blocks of four hexadecimal digits. The last four blocks of the address represent the interface ID and is controlled by the administrator.",
+   "id": "m5-014",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 15,
+   "question": "In what two situations would UDP be the preferred transport protocol over TCP? (Choose two.)",
+   "choices": [
+    "when applications need to guarantee that a packet arrives intact, in sequence, and unduplicated",
+    "when a faster delivery mechanism is needed",
+    "when delivery overhead is not an issue",
+    "when applications do not need to guarantee delivery of the data",
+    "when destination port numbers are dynamic"
+   ],
+   "correct": [
+    "when a faster delivery mechanism is needed",
+    "when applications do not need to guarantee delivery of the data"
+   ],
+   "images": [],
+   "explanation": "Explanation: UDP is a stateless protocol, which means that neither device on either end of the conversation must keep track of the conversation. As a stateless protocol, UDP is used as the Layer 4 protocol for applications that need speedy (best-effort) delivery. An example of such traffic is the transport of digitized voice or video.",
+   "id": "m5-015",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 18,
+   "question": "What IPv4-related DNS record type is used by a DNS server in response to a host requesting for a web server address via the URL?",
+   "choices": [
+    "AAAA record",
+    "NS record",
+    "A record",
+    "MX record"
+   ],
+   "correct": [
+    "A record"
+   ],
+   "images": [],
+   "explanation": "Explanation: A DNS server uses an A record type for an IPv4 end device address. The AAAA record is for an IPv6 end device address. The MX record is used to map the domain name to mail exchange servers. The NS record indicates the authoritative name server.",
+   "id": "m5-018",
+   "source_page": "m5",
+   "bank_type": "exam",
+   "module": 5,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 1,
+   "question": "Which technique is used to help mitigate SQL injection attacks?",
+   "choices": [
+    "using the same owner or admin account in the web applications to connect to the database",
+    "limiting the read access to specific fields of a table or joins of tables",
+    "using stored procedures with the \"db_owner\" default role",
+    "assigning DBA or admin access rights to the application account"
+   ],
+   "correct": [
+    "limiting the read access to specific fields of a table or joins of tables"
+   ],
+   "images": [],
+   "explanation": "Explanation: Recommended practices for defending against SQL injection include the following: Not assigning DBA or admin type access rights to application accounts Avoid using the same owner/admin account in the web applications to connect to the database Limiting the read access to specific fields of a table or joins of tables Not assigning db_owner rights to stored procedures",
+   "id": "m6-001",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 2,
+   "question": "Which security device is used to make responses to client requests look like they all come from the same server?",
+   "choices": [
+    "stateful firewall",
+    "forward proxy",
+    "reverse proxy",
+    "jump box"
+   ],
+   "correct": [
+    "reverse proxy"
+   ],
+   "images": [],
+   "explanation": "Explanation: The job of a reverse proxy is to make sure responses look like they all come from the same server. This is the opposite of a forward proxy, which makes requests from multiple computers look like they all come from the same client.",
+   "id": "m6-002",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 3,
+   "question": "What is a characteristic of a virtual machine running on a PC?",
+   "choices": [
+    "A virtual machine needs a physical network adapter to connect to the Internet.",
+    "A virtual machine runs its own operating system.",
+    "The number of virtual machines that can be made available depends on the software resources of the host machine.",
+    "A virtual machine is not susceptible to threats and malicious attacks."
+   ],
+   "correct": [
+    "A virtual machine runs its own operating system."
+   ],
+   "images": [],
+   "explanation": "Explanation: Each virtual machine runs its own operating system. The number of virtual machines that can be made available depends on the hardware resources of the host machine. Virtual machines are susceptible to threats and malicious attacks, like physical computers. To connect to the Internet, a virtual machine uses a virtual network adapter, that acts like a physical adapter in a physical computer, connecting through the physical adapter on the host to establish a connection to the Internet.",
+   "id": "m6-003",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 4,
+   "question": "What is a characteristic of the blue-green upgrade deployment strategy?",
+   "choices": [
+    "A new environment is created with the new code in it, while the old environment is held in reserve in case users experience problems.",
+    "The code changes are periodically rolled out in such a way that they do not impact current users.",
+    "The new code is deployed all at once to the old environment. If users experience no issues, it is then moved to the new environment.",
+    "The new code version is first rolled out to a subset of users. Changes can then be rolled back if the users experience any problems."
+   ],
+   "correct": [
+    "A new environment is created with the new code in it, while the old environment is held in reserve in case users experience problems."
+   ],
+   "images": [],
+   "explanation": "Explanation: With a blue-green deployment, an entirely new environment (blue) is created with the new code in it. The old environment (green) is held in reserve so if users in the new environment experience problems, traffic can be diverted back to the original environment. If there are no problems, the new environment becomes the production environment.",
+   "id": "m6-004",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 6,
+   "question": "Which mitigation method is effective against cross-site scripting?",
+   "choices": [
+    "requiring multifactor authentication",
+    "consistent hardening of systems and applications",
+    "sanitizing untrusted content",
+    "using only necessary features and secure packages downloaded from official sources and verified with a signature"
+   ],
+   "correct": [
+    "sanitizing untrusted content"
+   ],
+   "images": [],
+   "explanation": "Explanation: Cross-site scripting occurs when an attacker uses the dynamic functions of a site to inject malicious content into a page. Mitigating the attacks requires careful consideration of where untrusted content is included on a page, as well as sanitizing any untrusted content.",
+   "id": "m6-006",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 8,
+   "question": "Which attack involves the insertion of malicious code into SQL statements?",
+   "choices": [
+    "SQL injection",
+    "cross-site scripting",
+    "brute force",
+    "local file inclusion"
+   ],
+   "correct": [
+    "SQL injection"
+   ],
+   "images": [],
+   "explanation": "Explanation: SQL injection (SQLi) is basic web application attack technique where the attacker places malicious SQL code into a field on a web page and the server-side code submits it to the database without sanitizing it first. An SQLi attack, if successful, can delete or change sensitive data or reveal it to the attacker.",
+   "id": "m6-008",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 9,
+   "question": "In software development, what is the purpose of a jump box?",
+   "choices": [
+    "to act as a single trusted machine used to launch connections to sensitive systems",
+    "to make all requests originating from within a network look like they come from the same source IP address",
+    "to filter packets based on Layer 3 and Layer 4 addressing",
+    "to receive incoming requests and forward them to multiple servers"
+   ],
+   "correct": [
+    "to act as a single trusted machine used to launch connections to sensitive systems"
+   ],
+   "images": [],
+   "explanation": "Explanation: A jump box is a server that users must first access in order to launch a connection to a target system. Because the jump box is the trusted machine for accessing sensitive systems, it provides an additional layer of security.",
+   "id": "m6-009",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 10,
+   "question": "Which characters are used to separate batched SQL statements?",
+   "choices": [
+    "semicolons ;",
+    "colons :",
+    "parentheses ()",
+    "pound signs #"
+   ],
+   "correct": [
+    "semicolons ;"
+   ],
+   "images": [],
+   "explanation": "Explanation: A batch of SQL statements is a group of two or more SQL statements separated by semicolons.",
+   "id": "m6-010",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 11,
+   "question": "What is a philosophy for software deployment used in the field of DevOps?",
+   "choices": [
+    "OWASP",
+    "DevNet",
+    "SOAP",
+    "CI/CD"
+   ],
+   "correct": [
+    "CI/CD"
+   ],
+   "images": [],
+   "explanation": "Explanation: CI/CD (continuous integration/continuous delivery) is a philosophy for software deployment that figures prominently in the field of DevOps.",
+   "id": "m6-011",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 12,
+   "question": "Which statement is a characteristic of the broken access control threat to web applications?",
+   "choices": [
+    "It allows attackers to access, and potentially change, serialized versions of data and objects.",
+    "It allows an attacker to use the dynamic functions of a site to inject malicious content into the page.",
+    "It allows users to circumvent existing authentication requirements.",
+    "It allows attackers to steal sensitive information such as passwords or personal information."
+   ],
+   "correct": [
+    "It allows users to circumvent existing authentication requirements."
+   ],
+   "images": [],
+   "explanation": "Explanation: Broken access control can occur if a developer builds an application that enables users to circumvent existing authentication requirements. Developers must make sure to protect all resources and functions that need to be protected on the server side, ensuring that all access is authorized.",
+   "id": "m6-012",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 13,
+   "question": "Which technology is used to containerize applications and allows them to run in a variety of environments?",
+   "choices": [
+    "Docker",
+    "GitHub",
+    "VirtualBox",
+    "Cisco DNA"
+   ],
+   "correct": [
+    "Docker"
+   ],
+   "images": [],
+   "explanation": "Explanation: Docker is a technology designed to make it easier to create, deploy, and run applications by using containers. Containers allow a developer to package an application with all of the parts the application needs to run in most any environment.",
+   "id": "m6-013",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 15,
+   "question": "What is used to isolate the different parts of a running container?",
+   "choices": [
+    "wrappers",
+    "namespaces",
+    "control groups",
+    "union file systems"
+   ],
+   "correct": [
+    "namespaces"
+   ],
+   "images": [],
+   "explanation": "Explanation: Containers use namespaces to define and isolate each part of an application within a container.",
+   "id": "m6-015",
+   "source_page": "m6",
+   "bank_type": "exam",
+   "module": 6,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 2,
+   "question": "What is an unopinionated component in a software ecosystem?",
+   "choices": [
+    "a component that does not show an increased preference for specific companion components or architectures unless those components or architectures are necessary",
+    "a component that is classified as open source and does not require the implementation of specific vendor products",
+    "a component that may function in a limited ability in order to compensate for the selection of companion components or architectures",
+    "a component that requires a specific companion component in order to provide full stack implementation"
+   ],
+   "correct": [
+    "a component that does not show an increased preference for specific companion components or architectures unless those components or architectures are necessary"
+   ],
+   "images": [],
+   "explanation": "Explanation: An unopinionated component is a component that does not show a higher increased preference for specific companion components or architectures unless those components or architectures are necessary.",
+   "id": "m7-002",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 3,
+   "question": "In the use of container technologies, what is a function of platform abstraction when considering the deployment of a product in a cloud environment?",
+   "choices": [
+    "Traditional complementary software components such as a database server and web server would be implemented as a single containerized application.",
+    "Applications require re-engineering in order to implement scalability and consolidation.",
+    "A containerized app can run on a generically-specified host environment.",
+    "Applications are aware of underlying hardware configurations and are customized to provide increased functionality."
+   ],
+   "correct": [
+    "A containerized app can run on a generically-specified host environment."
+   ],
+   "images": [],
+   "explanation": "Explanation: Platform abstraction is a benefit of cloud computing and uses container technologies to abstract apps and platforms away from one another, while operating on a generically-specified host environment.",
+   "id": "m7-003",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 4,
+   "question": "A student is setting up the DEVASC-LAB VM and CSR1000v VM in VirtualBox that is installed on the local computer. Both VMs are imported to the VirtualBox successfully. The student starts both VMs and tries to verify communications to the CSR1000v VM by opening a web browser on the local computer and enters the URL https://192.168.56.101. After a few seconds, an error message displays that \"The connection has timed out\". How can the student verify the IP address assigned by DHCP to the CSR1000v virtual router?",
+   "choices": [
+    "Issue the ping 192.168.56.101 command on the local computer.",
+    "Issue the show ip interface brief command in the CSR1000v VM.",
+    "Issue the show running-config command in the CSR1000v VM.",
+    "Issue the ifconfig command in the CSR1000v VM."
+   ],
+   "correct": [
+    "Issue the show ip interface brief command in the CSR1000v VM."
+   ],
+   "images": [],
+   "explanation": "Explanation: The error message indicates that the destination host cannot be reached. There are a few possible causes, such as a misconfigured IP address on the destination host or a network connection issue. The show ip interface brief command can be used to verify the IP address configured on the CSR1000v virtual router. The show running-config command can be used to see how IP addresses are assigned to the interfaces; however, if an interface obtains the IP address from the DHCP server, the running-config will not show the actual IP address assigned. A ping command can be used to verify connectivity, but it cannot verify the IP address assigned within the CSR1000v VM if the ping fails.",
+   "id": "m7-004",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 5,
+   "question": "What is the historical correlation between software developers and IT operations?",
+   "choices": [
+    "Developers had the job of creating applications. Operations had the job of verifying that these applications work for users.",
+    "Operations had the job of brainstorming applications. Developers had the job of testing that these applications work for users and the business.",
+    "Operations had the job of testing applications. Developers had the job of implementing these applications for clients.",
+    "Developers had the job of testing applications. Operations had the job of implementing these applications for clients."
+   ],
+   "correct": [
+    "Developers had the job of creating applications. Operations had the job of verifying that these applications work for users."
+   ],
+   "images": [],
+   "explanation": "Explanation: Historically, software developers had the job of creating applications, whereas IT operations had the job of ensuring that these applications work for users and the business.",
+   "id": "m7-005",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 6,
+   "question": "How is an error budget calculated in the DevOps/SRE culture?",
+   "choices": [
+    "An error budget is the difference between the SLO and the SLI.",
+    "An error budget is the difference between the SLO and 100% availability.",
+    "An error budget is the difference between the SLO and the SLA.",
+    "An error budget is the difference between the and 100% availability."
+   ],
+   "correct": [
+    "An error budget is the difference between the SLO and 100% availability."
+   ],
+   "images": [],
+   "explanation": "Explanation: An error budget is the difference between the Service Level Objective (SLO) and the expectation of 100% availability.",
+   "id": "m7-006",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 7,
+   "question": "In reviewing a formalized agreement between an organization and a customer, what is the purpose of an SLI?",
+   "choices": [
+    "An SLI is a specific set of steps for slowing releases as errors occur.",
+    "An SLI is an easy to complete, external agreement that is set between the organization and the customer.",
+    "An SLI is a benchmark metric used to determine and describe SLOs.",
+    "An SLI is an agreed-upon number of errors per unit time."
+   ],
+   "correct": [
+    "An SLI is a benchmark metric used to determine and describe SLOs."
+   ],
+   "images": [],
+   "explanation": "Explanation: A Service Level Indicator or SLI is a real-world benchmark metric used to determine Service-Level Objectives (SLOs).",
+   "id": "m7-007",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 9,
+   "question": "Which type of automation includes scripting that may be dangerous if the starting state is not completely known and controlled?",
+   "choices": [
+    "stateful",
+    "stateless",
+    "declarative",
+    "procedural"
+   ],
+   "correct": [
+    "procedural"
+   ],
+   "images": [],
+   "explanation": "Explanation: Procedural automation is a type of scripting that tends to be dangerous if a starting state is not completely known and controlled. If the script is run multiple times, the act of applying the same changes again to a correctly configured system may break it.",
+   "id": "m7-009",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 10,
+   "question": "What is an imperative procedure?",
+   "choices": [
+    "An ordered sequence of commands that is used to reach a specific end state.",
+    "A set of commands that require administrator privileges and can only be executed on a local system.",
+    "A set of commands that is piped to a remote host and immediately executed.",
+    "A set of commands that examines a target and only performs the tasks needed to achieve the desired state."
+   ],
+   "correct": [
+    "An ordered sequence of commands that is used to reach a specific end state."
+   ],
+   "images": [],
+   "explanation": "Explanation: An imperative procedure is an ordered sequence of commands aimed at achieving a specific goal.",
+   "id": "m7-010",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 11,
+   "question": "Which statement describes the declarative static model?",
+   "choices": [
+    "A declarative model will examine present circumstances and bring real infrastructure into alignment in order to reach a desired state.",
+    "A declarative model will execute code that is sequentially task-driven instead of focusing on deployment-specific details.",
+    "A declarative model will follow a specific order of sequential steps in order to effect changes on a target system.",
+    "A declarative model will subdivide code into top-down sections and condition-driven handlers."
+   ],
+   "correct": [
+    "A declarative model will examine present circumstances and bring real infrastructure into alignment in order to reach a desired state."
+   ],
+   "images": [],
+   "explanation": "Explanation: The declarative model is used by middleware and incorporates deployment-specific details, examines present circumstances, and brings real infrastructure into alignment with the model in order to create a desired end product.",
+   "id": "m7-011",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 14,
+   "question": "An engineer has just created a backup file of a Cisco VIRL network simulation. Which command should be used to compare the most recent .virl file with the previous backup file?",
+   "choices": [
+    "diff",
+    "pyats",
+    "knife",
+    "source",
+    "list"
+   ],
+   "correct": [
+    "diff"
+   ],
+   "images": [],
+   "explanation": "Explanation: Cisco VIRL saves a topology in a file that can then be opened in an editor for review. The .virl file also provides a method for determining if configuration drift has occurred on the simulation by using the diff command to compare a newly-extracted .virl file with the original .virl file used to launch the simulation.",
+   "id": "m7-014",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 15,
+   "question": "While working in the Ansible code structure, which type of file contains a sequence of tasks, executed in top-down order?",
+   "choices": [
+    ".virl",
+    ".yml",
+    ".py",
+    ".txt"
+   ],
+   "correct": [
+    ".yml"
+   ],
+   "images": [],
+   "explanation": "Explanation: In the Ansible code structure, work is separated into YAML (.yml) files that contain a sequence of tasks, executed in top-down order.",
+   "id": "m7-015",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 16,
+   "question": "What is a standard command to create a Python virtual environment?",
+   "choices": [
+    "sudo apt-get install python3-pip",
+    "pip install [options] [package-index-options]...",
+    "python3 -m venv /path/to/new/virtual/environment",
+    "source bin/activate"
+   ],
+   "correct": [
+    "python3 -m venv /path/to/new/virtual/environment"
+   ],
+   "images": [],
+   "explanation": "Explanation: The venv command is executed to create lightweight virtual environments.",
+   "id": "m7-016",
+   "source_page": "m7",
+   "bank_type": "exam",
+   "module": 7,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 1,
+   "question": "Which underlying technology makes it possible for Cisco Umbrella to prevent a user from accessing a blocked site?",
+   "choices": [
+    "DNS",
+    "HTTP and HTTPS",
+    "Cisco Firewall",
+    "DHCP"
+   ],
+   "correct": [
+    "DNS"
+   ],
+   "images": [],
+   "explanation": "Explanation: Cisco Umbrella uses Domain Name Servers (DNS) to enforce security on the network. Umbrella blocks access to malicious domains, URLs, IPs, and files. The system looks at the nature of any DNS requests and takes an action based on its threat intelligence, which is a large-scale repository of historical data about threats. These requests can be deemed safe and allowed, malicious and blocked, or risky and sent to a proxy server for deeper inspection.",
+   "id": "m8-001",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 2,
+   "question": "Which language is used by the NETCONF protocol to encode both the configuration data and protocol messages?",
+   "choices": [
+    "XML",
+    "YAML",
+    "HTML",
+    "JSON"
+   ],
+   "correct": [
+    "XML"
+   ],
+   "images": [],
+   "explanation": "Explanation: The NETCONF protocol uses an Extensible Markup Language (XML) based data encoding for both the configuration data and the protocol messages.",
+   "id": "m8-002",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 3,
+   "question": "What are the three main capabilities provided by Cisco AMP? (Choose three.)",
+   "choices": [
+    "annihilation",
+    "detection",
+    "responses and automation",
+    "redirection",
+    "relaying",
+    "prevention"
+   ],
+   "correct": [
+    "detection",
+    "responses and automation",
+    "prevention"
+   ],
+   "images": [],
+   "explanation": "Explanation: There are three main categories of capabilities that AMP offers: Prevention - protects against identified threats in malware files by preventing breaches Detection - continuously monitors and records all file activity to detect malware Responses and automation - accelerates investigations and automatically remediates malware across PCs, Macs, Linux, servers, and mobile devices (Android and iOS).",
+   "id": "m8-003",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 4,
+   "question": "Which three functions are provided by Cisco Finesse REST APIS? (Choose three.)",
+   "choices": [
+    "They can be used to integrate into existing applications to add contact center functionality.",
+    "They can be used to get termination call detail (TCD) reports.",
+    "They can be used to get the call history of an agent.",
+    "They can be used to build a fully functioning agent desktop.",
+    "They can be used to build custom OpenSocial gadgets.",
+    "They can be used to build a script to automate tasks."
+   ],
+   "correct": [
+    "They can be used to integrate into existing applications to add contact center functionality.",
+    "They can be used to build a fully functioning agent desktop.",
+    "They can be used to build a script to automate tasks."
+   ],
+   "images": [],
+   "explanation": "Explanation: The Finesse REST APIs can be used to build a fully functioning agent desktop, integrate into existing applications to add contact center functionality, and build a script to automate tasks.",
+   "id": "m8-004",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 5,
+   "question": "Which two benefits are provided by the Python-based WebEx Teams SDK? (Choose two.)",
+   "choices": [
+    "It integrates with the Webex Devices API.",
+    "It provides error reporting.",
+    "It provides access to more API calls within Webex Teams.",
+    "It manages requests with pagination.",
+    "It is better supported than the Webex Teams APIs."
+   ],
+   "correct": [
+    "It provides error reporting.",
+    "It manages requests with pagination."
+   ],
+   "images": [],
+   "explanation": "Explanation: The SDK, available at GitHub as webexteamssdk, automatically handles pagination, simplifies authentication, provides built-in error reporting, and manages file attachments.",
+   "id": "m8-005",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 7,
+   "question": "Which two statements describe the usage of Cisco Finesse JavaScript APIs? (Choose two.)",
+   "choices": [
+    "They can be used to get the call history of an agent.",
+    "They can be used to build custom gadgets to be placed into applications other than Finesse.",
+    "They can be used to embed existing web pages into a custom gadget.",
+    "They can be used to build a custom gadget for the agent state workflow.",
+    "They can be used to build a fully functioning agent desktop."
+   ],
+   "correct": [
+    "They can be used to embed existing web pages into a custom gadget.",
+    "They can be used to build a custom gadget for the agent state workflow."
+   ],
+   "images": [],
+   "explanation": "Explanation: The Finesse JavaScript APIs can be used to embed existing web pages into a custom gadget and build a custom gadget for the agent state workflow. The Finesse JavaScript APIs can only be used for gadgets in the out-of-the-box Finesse agent and supervisor desktop.",
+   "id": "m8-007",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 8,
+   "question": "Why does the Meraki dashboard API return a 404 rather than a 403 code in response to a request with an invalid API key?",
+   "choices": [
+    "The 404 return code determines whether unauthorized users will try again.",
+    "The 403 return code would indicate that the client definitely has an invalid API key.",
+    "The 404 return code prevents the system from indicating the existence of resources to unauthorized users.",
+    "The 403 return code would indicate that there are no resources at that endpoint but the API key could be correct."
+   ],
+   "correct": [
+    "The 404 return code prevents the system from indicating the existence of resources to unauthorized users."
+   ],
+   "images": [],
+   "explanation": "Explanation: Fo the Meraki Dashboard API, every request must specify an API key via a request header. The API will return a 404 (rather than a 403) code in response to a request with a missing or incorrect API key. This behavior prevents leaking even the existence of resources to unauthorized users.",
+   "id": "m8-008",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 9,
+   "question": "What does Cisco ISE do when it identifies a user or device accessing the network?",
+   "choices": [
+    "It logs the access attempt.",
+    "It automatically and securely places the device and user into the right part of the network.",
+    "It processes the originating IP address according to a whitelist.",
+    "It quarantines the device and user until an administrator releases the quarantine."
+   ],
+   "correct": [
+    "It automatically and securely places the device and user into the right part of the network."
+   ],
+   "images": [],
+   "explanation": "Explanation: Cisco ISE identifies every single device and user accessing the network whether the device connects to a wired or wireless network or is on a remote network. Once identified, the connecting device and user are then automatically and securely placed into the right part of the network. This segmentation offers efficiency gains as one network can be used for two separate organizations. It enables secure wired access while also giving asset visibility.",
+   "id": "m8-009",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 10,
+   "question": "How are service profiles used by Cisco UCS Manager?",
+   "choices": [
+    "Cisco USC Manager uses an assigned service profile to each instance to define network policy.",
+    "Cisco UCS Manager uses service profiles to assign a unique identity to the server associated with each profile.",
+    "Cisco UCS Manager saves service profiles to recover servers in case of data loss.",
+    "Cisco UCS Manager uses service profiles as templates to provision policies to multiple versions of the same server."
+   ],
+   "correct": [
+    "Cisco UCS Manager uses service profiles to assign a unique identity to the server associated with each profile."
+   ],
+   "images": [],
+   "explanation": "Explanation: Cisco UCS Manager uses service profiles to assign an identity to a server. Each profile can have a unique address and identifier. Each UCS server can only have one service profile association at a time.",
+   "id": "m8-010",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 11,
+   "question": "Which function does the AXL interface provide for users?",
+   "choices": [
+    "provisions and manages objects in the Unified Communication Management Administration Console",
+    "looks up the top ten OWASP vulnerabilities and identifies which endpoints are vulnerable",
+    "updates network device configurations with a rollback mechanism",
+    "provisions Webex Devices and customizes each display"
+   ],
+   "correct": [
+    "provisions and manages objects in the Unified Communication Management Administration Console"
+   ],
+   "images": [],
+   "explanation": "Explanation: The Administrative XML Web Service (AXL) is an XML/SOAP based interface that provides a mechanism for inserting, retrieving, updating, and removing data from the Unified Communication configuration database.",
+   "id": "m8-011",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 12,
+   "question": "What are three primary YANG sources in Cisco NSO? (Choose three.)",
+   "choices": [
+    "mapping model",
+    "data models from devices",
+    "NSO data model",
+    "configuration models",
+    "communication model",
+    "YANG service models"
+   ],
+   "correct": [
+    "data models from devices",
+    "NSO data model",
+    "YANG service models"
+   ],
+   "images": [],
+   "explanation": "Explanation: In Cisco NSO, there are three primary YANG sources: NSO data model - defining the built-in functions of NSO. Data models from devices - such as native YANG modules from NETCONF devices, generated YANG modules from SNMP MIBs, or reverse engineered YANG modules from a CLI device. YANG service models - When developing service applications, a developer specifies the service model, such as a BGP peer, firewall setting, or MPLS VPN, in YANG.",
+   "id": "m8-012",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 13,
+   "question": "What are two tasks a network administrator can perform with Cisco UCS Director? (Choose two.)",
+   "choices": [
+    "Manage multiple Cisco UCS Manager appliances.",
+    "Deploy and add capacity to converged infrastructures in a consistent and repeatable manner.",
+    "Load-balance data traffic.",
+    "Create, clone, and deploy service profiles and templates for all Cisco UCS servers and compute applications.",
+    "Create a direct line of communication between Cisco and non-Cisco components."
+   ],
+   "correct": [
+    "Deploy and add capacity to converged infrastructures in a consistent and repeatable manner.",
+    "Create, clone, and deploy service profiles and templates for all Cisco UCS servers and compute applications."
+   ],
+   "images": [],
+   "explanation": "Explanation: Cisco UCS Director extends the unification of computing and networking layers through Cisco UCS to provide visibility and management of data center infrastructure components. A network administrator can use Cisco UCS Director to configure, administer, and monitor supported Cisco and non-Cisco components. The administrator can use UCS Director to perform the following tasks: Create, clone, and deploy service profiles and templates for all Cisco UCS servers and compute applications. Monitor organizational usage, trends, and capacity across a converged infrastructure on a continuous basis. Deploy and add capacity to converged infrastructures in a consistent, repeatable manner. Manage, monitor, and report on data center components, such as Cisco UCS domains or Cisco Nexus network devices. Extend virtual service catalogs to include services for your physical infrastructure. Manage secure multitenant environments to accommodate virtualized workloads that run with nonvirtualized workloads.",
+   "id": "m8-013",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 14,
+   "question": "What are two actions taken by Firepower for traffic control? (Choose two.)",
+   "choices": [
+    "using security intelligence data to filter traffic, including IP addresses, address blocks, domain names, and URLs",
+    "controlling which websites are available to the users on the network",
+    "shutting down the network in the event of a DDOS attack",
+    "directing heavy data traffic to free servers",
+    "load balancing during high-traffic time periods"
+   ],
+   "correct": [
+    "using security intelligence data to filter traffic, including IP addresses, address blocks, domain names, and URLs",
+    "controlling which websites are available to the users on the network"
+   ],
+   "images": [],
+   "explanation": "Explanation: Firepower takes multiple actions for traffic control including these: Inspecting, logging, and acting on network traffic. Using security intelligence data to filter traffic. A network administrator can create lists of blocked and allowed IP addresses or address blocks, domain names, or URLs. Controlling which websites are available to users on the network. Blocking or filtering certain files based on lists containing data about the files. Rate limiting network traffic based on access control. Creating protective measures to redirect traffic to a \"sinkhole server\", where the firewall can fake a DNS query response for a known malicious domain.",
+   "id": "m8-014",
+   "source_page": "m8",
+   "bank_type": "exam",
+   "module": 8,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 4,
+   "question": "What type of attack targets an SQL database using the input field of a user?",
+   "choices": [
+    "buffer overflow",
+    "SQL injection",
+    "Cross site scripting",
+    "XML injection"
+   ],
+   "correct": [
+    "SQL injection"
+   ],
+   "images": [],
+   "explanation": "Explanation: A criminal can insert a malicious SQL statement in an entry field on a website where the system does not filter the user input correctly.",
+   "id": "course_final-004",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 6,
+   "question": "What are two reasons a network administrator would segment a network with a Layer 2 switch? (Choose two.)",
+   "choices": [
+    "to create fewer collision domains",
+    "to create more broadcast domains",
+    "to enhance user bandwidth",
+    "to isolale ARP request messages from the rest of the network",
+    "to eliminate virtual circuits",
+    "to isolate traffic between segments"
+   ],
+   "correct": [
+    "to enhance user bandwidth",
+    "to isolate traffic between segments"
+   ],
+   "images": [],
+   "explanation": "Explanation: A switch has the ability of creating temporary point-to-point connections between the directly-attached transmitting and receiving network devices. The two devices have full-bandwidth full-duplex connectivity during the transmission.",
+   "id": "course_final-006",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 7,
+   "question": "Which tool might a developer use as part of a Continuous Integration pipeline in order to build and test source code?",
+   "choices": [
+    "SQL",
+    "REST",
+    "Docker",
+    "Jenkins"
+   ],
+   "correct": [
+    "Jenkins"
+   ],
+   "images": [],
+   "explanation": "Explanation: The testing environment often includes automated testing tools such as Jenkins, CircleCI, or Travis CI, as well as integration with a version control system.",
+   "id": "course_final-007",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 8,
+   "question": "A packet is received by a server. The packet has a destination port number of 8008. What protocol or service is requested?",
+   "choices": [
+    "Telnet over SSH",
+    "RESTCONF",
+    "HTTP",
+    "NETCONF"
+   ],
+   "correct": [
+    "RESTCONF"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-008",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 9,
+   "question": "A network contains multiple VLANs spanning multiple switches. What happens when a device in VLAN 20 sends a broadcast Ethernet frame?",
+   "choices": [
+    "Devices in VLAN 20 and the management VLAN see the frame.",
+    "All devices in all VLANs see the frame",
+    "Only devices that are connected to the local switch see the frame",
+    "Only devices in VLAN 20 see the frame."
+   ],
+   "correct": [
+    "Only devices in VLAN 20 see the frame."
+   ],
+   "images": [],
+   "explanation": "Explanation: VLANs create logical broadcast domains that can span multiple VLAN segments. Ethernet frames that are sent by a device on a specific VLAN can only be seen by other devices in the same VLAN.",
+   "id": "course_final-009",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 11,
+   "question": "How is an Ethernet MAC address constructed?",
+   "choices": [
+    "The first 3 bytes represent the network upon which the host resides, and the last 3 bytes uniquely identify the host.",
+    "The first 3 bytes represent the vendor OUI, and the last 3 bytes are assigned uniquely by the vendor",
+    "The first 3 bytes are uniquely assigned by LANA, and the last 3 bytes represent the serial number of the host",
+    "The first 3 byles represent the vendor OUI, and the last 3 byles are assigned randorily by the operating system."
+   ],
+   "correct": [
+    "The first 3 bytes represent the vendor OUI, and the last 3 bytes are assigned uniquely by the vendor"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-011",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 12,
+   "question": "Which Cisco SDK works with ACI?",
+   "choices": [
+    "Cobra",
+    "IMC",
+    "UCS",
+    "Instant Connect"
+   ],
+   "correct": [
+    "Cobra"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-012",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 18,
+   "question": "Refer to the exhibit. A user is working on Ansible on the local NMS to manage remote network devices. Which file is the user creating?",
+   "choices": [
+    "service",
+    "playbook",
+    "variable",
+    "hosts"
+   ],
+   "correct": [
+    "hosts"
+   ],
+   "images": [
+    "2021-03-04_225042.jpg"
+   ],
+   "explanation": "Explanation: Ansible uses an inventory file called hosts that contains device information used by Ansible playbooks. The hosts file begins with an alias for the remote. After the alias, the hosts file specifies three variables that will be used by the Ansible playbook to access the device. These are the SSH credentials Ansible needs to securely access the remote host.",
+   "id": "course_final-018",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": "Exhibit (inventory file): comment line 'Enter the devices for Ansible playbooks', then 'Main-RT ansible_user=classuser ansible_password=class123 ansible_host=172.20.20.250'",
+   "duplicate_ids": []
+  },
+  {
+   "number": 20,
+   "question": "In which situation would a company implement a reverse proxy as a security solution?",
+   "choices": [
+    "when the company has a database and needs to point to a DNS server that uses different IP addresses for development resources",
+    "when the company wants all responses to clients to look like they came from the same server instead of individual ones",
+    "when a hash is created based on the IP address of the request to a particular protected server",
+    "when responses frorri servers need to be sent over different paths to ensure quality response time to the client devices making the requests"
+   ],
+   "correct": [
+    "when the company wants all responses to clients to look like they came from the same server instead of individual ones"
+   ],
+   "images": [],
+   "explanation": "Explanation: A reverse proxy is similar to a regular proxy: however, while a regular proxy works to make requests from multiple computers look like they all come from the same client, a reverse proxy works to make sure responses look like they all come from the same server.",
+   "id": "course_final-020",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 22,
+   "question": "A network engineer is creating a Docker container using the docker build command. If the engineer does not specify a tag, which tag will be used by default?",
+   "choices": [
+    "tag",
+    "latest",
+    "(a blank space)",
+    "default"
+   ],
+   "correct": [
+    "latest"
+   ],
+   "images": [],
+   "explanation": "Explanation: The first part, the repository, is usually the username of the account storing the image. Next is the image name, and then finally the optional tag. (Remember, if you do not specify it, it will come up as latest.)",
+   "id": "course_final-022",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 23,
+   "question": "Which component in the pyATS ecology handles bundling and running jobs?",
+   "choices": [
+    "AEtest",
+    "Clover",
+    "Genie",
+    "EasyPy"
+   ],
+   "correct": [
+    "EasyPy"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-023",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": [
+    "m7-013"
+   ]
+  },
+  {
+   "number": 27,
+   "question": "What is immutable infrastructure in DevOps?",
+   "choices": [
+    "infrastructure that is deployed with all component versions locked except for the ability to perform manual configuration changes",
+    "infrastructure that is only deployed and maintained in containers",
+    "infrastructure that is entirely maintained and deployed in code and never subjected to manual changes",
+    "virtualized infrastructure that is deployed as golden images"
+   ],
+   "correct": [
+    "infrastructure that is entirely maintained and deployed in code and never subjected to manual changes"
+   ],
+   "images": [],
+   "explanation": "Explanation: Immutable infrastructure is infrastructure that can never be changed manually. In DevOps, this type of infrastructure is entirely maintained through the use of code.",
+   "id": "course_final-027",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 28,
+   "question": "What is the most common cause of IT outages?",
+   "choices": [
+    "an engineer misconfiguring a device or network with manual changes",
+    "an experienced engineer using an open source product",
+    "an experienced engineer implementing a configuration using automation",
+    "a threat actor largeting the enterprise equipment"
+   ],
+   "correct": [
+    "an engineer misconfiguring a device or network with manual changes"
+   ],
+   "images": [],
+   "explanation": "Explanation: Most outages are caused by systems being misconfigured, commonly due to human error as manual changes are being made.",
+   "id": "course_final-028",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 38,
+   "question": "What is an example of a use supported by Cisco UCS Director and UCS Manager?",
+   "choices": [
+    "bare metal server provisioning and monitoring of virtual environments",
+    "call center and call management over IP networks",
+    "underlying central system workflow management and migration",
+    "telemetry data collection and analysis"
+   ],
+   "correct": [
+    "bare metal server provisioning and monitoring of virtual environments"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-038",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 39,
+   "question": "How can a Webex Teams administrator retrieve additional details about a user through an API call?",
+   "choices": [
+    "by using the value of the organization name in the API call",
+    "by using the value of a Webex Teams registered email address in the API call",
+    "by using the value of the person id key in the API call",
+    "by using the value of orgld in the API call"
+   ],
+   "correct": [
+    "by using the value of the person id key in the API call"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-039",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 40,
+   "question": "Which library is the most commonly used Python library for connecting NETCONF clients with a NETCONF server?",
+   "choices": [
+    "posix",
+    "pyclient",
+    "ncclient",
+    "pypi"
+   ],
+   "correct": [
+    "ncclient"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-040",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 44,
+   "question": "Which two APIs allow for Cisco Meraki device provisioning and real-time notifications? (Choose two.)",
+   "choices": [
+    "Webhook API",
+    "Investigation API",
+    "Dashboard API",
+    "Enforcement API",
+    "Reporting API"
+   ],
+   "correct": [
+    "Webhook API",
+    "Dashboard API"
+   ],
+   "images": [],
+   "explanation": "Explanation: Dashboard API - This a RESTful service for device provisioning, management, and monitoring. Webhook API – This is a real-time notification system for network alerts, covering events and network health.",
+   "id": "course_final-044",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 45,
+   "question": "A packet is received by a server. The packet has a destination port number of 443. What protocol or service is requested?",
+   "choices": [
+    "HTTP",
+    "NTP",
+    "DHCP",
+    "HTTPS"
+   ],
+   "correct": [
+    "HTTPS"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-045",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 46,
+   "question": "When thinking about the functional planes of a network, what is unique about the data plane?",
+   "choices": [
+    "It includes protocols used to remotely access network devices.",
+    "It includes the SSH protocol.",
+    "It manipulates data and outputs it in the XML format.",
+    "It is responsible for the switching of packets in hardware."
+   ],
+   "correct": [
+    "It is responsible for the switching of packets in hardware."
+   ],
+   "images": [],
+   "explanation": "Explanation: The data plane is the forwarding plane, which is responsible for the switching of packets in hardware, using information from the control plane. The data plane processes data in hardware.",
+   "id": "course_final-046",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 47,
+   "question": "Which Docker component defines the steps needed to create an image that can be deployed in a variety of environments?",
+   "choices": [
+    "UnionFS",
+    "Dockerfile",
+    "cross-site script",
+    "namespaces"
+   ],
+   "correct": [
+    "Dockerfile"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-047",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 48,
+   "question": "Which three statements describe characteristics of a virtual machine? (Choose three.)",
+   "choices": [
+    "It is created and deployed using the Docker format.",
+    "It includes a guest operating system.",
+    "It runs on top of a hypervisor",
+    "It shares the operating system of the host computer.",
+    "It is completely self-contained with its own emulated storage, memory, and network interfaces.",
+    "It requires Windows as the host operating system."
+   ],
+   "correct": [
+    "It includes a guest operating system.",
+    "It runs on top of a hypervisor",
+    "It is completely self-contained with its own emulated storage, memory, and network interfaces."
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-048",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 50,
+   "question": "What are two characteristics of the staging environment of the four-tier deployment environment structure? (Choose two.)",
+   "choices": [
+    "It is the point where code has been tested multiple times and is error free.",
+    "It is structured as close as possible to the actual production environment.",
+    "It is where the code undergoes final acceptance testing in a realistic environment.",
+    "It is where end users will interact with the code.",
+    "It often includes automated testing tools such as Jenkins, CircleCl, or Travis Cl."
+   ],
+   "correct": [
+    "It is structured as close as possible to the actual production environment.",
+    "It is where the code undergoes final acceptance testing in a realistic environment."
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-050",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 51,
+   "question": "Refer to the exhibit. A network engineer has created a Jenkins pipeline. Which menu option would the engineer use to run the pipeline?",
+   "choices": [
+    "Configure",
+    "Changes",
+    "Build Now",
+    "Workspace"
+   ],
+   "correct": [
+    "Build Now"
+   ],
+   "images": [
+    "2021-03-04_224329.jpg"
+   ],
+   "explanation": "",
+   "id": "course_final-051",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": "Exhibit (Jenkins job page, job name JobWtihTypo): left menu items are Back to Dashboard, Status, Changes, Workspace, Build Now, Configure, Ask for renaming (bold), Ask for deletion.",
+   "duplicate_ids": []
+  },
+  {
+   "number": 52,
+   "question": "A network engineer is configuring a Jenkins job and finishing with the following script in order to trigger the build:",
+   "choices": [
+    "It makes sure that any previous instances of a particular Docker container are stopped and removed.",
+    "It catches and removes any errors.",
+    "It runs the SUCCESS Docker container.",
+    "It places a log of any errors in the SUCCESS file."
+   ],
+   "correct": [
+    "It makes sure that any previous instances of a particular Docker container are stopped and removed."
+   ],
+   "images": [
+    "2021-03-04_224503.jpg"
+   ],
+   "explanation": "",
+   "id": "course_final-052",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": "Exhibit (Jenkins pipeline script): node with three stages. Preparation runs catchError(buildResult SUCCESS) around 'docker stop samplerunning' and 'docker rm samplerunning'. Build runs build 'BuildAppJob'. Results runs build 'TestAppJob'.",
+   "duplicate_ids": []
+  },
+  {
+   "number": 53,
+   "question": "Which technique is used to make the output of password hashing nondeterministic?",
+   "choices": [
+    "password length and complexity",
+    "multifactor authentication",
+    "password salting",
+    "password strength validation tools"
+   ],
+   "correct": [
+    "password salting"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-053",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 55,
+   "question": "Which statement describes the term orchestration in IT automation?",
+   "choices": [
+    "Orchestration is aimed at managing workload lifecycles and reacting dynamically to changing conditions in order to optimize processes.",
+    "Orchestration is the process of preparing a server through the installation of libraries or daemons.",
+    "Orchestration is the building, arranging, integration, and preparation of multi-component applications across multiple nodes.",
+    "Orchestration is the obtaining and provisioning of compute, storage, and network infrastructure."
+   ],
+   "correct": [
+    "Orchestration is aimed at managing workload lifecycles and reacting dynamically to changing conditions in order to optimize processes."
+   ],
+   "images": [],
+   "explanation": "Explanation: Orchestration may refer to several things. When meant concretely, it usually refers to user-built or platform-inherent automation aimed at managing workload lifecycles and reacting dynamically to changing conditions (e.g., by autoscaling or self-healing), particularly in container environments. When meant abstractly, it may refer to processes or workflows that link automation tasks to deliver business benefits, like self-service.",
+   "id": "course_final-055",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 56,
+   "question": "What is an example of a read-only automation solution?",
+   "choices": [
+    "streamlining the management of L3 firewall rules in Cisco Meraki networks",
+    "gathering SD-WAN inventory data using Python and recording the values in a database",
+    "simplifying the automation of network device authentication, configuration, and consistency",
+    "gathering the current list of ACL entries on an IOS XE router and enforcing consistency"
+   ],
+   "correct": [
+    "gathering SD-WAN inventory data using Python and recording the values in a database"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-056",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 59,
+   "question": "Refer to the exhibit. PC1 needs to resolve the host name of the web server into an IP address by using DNS. What destination IP address and destination port number will PC1 assign to the DNS query packet?",
+   "choices": [
+    "192.168.20.2 port 80",
+    "192.168.20.3 port 53",
+    "192.168.20.3 port 80",
+    "192.168.10.1 port 53"
+   ],
+   "correct": [
+    "192.168.20.3 port 53"
+   ],
+   "images": [
+    "2021-03-05_085341.jpg"
+   ],
+   "explanation": "Explanation: ____",
+   "id": "course_final-059",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": "Exhibit (network): PC1 192.168.10.2 connects to switch S1, which connects to router R1 Fa0/0 192.168.10.1. R1 Fa0/1 192.168.20.1 connects to switch S2, which connects to the DNS server 192.168.20.3 and the web server 192.168.20.2.",
+   "duplicate_ids": []
+  },
+  {
+   "number": 60,
+   "question": "Which two statements are true about NTP servers in an enterprise network? (Choose two.)",
+   "choices": [
+    "There can only be one NTP server on an enterprise network",
+    "All NTP servers synchronize directly to a stratum 1 time source.",
+    "NTP servers at stratum 1 are directly connected to an authoritative time source.",
+    "NTP servers ensure an accurate time stamp on logging and debugging information.",
+    "NTP servers control the mean time between failures (MTBF) for key network devices."
+   ],
+   "correct": [
+    "NTP servers at stratum 1 are directly connected to an authoritative time source.",
+    "NTP servers ensure an accurate time stamp on logging and debugging information."
+   ],
+   "images": [],
+   "explanation": "Explanation: Network Time Protocol (NTP) is used to synchronize the time across all devices on the network to make sure accurate timestamping on devices for managing, securing and troubleshooting. NTP networks use a hierarchical system of time sources. Each level in this hierarchical system is called a stratum. The stratum 1 devices are directly connected to the authoritative time sources.",
+   "id": "course_final-060",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": [
+    "quiz_6-005"
+   ]
+  },
+  {
+   "number": 70,
+   "question": "What is a characteristic of the continuous integration component of the CI/CD philosophy for software development?",
+   "choices": [
+    "Code changes are continually merged with the main branch of the application, so change sets are small.",
+    "Code changes are tested and integrated with the main branch then tested again before they are deployed into production.",
+    "Code is constantly deployed into production where users serve as the final testers.",
+    "Application development is performed in short sprints so that enough code is always in a deployable state."
+   ],
+   "correct": [
+    "Code changes are continually merged with the main branch of the application, so change sets are small."
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-070",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 74,
+   "question": "A packet is received by a server. The packet has a destination port number of 80. What protocol or service is requested?",
+   "choices": [
+    "DHCP",
+    "Telnet over SSH",
+    "HTTP",
+    "RESTCONF"
+   ],
+   "correct": [
+    "HTTP"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-074",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 75,
+   "question": "A network administrator is developing an application to control a Webex device through xAPI. Which three protocols can be used to access xAPI? (Choose three.)",
+   "choices": [
+    "Telnet",
+    "HTTP",
+    "XML",
+    "RS-232",
+    "FTP",
+    "JSON"
+   ],
+   "correct": [
+    "Telnet",
+    "HTTP",
+    "RS-232"
+   ],
+   "images": [],
+   "explanation": "Explanation: There are multiple ways to access xAPI including Telnet/SSH, HTTP, and RS-232 serial connection.",
+   "id": "course_final-075",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 76,
+   "question": "Which type of request is used to send a message to a Webex Teams space using Python and the Messages API?",
+   "choices": [
+    "PUT",
+    "POST",
+    "GET",
+    "PATCH"
+   ],
+   "correct": [
+    "POST"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-076",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 78,
+   "question": "Which statement describes a stateful firewall?",
+   "choices": [
+    "It can filter packets based on information at Layers 3, 4, 5 and 7 of the OSI reference model.",
+    "It can determine if the connection is in the initiation, data transfer, or termination phase.",
+    "It can only filter packets based on limited Layer 3 and 4 information.",
+    "It can expand the number of IP addresses available and can hide network addressing design."
+   ],
+   "correct": [
+    "It can determine if the connection is in the initiation, data transfer, or termination phase."
+   ],
+   "images": [],
+   "explanation": "Explanation: Basic packet filtering firewalls can only filter based on Layer 3 and sometimes basic Layer 4 information. An application gateway firewall, or proxy firewall, can filter based on information in the upper layers such as the application layer. A NAT firewall can expand the number of available IP addresses on the network.",
+   "id": "course_final-078",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": [
+    "quiz_6-007"
+   ]
+  },
+  {
+   "number": 84,
+   "question": "A packet is received by a server. The packet has a destination port number of 123. What protocol or service is requested?",
+   "choices": [
+    "DNS",
+    "SSH",
+    "NTP",
+    "RESTCONF"
+   ],
+   "correct": [
+    "NTP"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-084",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 86,
+   "question": "Which SQL injection defense method should be used only as a last resort?",
+   "choices": [
+    "escaping all user-supplied input",
+    "using a database firewall",
+    "implementing whitelist input validation",
+    "using parameterized queries"
+   ],
+   "correct": [
+    "escaping all user-supplied input"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-086",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 87,
+   "question": "Which type of ISE node provides network access, posturing, guest access, client provisioning, and profiling services?",
+   "choices": [
+    "monitoring",
+    "administration",
+    "pxGrid",
+    "policy service"
+   ],
+   "correct": [
+    "policy service"
+   ],
+   "images": [],
+   "explanation": "Explanation: Check the Enable Session Services check box to enable network access, posture, guest, and client provisioning services.",
+   "id": "course_final-087",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 88,
+   "question": "Which communication protocol does Ansible use to connect to remote devices?",
+   "choices": [
+    "Telnet over VPN",
+    "HTTPS",
+    "Secure FTP",
+    "SSH"
+   ],
+   "correct": [
+    "SSH"
+   ],
+   "images": [],
+   "explanation": "Explanation: Ansible communicates with remote machines over the SSH protocol. By default, Ansible uses native OpenSSH and connects to remote machines using your current user name, just as SSH does.",
+   "id": "course_final-088",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 92,
+   "question": "A packet is received by a server. The packet has a destination port number of 53. What protocol or service is requested?",
+   "choices": [
+    "DNS",
+    "NetBIOS (NetBT)",
+    "POP3",
+    "IMAP"
+   ],
+   "correct": [
+    "DNS"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-092",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 93,
+   "question": "Which statement accurately describes dynamic NAT?",
+   "choices": [
+    "It always maps a private IP address to a public IP address.",
+    "It provides an automated mapping of inside local to inside global IP addresses.",
+    "It provides a mapping of internal host names to IP addresses.",
+    "It dynamically provides IP addressing to internal hosts."
+   ],
+   "correct": [
+    "It provides an automated mapping of inside local to inside global IP addresses."
+   ],
+   "images": [],
+   "explanation": "Explanation: Dynamic NAT provides a dynamic mapping of inside local to inside global IP addresses. NAT is merely the one-to-one mapping of one address to another address without taking into account whether the address is public or private. DHCP is automatic assignment of IP addresses to hosts. DNS is mapping host names to IP addresses.",
+   "id": "course_final-093",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 94,
+   "question": "A packet is received by a server. The packet has a destination port number of 830. What protocol or service is requested?",
+   "choices": [
+    "NTP",
+    "DHCP",
+    "NETCONF",
+    "HTTPS"
+   ],
+   "correct": [
+    "NETCONF"
+   ],
+   "images": [],
+   "explanation": "Explanation: By default, the NETCONF server on the device runs on TCP port 830 and uses the SSH process for transport. A NETCONF session can be established by using an SSH client and specifying port 830 when connecting to the device",
+   "id": "course_final-094",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 95,
+   "question": "Which programming language is supported by the Webex xAPI to develop macros for on-device customization?",
+   "choices": [
+    "Java",
+    "Python",
+    "JavaScript",
+    "C++"
+   ],
+   "correct": [
+    "JavaScript"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-095",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 96,
+   "question": "Which Cisco management system is designed as the solution for Software-Defined Networking and runs on Nexus 9000 hardware?",
+   "choices": [
+    "Application Centric Infrastructure platform (ACI)",
+    "IOS XE",
+    "Nexus Operating System (NX-OS)",
+    "DNA Center"
+   ],
+   "correct": [
+    "Application Centric Infrastructure platform (ACI)"
+   ],
+   "images": [],
+   "explanation": "",
+   "id": "course_final-096",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 100,
+   "question": "When thinking about the functional planes of a network, what is unique about the control plane?",
+   "choices": [
+    "It forwards data through a network device.",
+    "It manipulates data and outputs it in the XML format.",
+    "It includes the SNMP protocol.",
+    "It includes network traffic being processed by EIGRP or OSPF."
+   ],
+   "correct": [
+    "It includes network traffic being processed by EIGRP or OSPF."
+   ],
+   "images": [],
+   "explanation": "Explanation: Control Plane - The control plane of a network device processes the traffic that is required to maintain the functionality of the network infrastructure. The control plane consists of applications and protocols between network devices, such as routing protocols OSPF, BGP, and Enhanced Interior Gateway Routing Protocol (EIGRP). The control plane processes data in software.",
+   "id": "course_final-100",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 101,
+   "question": "Refer to the exhibit. If PC1 is communicating with a web server on the Internet, which two TCP/IP layers are responsible for encapsulating the message that requests data from that particular server and assigning a source port number? (Choose two.)",
+   "choices": [
+    "session",
+    "network",
+    "transport",
+    "physical",
+    "application"
+   ],
+   "correct": [
+    "transport",
+    "application"
+   ],
+   "images": [
+    "i264427v5n1_264427.png"
+   ],
+   "explanation": "",
+   "id": "course_final-101",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": "Exhibit (network diagram): a Server Block and the Internet (with a web server) both connect through a Firewall to the core switch, which connects to the Internal LANs where PC1 sits.",
+   "duplicate_ids": []
+  },
+  {
+   "number": 102,
+   "question": "A network security administrator is evaluating products that automate threat containment through APIs when a threat is detected. Which Cisco product with the desired capability provides a rule-based engine for enabling policy-based network access to users and devices?",
+   "choices": [
+    "Identity Services Engine",
+    "Umbrella",
+    "Threat Grid",
+    "Advanced Malware Protection"
+   ],
+   "correct": [
+    "Identity Services Engine"
+   ],
+   "images": [],
+   "explanation": "Explanation: ISE (Cisco Identity Services Engine) provides a rule-based engine for enabling policy-based network access to users and devices. It enables you to enforce compliance and streamline user network access operations. With the ISE APIs, you can automate threat containment when a threat is detected. It integrates with existing identity deployments.",
+   "id": "course_final-102",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 106,
+   "question": "When thinking about the functional planes of a network, what is unique about the management plane?",
+   "choices": [
+    "It forwards data based on STP settings.",
+    "It is responsible for the switching of packets in hardware.",
+    "It includes protocols used to monitor network devices.",
+    "It includes applications and protocols used between network devices such as routers."
+   ],
+   "correct": [
+    "It includes protocols used to monitor network devices."
+   ],
+   "images": [],
+   "explanation": "Explanation: Management Plane - The management plane manages traffic destined for the network device itself. Examples include Secure Shell (SSH) and Simple Network Management Protocol (SNMP).",
+   "id": "course_final-106",
+   "source_page": "course_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 2,
+   "question": "An international manufacturing company is implementing an industrial internet of things plant infrastructure. The design requires that computing resources are located as close to the user as possible. Which cloud model is suitable for this situation?",
+   "choices": [
+    "public",
+    "edge",
+    "private",
+    "hybrid"
+   ],
+   "correct": [
+    "edge"
+   ],
+   "images": [],
+   "explanation": "Explanation: Edge clouds are located as close to the user as possible. Having computing power at the network edge is a benefit for internet of things devices such as cameras, industrial automation equipment, and autonomous vehicles.",
+   "id": "practice_final-002",
+   "source_page": "practice_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 3,
+   "question": "What are three tools used by developers for scanning code to check for well-known security issues? (Choose three.)",
+   "choices": [
+    "Viptela",
+    "Brakeman",
+    "VisualCodeGrepper",
+    "Docker",
+    "Bandit",
+    "VIRL"
+   ],
+   "correct": [
+    "Brakeman",
+    "VisualCodeGrepper",
+    "Bandit"
+   ],
+   "images": [],
+   "explanation": "Explanation: Because most code developers are not security experts, it is not uncommon to have security vulnerabilities inadvertently written into applications. To help mitigate this threat, there are code scanning tools that a developer can use to look for any well-know security issues embedded into the code. Examples of such tools are Bandit, Brakeman, and VisualCodeGrepper.",
+   "id": "practice_final-003",
+   "source_page": "practice_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  },
+  {
+   "number": 5,
+   "question": "What are three ways to mitigate SQL injection threats? (Choose three.)",
+   "choices": [
+    "stored procedures configured with the \"db_owner\" rights set as default",
+    "stateless packet-filtering firewalls",
+    "dynamic queries",
+    "database firewalls",
+    "whitelist input validation",
+    "parameterized database queries"
+   ],
+   "correct": [
+    "database firewalls",
+    "whitelist input validation",
+    "parameterized database queries"
+   ],
+   "images": [],
+   "explanation": "Explanation: SQL injection is a basic web application attack technique which, if successful, can delete or change sensitive data or reveal it to the attacker. There are several methods to mitigate the threat of SQL injection such as the use of parameterized database queries, database firewalls, and whitelist input validation.",
+   "id": "practice_final-005",
+   "source_page": "practice_final",
+   "bank_type": "exam",
+   "module": null,
+   "exhibit_text": null,
+   "duplicate_ids": []
+  }
+ ]
+}

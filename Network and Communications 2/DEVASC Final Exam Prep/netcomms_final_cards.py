@@ -7,7 +7,7 @@ import os
 import random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BANK = os.path.join(HERE, "devasc-final-200.json")
+BANK = os.path.join(HERE, "devasc-final-100.json")
 
 
 def load():
